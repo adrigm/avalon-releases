@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "version": "0.7.0-beta.1",
+  "code": 70001,
+  "channel": "beta",
+  "apk": {
+    "url": "https://github.com/adrigm/avalon-releases/releases/download/v0.7.0-beta.1/avalon-0.7.0-beta.1.apk",
+    "size": 63956911,
+    "sha256": "cf4e8d8ffa5836f240516a98b1532b7fcfd2770c8ca6976b4572cec1f5a96a9d"
+  },
+  "minSdk": 33,
+  "published": "2026-12-01T15:37:32Z",
+  "page": "https://github.com/adrigm/avalon-releases/releases/tag/v0.7.0-beta.1",
+  "notes": {
+    "de": "- Automatische Updates, mit stabilem oder Beta-Kanal unter Einstellungen › System.\n- Sechs Sprachen: Spanisch, Englisch, Deutsch, Französisch, Italienisch, Portugiesisch.\n- PC-Spiele mit GameNative (Steam, GOG und Epic) und die Sammlung Android-Spiele.\n- Spielerprofil mit 50 Meilensteinen, Stufen nach Erfahrung und Statistiken.\n- Die Themes Ónix, Arcade, Portátil und Cabina, animierte Hintergründe und sieben Start-Designs.\n- Eigene Sammlungen in der Bibliothek und echte Etiketten auf Modulen und Discs.\n- Einstellungen in neun Kategorien geordnet und ein Modus mit nur einem Bildschirm.\n- Bei offenem Spiel zeigt der untere Bildschirm das Spiel, seine Erfolge live und Start.",
+    "en": "- Automatic updates, with a stable or beta channel in Settings › System.\n- Six languages: Spanish, English, German, French, Italian and Portuguese.\n- PC games with GameNative (Steam, GOG and Epic) and the Android games collection.\n- Player profile with 50 milestones, levels by experience and statistics.\n- Ónix, Arcade, Portátil and Cabina themes, animated backgrounds and seven Home designs.\n- Your own collections in the Library, and real labels on cartridges and discs.\n- Settings sorted into nine categories, and a single screen mode.\n- With a game open, the bottom screen shows the game, its achievements live and Home.",
+    "es": "- Actualizaciones automáticas, con canal estable o beta en Ajustes › Sistema.\n- Seis idiomas: español, inglés, alemán, francés, italiano y portugués.\n- Juegos PC con GameNative (Steam, GOG y Epic) y la colección Juegos Android.\n- Perfil del jugador con 50 hitos, niveles por experiencia y estadísticas.\n- Temas Ónix, Arcade, Portátil y Cabina, fondos animados y siete diseños de Inicio.\n- Colecciones propias en la Biblioteca y etiquetas reales de cartuchos y discos.\n- Ajustes ordenados en nueve categorías, y modo de una sola pantalla.\n- Con un juego abierto, la pantalla inferior enseña el juego, sus logros e Inicio.",
+    "fr": "- Mises à jour automatiques, canal stable ou bêta dans Réglages › Système.\n- Six langues : espagnol, anglais, allemand, français, italien et portugais.\n- Jeux PC avec GameNative (Steam, GOG et Epic) et la collection Jeux Android.\n- Profil du joueur avec 50 jalons, des niveaux par expérience et des statistiques.\n- Thèmes Ónix, Arcade, Portátil et Cabina, fonds animés et sept designs d’Accueil.\n- Tes propres collections dans la Bibliothèque et les vraies étiquettes des cartouches et des disques.\n- Réglages rangés en neuf catégories, et un mode à un seul écran.\n- Avec un jeu ouvert, l’écran du bas montre le jeu, ses succès en direct et l’Accueil.",
+    "it": "- Aggiornamenti automatici, con canale stabile o beta in Impostazioni › Sistema.\n- Sei lingue: spagnolo, inglese, tedesco, francese, italiano e portoghese.\n- Giochi PC con GameNative (Steam, GOG ed Epic) e la raccolta Giochi Android.\n- Profilo del giocatore con 50 traguardi, livelli per esperienza e statistiche.\n- Temi Ónix, Arcade, Portátil e Cabina, sfondi animati e sette design della Home.\n- Raccolte tue nella Libreria ed etichette vere di cartucce e dischi.\n- Impostazioni ordinate in nove categorie e modalità a schermo singolo.\n- Con un gioco aperto, lo schermo inferiore mostra il gioco, i suoi obiettivi in diretta e la Home.",
+    "pt": "- Atualizações automáticas, com canal estável ou beta em Ajustes › Sistema.\n- Seis idiomas: espanhol, inglês, alemão, francês, italiano e português.\n- Jogos de PC com o GameNative (Steam, GOG e Epic) e a coleção Jogos Android.\n- Perfil do jogador com 50 marcos, níveis por experiência e estatísticas.\n- Temas Ónix, Arcade, Portátil e Cabina, fundos animados e sete designs de Início.\n- Coleções suas na Biblioteca e etiquetas reais de cartuchos e discos.\n- Ajustes organizados em nove categorias e modo de uma só tela.\n- Com um jogo aberto, a tela de baixo mostra o jogo, as conquistas dele ao vivo e o Início."
+  }
+}
