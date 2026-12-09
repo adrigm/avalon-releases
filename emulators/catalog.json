@@ -29,6 +29,11 @@
         "65e75811387f74b269f1b13f754b51f0a902ffaa8304cc3adb7add5d491005b5",
         "00ed7f28c9604af8cffbf83a072cfd487074a298c2d0cda2fa6168212d2d1c01",
         "89edd733f475595eec3e0ce5fb127d44e3f2d176378dfb0f4d91e80a4755666b"
+      ],
+      "firstRun": [
+        "permissions",
+        "userFolder",
+        "gamesFolder"
       ]
     },
     {
@@ -57,6 +62,11 @@
         "7774a27c9957ade089c3c9642583576e7940fc4234a3bc041ac406984ca1897e",
         "f6ae80879b9bba243c6266b7c8baa2de585f355187430a12620540ec09abf6ac",
         "2a900a6c1a7e1b31c0885ebed6d1b0a79a676548a7b50b90690a56f692326430"
+      ],
+      "firstRun": [
+        "permissions",
+        "userFolder",
+        "gamesFolder"
       ]
     },
     {
@@ -93,7 +103,13 @@
       ],
       "page": "https://git.eden-emu.dev/eden-emu/eden/releases",
       "shown": "eden-emu.dev",
-      "earlier": []
+      "earlier": [],
+      "firstRun": [
+        "notifications",
+        "keys",
+        "firmware",
+        "gamesFolder"
+      ]
     },
     {
       "id": "melonds",
@@ -323,6 +339,12 @@
         "4da7c821aa04ddf223e84348741d374ef246c75ec6621cfb0d350d6db93f9939",
         "69d4ad5efd280d1cf7f7dd42f1c2939dc18c1ce4f9cf3a05551095b9c23896af",
         "ed048c8b38d669e86c5eb5444f31ff522f97a5e761b90b7204b166e407b5d781"
+      ],
+      "firstRun": [
+        "notifications",
+        "keys",
+        "firmware",
+        "gamesFolder"
       ]
     },
     {
