@@ -24,3 +24,11 @@ With the Android build tools: `apksigner verify --print-certs avalon-X.apk`. Eac
 ## For apps and websites
 
 `channels/stable.json` and `channels/beta.json` describe the latest version of each channel: number, APK link, size, SHA-256 and release notes in each language. Avalon reads them from `https://raw.githubusercontent.com/adrigm/avalon-releases/main/channels/`. They are written by the release workflow: do not edit them by hand.
+
+## Emulator catalog
+
+Avalon can install and update some emulators for you, always from the page where their makers publish them. `emulators/catalog.json` tells it, for each one, the newest version, the one file of it for a handheld, and what that file is: its package, its version code, the SHA-256 of the key its makers sign it with, and its own SHA-256. Avalon checks every file it downloads against it, and Android asks you before anything new is installed.
+
+- `emulators/sources.json` is written by hand: where each emulator is published, how to tell its file apart, and its makers' keys. A source is only added after its license, its code and its releases are read.
+- `emulators/catalog.json` is written every day by the workflow *Emulator catalog*: do not edit it by hand. A new file that does not match its source (another package, another key, a lower version code) is left out, the last good one stays, and the run fails so someone looks at it.
+- No emulator, BIOS or firmware is hosted here: the catalog only holds links, sizes and digests.
