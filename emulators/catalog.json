@@ -1,0 +1,513 @@
+{
+  "schema": 1,
+  "about": "Written every day by the workflow Emulator catalog from emulators/sources.json: do not edit by hand.",
+  "abi": "arm64-v8a",
+  "emulators": [
+    {
+      "id": "azahar",
+      "package": "org.azahar_emu.azahar",
+      "version": "2127.1",
+      "versionCode": 34437200,
+      "versionName": "2127.1-vanilla",
+      "minSdk": 29,
+      "url": "https://github.com/azahar-emu/azahar/releases/download/2127.1/azahar-android-vanilla-2127.1.apk",
+      "size": 51235759,
+      "sha256": "237e005c31f547b85d2483aa35ad63b789a222c0fc211ec8c93f2cb1c9eda600",
+      "published": "2026-11-29T21:38:39Z",
+      "signers": [
+        "5ba2563e0d13fae2aba067d1c230cd1c863a93005c10d648ce5b331792aa0af1"
+      ],
+      "page": "https://github.com/azahar-emu/azahar/releases/latest",
+      "shown": "github.com/azahar-emu/azahar",
+      "earlier": [
+        "06f93611ef19e03f60c5ec91063fe7e29e3f20ff456e77139dfd91106e19e1f6",
+        "54b22d5c6c25383944b99806b8722fd0f738e42eaccd8cea9fc11695081ef196",
+        "3e3b4ed9ea6d072f1cc39c78446cca6dcc1a9716eceb83343d2587ab0887a395",
+        "4f8b34bd43c0a2306c42933bebc508b2495bc7849943d274369af3e4e92224e9",
+        "1c551974b53593f1d47477c665411464725f9e95644dc5c8437e8ccdc910c6af",
+        "bb33214bc29357c388300b0cba59631debd620b1fdaf23d5ecdcb0f80745508b",
+        "65e75811387f74b269f1b13f754b51f0a902ffaa8304cc3adb7add5d491005b5",
+        "00ed7f28c9604af8cffbf83a072cfd487074a298c2d0cda2fa6168212d2d1c01",
+        "89edd733f475595eec3e0ce5fb127d44e3f2d176378dfb0f4d91e80a4755666b"
+      ]
+    },
+    {
+      "id": "azaharplus",
+      "package": "io.github.azaharplus.android",
+      "version": "AZAHAR_PLUS_2127_1_A",
+      "versionCode": 34469317,
+      "versionName": "3947b3e1a-vanilla",
+      "minSdk": 28,
+      "url": "https://github.com/AzaharPlus/AzaharPlus/releases/download/AZAHAR_PLUS_2127_1_A/azaharplus-2127.1-A-android_coexists_with_azahar.apk",
+      "size": 52222771,
+      "sha256": "108a56a5bd774c00a907d9a7f4ed48ef5fdaae8b30fcc936b750a4097260ca93",
+      "published": "2026-12-04T07:47:02Z",
+      "signers": [
+        "410713f6a8b7cd3c8e7cedb6a35a7b7374872c56907d86e390907f9fd3c2275d"
+      ],
+      "page": "https://github.com/AzaharPlus/AzaharPlus/releases/latest",
+      "shown": "github.com/AzaharPlus/AzaharPlus",
+      "earlier": [
+        "cf6047efe1dd019fb15c6b2cbdc2bcdc92330f3975f500fe42361745dcdba8c6",
+        "6743e09bf23e92b02216c093c5ddda9a771c15287bbe407fdc7f744faeeb3813",
+        "704c5e404aabdf5176860fd76c5b0089a4bf9dae775c5f1b121fb6487c641df1",
+        "8a241b26e2503f35618dc0a75b4c69d34bc0d22ff54b8f3a5e875ce0404f7d6f",
+        "dd5508755ae5dd1937fb1c06cff228c57f96fe192cfbdbf5f4aebbbfb1d4bf8b",
+        "1cc33812527cd1ab5f2304eefd17599bb93aad3cf88a21774c383699f702d217",
+        "7774a27c9957ade089c3c9642583576e7940fc4234a3bc041ac406984ca1897e",
+        "f6ae80879b9bba243c6266b7c8baa2de585f355187430a12620540ec09abf6ac",
+        "2a900a6c1a7e1b31c0885ebed6d1b0a79a676548a7b50b90690a56f692326430"
+      ]
+    },
+    {
+      "id": "borked3ds",
+      "package": "io.github.borked3ds.android",
+      "version": "2025.03.11",
+      "versionCode": 29012394,
+      "versionName": "bff691f",
+      "minSdk": 28,
+      "url": "https://github.com/Borked3DS/Borked3DS/releases/download/v2025.03.11/borked3ds-v2025.03.11-android-universal.apk",
+      "size": 48919225,
+      "sha256": "b09eb6028b8ec2b30c58b81d3f363adb8222ff91d92b4f7be01d1945a08e4a92",
+      "published": "2025-03-11T22:46:39Z",
+      "signers": [
+        "1f4cd0bd74bc775dc49f51ef2e289ca4718ae2deeaa3e4f14ff952fdeebc6b10"
+      ],
+      "page": "https://github.com/Borked3DS/Borked3DS/releases/latest",
+      "shown": "github.com/Borked3DS/Borked3DS",
+      "earlier": []
+    },
+    {
+      "id": "eden",
+      "package": "dev.eden.eden_emulator",
+      "version": "0.2.1",
+      "versionCode": 32873047,
+      "versionName": "1f6734c",
+      "minSdk": 24,
+      "url": "https://stable.eden-emu.dev/v0.2.1/Eden-Android-v0.2.1-standard.apk",
+      "size": 24970363,
+      "sha256": "befbf70b1a05715811fe092ef9cf71e6f1c1672008a6c5caa31d633e99615668",
+      "published": "2026-09-13T01:28:05-04:00",
+      "signers": [
+        "7fca26483b2d1b3dc3e6d9bb836e2fee18f09dc644353befd2fce8606bd2a40a"
+      ],
+      "page": "https://git.eden-emu.dev/eden-emu/eden/releases",
+      "shown": "eden-emu.dev",
+      "earlier": []
+    },
+    {
+      "id": "melonds",
+      "package": "me.magnum.melonds",
+      "version": "2.0.1",
+      "versionCode": 40,
+      "versionName": "2.0.1 GH",
+      "minSdk": 24,
+      "url": "https://github.com/rafaelvcaetano/melonDS-android/releases/download/2.0.1/app-gitHub-prod-release.apk",
+      "size": 21061910,
+      "sha256": "646eb4564c71b0817ace6474e92c169da16630d58826c43e0fe648896311ec94",
+      "published": "2026-05-06T00:03:15Z",
+      "signers": [
+        "0493bb8749289f0304cc868489dd68b930c19ccc4dce2da876bfe6b9bdbabebc"
+      ],
+      "page": "https://github.com/rafaelvcaetano/melonDS-android/releases/latest",
+      "shown": "github.com/rafaelvcaetano/melonDS-android",
+      "earlier": [
+        "688d02a0099f0781e32b9517acb2e476cfd343efdef18fd6a103519ea25141de"
+      ]
+    },
+    {
+      "id": "flycast",
+      "package": "com.flycast.emulator",
+      "version": "2.7",
+      "versionCode": 3302,
+      "versionName": "v2.7-1-g44e4c7b50",
+      "minSdk": 21,
+      "url": "https://github.com/flyinghead/flycast/releases/download/v2.7/flycast-2.7.apk",
+      "size": 36280670,
+      "sha256": "1ac54d77b8283f6d58d077396d0916ec12c15b7e4ada9d957836a64590756c00",
+      "published": "2026-08-19T11:47:09Z",
+      "signers": [
+        "0774794c54c7e463004754e2caba432a2057d917e64c5e24460606a7471b1395"
+      ],
+      "page": "https://github.com/flyinghead/flycast/releases/latest",
+      "shown": "github.com/flyinghead/flycast",
+      "earlier": [
+        "b556c034af1f9bd4f4d04ba30a0632c39775289a5ea363472531a3a299074cd4"
+      ]
+    },
+    {
+      "id": "cemu",
+      "package": "info.cemu.cemu",
+      "version": "0.5",
+      "versionCode": 1,
+      "versionName": "0.5",
+      "minSdk": 30,
+      "url": "https://github.com/SSimco/Cemu/releases/download/0.5/Cemu-0.5.apk",
+      "size": 33124708,
+      "sha256": "6df65a744d9a9b0a97978f7a98765db9be27aab22ef940e77e2eb6a15154d543",
+      "published": "2026-04-25T21:55:25Z",
+      "signers": [
+        "55d41ffc6b197c77958372301f529ca231ecd5b22bc83564de42087f4bcadb33"
+      ],
+      "page": "https://github.com/SSimco/Cemu/releases/latest",
+      "shown": "github.com/SSimco/Cemu",
+      "earlier": [
+        "de9f28429f16a2c06e245af0063328c400e59c2b5223baa89ef315bd5a3237f5",
+        "62389081c3bda7bd9118162512b9a4e5947b1c52c127931a0cd6c1e3fbf14f4a",
+        "5220a70fd573f0ea3a67275db56bfa2b92cee540c6d85b337458be6b6737cf43"
+      ]
+    },
+    {
+      "id": "vita3k",
+      "package": "org.vita3k.emulator",
+      "version": "4550",
+      "versionCode": 21,
+      "versionName": "0.2.1",
+      "minSdk": 28,
+      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4550/vita3k-4550-f58ed333-android.apk",
+      "size": 30006595,
+      "sha256": "93da584ca4314df30a3b7d8a40ade32fa5ab3d56f6d1693d62da3604209618c3",
+      "published": "2026-12-09T02:08:26Z",
+      "signers": [
+        "eadeff93b5fb0317051111f77d56abbaa0e6716cc847969926aa36dac4beb202"
+      ],
+      "page": "https://github.com/Vita3K/Vita3K-builds/releases/latest",
+      "shown": "github.com/Vita3K/Vita3K-builds",
+      "earlier": [
+        "27d4e52b6baca362ff550306858a548fbd7d20eb59f0a78cda24173d1e48e514",
+        "e91c91b0ef3e4ff69fafaf4a2139505977f3c5de37d49e5c7da311aa8d1804be",
+        "ad97c79ce2cd8b7d168bdd6dc9181527668cb04ead61e8eb4dc6ea71330df34f",
+        "afb1b14a47a6ad559464e973586d5c2745d8f2fc0677e86c9bd9f1ded14ea602",
+        "16a729d6bf72999ad91da459c6425fade2123a85f4817a2f4ae9c384f04a76b1",
+        "ff8192806f4f3c306200e3793813522c08ed473556d8e38234aa1e3ba41e0d3d",
+        "ef5eb924751589cbc96f972fbeaf4fda10e6fd7f8245aa916576dfa5d9b14bc0",
+        "d70543898f6cabde4f78a34a64658ba36dabce1012f200ff73f114bd428623db",
+        "9e7f52178bd44518fe6ea784bdb10526504969624ef2ee449f1d6e8b20583926"
+      ]
+    },
+    {
+      "id": "armsx1",
+      "package": "com.nanodata.armsx",
+      "version": "0.7.0",
+      "versionCode": 93486714,
+      "versionName": "0.7.0",
+      "minSdk": 28,
+      "url": "https://github.com/ARMSX2/ARMSX1/releases/download/0.7.0/ARMSX1-0.7.0.apk",
+      "size": 67446644,
+      "sha256": "b6390db1d56222de15c9e398f6cf12cf6672b8458cb70489325411500e2f9766",
+      "published": "2026-12-06T19:13:40Z",
+      "signers": [
+        "40a7027b67646e13e19f38dd7f96c0419e54dd4e497a999d6d182b3c0f48a87d"
+      ],
+      "page": "https://github.com/ARMSX2/ARMSX1/releases/latest",
+      "shown": "github.com/ARMSX2/ARMSX1",
+      "earlier": [
+        "ea15878f07ca04e930302e97e0d565ed1072be46519bc8bbfa356da2e5a6db93",
+        "121bccccea97a9051b061f25ec671039e613788b76e95c80ee5a21adf6127574",
+        "a786c480a4cbb04ffd459c3d8af2b931d424e4cb8ef6ba6f9754df2293ac7ccd",
+        "05543a3f18ce9f2fcf36420ccc1d5d44222d0a71a67fae91632aa010f9167f44",
+        "772b0c94109f4f8f9af97dcac22e96688781ca3a858e57f1442ceef9a0fea677",
+        "300bd15b6a334a4ed927b0eeb8493427f7831d91de5f84bf3082a719a694c5a6",
+        "ca4c6591fb654209650991b2a0170cab70a8dd1aa25c9dd3516343cc47f220b2",
+        "b42ae283f8b6949408de35bc5e56a9e6083572843618ce47f635ad99f545e8ec",
+        "adcba952516eed84cf3bda912a381654d0b6d4553ca3be0eb084d191f1dbfbdb"
+      ]
+    },
+    {
+      "id": "emucorev",
+      "package": "com.sbro.emucorev",
+      "version": "0.3.3",
+      "versionCode": 113,
+      "versionName": "0.3.3",
+      "minSdk": 29,
+      "url": "https://github.com/sashkinbro/EmuCoreV/releases/download/v0.3.3/EmuCoreV.v0.3.3.apk",
+      "size": 41701740,
+      "sha256": "6ffa1f8fe00d248c8210e2e0cc11e7d0319af8f67d84c2263b2036951ce068fa",
+      "published": "2026-12-07T09:27:32Z",
+      "signers": [
+        "115afe5643a8e848d188f4dd21139d81883f84839558b6eed7896828e2f228aa"
+      ],
+      "page": "https://github.com/sashkinbro/EmuCoreV/releases/latest",
+      "shown": "github.com/sashkinbro/EmuCoreV",
+      "earlier": [
+        "2fa532563539e37b09df837a5221d283eeced2616c7817c0d5a1269c8a8ccd5c",
+        "6dd2d4e9a45fc5194087f9decce43d84d5987fd8228e485daa638679f0777780",
+        "55b0433869c230893b1f62bd19f8c82da1381383afbcdb133fdc364ef5bdb8b1",
+        "036e2305afd12114fa6fc2834816427553e27aaa9b82cacea39e6de55afd3e2b",
+        "fdd5996e590484660b8b3dc441220fb90783b69b93cb35358319fe7a499984d9",
+        "6a2e345b8f1dcba8cce6b38c0a76463f01b260f4a8726b3ac1b6b491e16d62ff",
+        "6bc542640d6b4f876aaef7ce8ef52039ba293246760072d09835d321339d6b90",
+        "72a9a7d5a0e2257d1135baebd2a29504b81863fefcfa868f5648e9bb570e8e4e",
+        "b4126e25edb3f5721fea3b8aba2fb5b4d98f9f16b716f07adbadcfc2d188b4e0"
+      ]
+    },
+    {
+      "id": "hakux",
+      "package": "com.rfandango.haku_x",
+      "version": "1.3.0",
+      "versionCode": 9,
+      "versionName": "1.3.0",
+      "minSdk": 28,
+      "url": "https://github.com/rfandango/hakuX/releases/download/v1.3.0/hakuX-1.3.0.apk",
+      "size": 7146114,
+      "sha256": "143f9e602ab20a7143f357d3a5fa8eba145bdd6cde90d80cbcfadfd7919e9176",
+      "published": "2026-10-31T12:43:13Z",
+      "signers": [
+        "c4a350d5ce0d9183868eb4f91afc2a78275f93c4ef7817ed42cae0f316ca6828"
+      ],
+      "page": "https://github.com/rfandango/hakuX/releases/latest",
+      "shown": "github.com/rfandango/hakuX",
+      "earlier": [
+        "535ca8e86074607181bad7c14a1abd3e41bb806749da878fc0dd01c1638f94c4",
+        "6c2768077070fafa8d76f65644d60b6d469bf71e13c343af548001af50c7b910",
+        "a048f5d4e424fcf03c192f084e952c06c729b10474952713e96e029c7328c4c4",
+        "77e24a5781c046462b3451b471fd9dc11b70ec144f6e3010b75f51762887a23e",
+        "d7186ced19dc4fd8a875f0ec5250f7835ac65fa7dc0d6d9ec3ee7208c0da1098",
+        "1530bc21b251f2cf39492f81f323d7135aa47f76b0f1d7ebf04f287121199615",
+        "c6d0ff4372e7f55ef7d7afc43a408b11edfd9e72904686412abb07ff1096f3c2",
+        "e0933f25b198f63c066468bce7615c8121f1779336d43a6f8aaae57261f64459",
+        "b1dff55b5883327260b1ef3c4ba73e4cada724d8d38e442602be1aeef7954974"
+      ]
+    },
+    {
+      "id": "xendroid",
+      "package": "xendroid.compose",
+      "version": "XenDroid-c4f6863",
+      "versionCode": 1,
+      "versionName": "c4f6863",
+      "minSdk": 29,
+      "url": "https://github.com/rfandango/XenDroid/releases/download/XenDroid-c4f6863/XenDroid_Release_c4f6863.apk",
+      "size": 13655333,
+      "sha256": "2e24d032016bc0d69c4ced80899b428a34a1076c696276364ad4e3a224cfe2e7",
+      "published": "2026-08-14T11:11:00Z",
+      "signers": [
+        "f23564bed36707b41e2622308553ced8dd6404ff1b5b7a0bf9663275054cadcd"
+      ],
+      "page": "https://github.com/rfandango/XenDroid/releases/latest",
+      "shown": "github.com/rfandango/XenDroid",
+      "earlier": [
+        "9948e467af8193952a2a90c918996c015b3d15c6936616ea2b14dc5ccaca3d73",
+        "d1785f96fdf494d8f46bff4698e0a34ca667a9cae48bc98eca12bcce5947b63c",
+        "5abdde48a61217515452ff881116c259d7627da755a1f2ae3d1166de4ab97bc5",
+        "97c9557bb2f5c6c563983adae6be9aec8169287c46f5f2343e470d2f7e384ada",
+        "a3a865992efc826d5d37b96a52f5bd9a4516f85a99b291325527741409a326fb",
+        "10b956990c8796a2018db7a4c25363183fdb0b13557988920e51108bdbcc71dc",
+        "e885e4bdc40903351ba384286241e468005e335e83bc42d615d297ab162f09c1",
+        "c55763929cae8914eec515ec73d3c00aa6f10b328af6b64ef7fef3a28b4ef958",
+        "d89c50f640cefc73bd579fe2519590e0b56a9e382635b5ecad03e1642e7c5c30"
+      ]
+    },
+    {
+      "id": "edenduo",
+      "package": "dev.igawa6.edenduo",
+      "version": "1.4.1",
+      "versionCode": 34419784,
+      "versionName": "1.4.1",
+      "minSdk": 33,
+      "url": "https://github.com/igawa6/eden-duo/releases/download/v1.4.1/EdenDuo-1.4.1.apk",
+      "size": 23435316,
+      "sha256": "0592a43562b996d091cb536fc83473b2f757486c78ece4f660582f1708662dc4",
+      "published": "2026-11-27T18:38:49Z",
+      "signers": [
+        "91e91c79fa67c0e0a372106e599b49910b2237f194f5285d11b796e49d3bf4d1"
+      ],
+      "page": "https://github.com/igawa6/eden-duo/releases/latest",
+      "shown": "github.com/igawa6/eden-duo",
+      "earlier": [
+        "eed772635f584c547b57a898ea6731b52273167cbd51b63da28f7936dbfd1628",
+        "48d19e2604dac7223123773b0b419e19fc046fc047641c8e2938be86447444d4",
+        "65704ca584b98ce7830a8f26eb6562f91a680a032185b4f33b7fa98e350efab0",
+        "e356526f90546ede25b7893bc8d69ac488388aa64ed8005550768a04f200b56e",
+        "e59d5c12d16fcf2e79ed0a57c897015b4525925ca5ddb11363c255114f11715a",
+        "7b485dbff996e95d542b87e5ebf61458e84dee9b7b154fcd15c370cc71e6bdd2",
+        "4da7c821aa04ddf223e84348741d374ef246c75ec6621cfb0d350d6db93f9939",
+        "69d4ad5efd280d1cf7f7dd42f1c2939dc18c1ce4f9cf3a05551095b9c23896af",
+        "ed048c8b38d669e86c5eb5444f31ff522f97a5e761b90b7204b166e407b5d781"
+      ]
+    },
+    {
+      "id": "ppssppduo",
+      "package": "org.ppsspp.ppssppduo",
+      "version": "duo-v0.13.0",
+      "versionCode": 21,
+      "versionName": "0.13.0 (PPSSPP v1.20.4-2312-gd5e4a81932)",
+      "minSdk": 21,
+      "url": "https://github.com/mkaflowski/PPSSPP-Duo/releases/download/duo-v0.13.0/PPSSPP-Duo-v0.13.0-arm64.apk",
+      "size": 24110629,
+      "sha256": "02c562b28541063d0da96c48f2eb4484c9e0d0b9a295cd0284ac9aab3bd92564",
+      "published": "2026-11-20T17:20:04Z",
+      "signers": [
+        "f3fb5ac92aa9b6c8f072b40fd910534ba94094088d9365049ab8ae8c72813f16"
+      ],
+      "page": "https://github.com/mkaflowski/PPSSPP-Duo/releases/latest",
+      "shown": "github.com/mkaflowski/PPSSPP-Duo",
+      "earlier": [
+        "8986cece0c3207a3ba7a6a6881e45c16bfb129092b87bffad664ccd2707a4e80",
+        "e2c3d173f4101ce36220e3d3cb3b11f78f555f82f63ccca64324ab853f6604ba",
+        "61266b47d1706a052ab98b70719afa9782bf84c9acbe7e705eb1b6a163802037",
+        "7352c107fa6093d7fca7f99a126506a2dfdfb4b34e454177836f874b9a7bcdbf",
+        "4c8ab35f38072497701a7aba96e24d6bdf2f1e8114791dc37cfcbf82e1cc914b",
+        "9f6fb64b7045d86ea14c78de1bb99803b02e3239c180bea8abdb973a88f42f40",
+        "f2abeff2086314897e8e94b019976d9d98c52d2bf0a88dc682a0161f9a0327d2",
+        "7b1a367d73581909249f1932089844b5e1d416f4ba3df6dba402e2d4291f4469",
+        "8ee541a149dbde6883c992410fde0b847b9101e75087ec3631db1e13101faf53"
+      ]
+    },
+    {
+      "id": "melondualds",
+      "package": "me.magnum.melondualds",
+      "version": "0.8.0",
+      "versionCode": 44,
+      "versionName": "0.8.0",
+      "minSdk": 24,
+      "url": "https://github.com/SapphireRhodonite/WatermelonDS/releases/download/0.8.0/WatermelonDS-0.8.0.apk",
+      "size": 28803553,
+      "sha256": "861777cc3cbff12f51ae2900de2fd6c40e4391775c4b43e516eabe5185c2fed1",
+      "published": "2026-11-27T07:57:22Z",
+      "signers": [
+        "a0305f51b38871df8b211f31d283732a2eaadfbe90edf20684488626ea938524"
+      ],
+      "page": "https://github.com/SapphireRhodonite/WatermelonDS/releases/latest",
+      "shown": "github.com/SapphireRhodonite/WatermelonDS",
+      "earlier": [
+        "5a2479e02e1a85ab5f9b18cd5f9182162ac8ca92010eaabe566d7a82013892ea",
+        "275b16222b9ea7bb7e36f660b7d3d80b535a3707910578fba19ec35259f08456",
+        "24a6e8d0a33a852cb6714ed95c6df6ed3ebceeb42dc3a18c0ef5701f5a7f7c54",
+        "4a370332c97efbf6c36a63461ce9ede9b876516bc977a0ec7e677edaedc919fd",
+        "2935dc1d5fbc40074f64980ab4c09896d27d8f0031accb9857d4aeff0e310810",
+        "e21ba0a8617963e134025f2f65dcd72f1b571285ec41e5402854df9e3f93b68a",
+        "861e2c2aa07f33e97cbccb39b7f04ff2c3224e4f5455aa7dab554f9c547ac00d"
+      ]
+    },
+    {
+      "id": "gbads",
+      "package": "io.github.kyannon.gbads",
+      "version": "1.9",
+      "versionCode": 974,
+      "versionName": "1.9",
+      "minSdk": 26,
+      "url": "https://github.com/kyannon/gba-ds/releases/download/v1.9/gba-ds-v1.9-android.apk",
+      "size": 44908504,
+      "sha256": "ee875bce40a2c7cce14f03b0cec3dc4068d70b470bf44c096c5edd56e94ccad6",
+      "published": "2026-12-08T20:24:58Z",
+      "signers": [
+        "95241fdd11b567f6d680c4c7678ebbf6463c52a6e3c9505b14c6a7962f046958"
+      ],
+      "page": "https://github.com/kyannon/gba-ds/releases/latest",
+      "shown": "github.com/kyannon/gba-ds",
+      "earlier": [
+        "6a77dc83489c14df70ce51408a654cb2bd9e75b0590cd8af10c07ae8e87b59a7",
+        "3239fc8f66d814133e7dec4b11eda9b1f8052cffa356598e817cc259f88832bf",
+        "70ee89ea77dc4a038df3544603408fc941317f0268541ab8d264c30a93dbdbf9",
+        "7e2ecbdaede6a156e22f7cb6c84935f323ffaa6ecc9393083476d2563c96e2c1",
+        "f926a00372faee05c1859fb9320e547d763e3728e5e0240c4ff59f33b3499b56",
+        "1d5cfe04a7c2bbc2c9efd0ac8fc8615c701d3d42973eb7ccb55f2ba7fb3c7fac",
+        "a8920939c627b0cc5fc112f08a05be55c997fd16aef774a1f5cb29776ec9a17e",
+        "f112dbaefbb1f344f954a1fe7f8a69a35edbeb4e2fe093af6e29b37b154138ef",
+        "5d0f833834e27c2d1398512276c73c98e1377ad63be644793314276033640865"
+      ]
+    },
+    {
+      "id": "gbaduo",
+      "package": "com.khumam.gbaduo",
+      "version": "1.0.6",
+      "versionCode": 23,
+      "versionName": "1.0.6",
+      "minSdk": 30,
+      "url": "https://github.com/khumam/gba-duo/releases/download/v1.0.6/gbaduo-v1.0.6.apk",
+      "size": 11770954,
+      "sha256": "e24f033374cdc933c7d5db8998d29ccc93627f0e70b89cbe96926f25ee6c9834",
+      "published": "2026-12-06T12:47:33Z",
+      "signers": [
+        "2e0699b2ed8e90312cc8da369b34679c9f14ecc73374a2a43efc4d0a4da56d3b"
+      ],
+      "page": "https://github.com/khumam/gba-duo/releases/latest",
+      "shown": "github.com/khumam/gba-duo",
+      "earlier": [
+        "44fcdcb85896ce1dce3054a1432c11c9c4dde1ca9f0f85b4a50394ca3920b796",
+        "aad05343664ef6c1d5a2d68beec190df8b0c799d0bdb560a73d9846b55a1999c",
+        "163678155d59c439d35f2f248a1fd31f0b2f90ddf8410e7b8e92adb04a9fe4bf",
+        "320e247ef2f173240ae0c54c57b346974370c3cfbda9f209ca8c2a9325a17725",
+        "873b4925c89e0d25ca8d208cc2c25c7059f0f897c59c14ae56351a55e2a5e010",
+        "cc25e19d98723f71674e4d6c4a53565aacc80f2f53e9549b476281a7e3bd9e47",
+        "c084d92e5e334e584fc4e018c2b6d2a19f882269d77520f28d3927d8dd87a8d1",
+        "b29ed17f3ba00e6eb2ada081dbaaac6827569a30d8d7545c7fe46a000e4cfcf4",
+        "2e7f0ce5e5a7983733a3dd000b7a9284e70230f3359389983079d86cc4609ed2"
+      ]
+    },
+    {
+      "id": "retrods",
+      "package": "io.github.iosue_iulianus.retrods",
+      "version": "1.2.0",
+      "versionCode": 189,
+      "versionName": "1.2.0",
+      "minSdk": 26,
+      "url": "https://github.com/iosue-iulianus/retro-ds/releases/download/v1.2.0/retrods-v1.2.0-android-update.apk",
+      "size": 10889665,
+      "sha256": "412ac714fe32643ba2641b227a5eff2a66cb615de7cf2b19807f61b36955b6d2",
+      "published": "2026-12-07T11:35:09Z",
+      "signers": [
+        "263c322111bd9731f97e7925c0cdb4e9e7c5fd5e5280938d76dafef71a6f055c"
+      ],
+      "page": "https://github.com/iosue-iulianus/retro-ds/releases/latest",
+      "shown": "github.com/iosue-iulianus/retro-ds",
+      "earlier": [
+        "9aab9432b5fe4be745405aef15662e9aa8f0b3e00ed1911d19fd674eb90dd544",
+        "ee6b060fb9918a169df92bc3e87ba705823293f9ef0845963ae7da50b5439504",
+        "8d217564a857e040cf3fb9af02447fe566cbfae76f87a69807c17eefc37a4a22",
+        "af197308a06e2da1aba4dc6e12e264c3cc895b39be93b865d8052fcc419df0da",
+        "4c0220e8b5f20a5ee13d460f56466dcb226f040f336ec4d8f10bdb4447cb9035"
+      ]
+    }
+  ],
+  "recommended": {
+    "dual": {
+      "switch": "edenduo",
+      "3ds": "azahar",
+      "nds": "melondualds",
+      "gba": "gbads",
+      "gbc": "gbads",
+      "gb": "gbads",
+      "psp": "ppssppduo",
+      "psx": "retrods",
+      "ps2": "armsx2",
+      "gamecube": "dolphin",
+      "wii": "dolphin",
+      "wiiu": "cemu",
+      "dreamcast": "flycast",
+      "psvita": "vita3k",
+      "xbox": "hakux",
+      "nes": "retroarch",
+      "snes": "retroarch",
+      "megadrive": "retroarch",
+      "mastersystem": "retroarch"
+    },
+    "single": {
+      "switch": "eden",
+      "3ds": "azahar",
+      "nds": "melonds",
+      "gba": "retroarch",
+      "gbc": "retroarch",
+      "gb": "retroarch",
+      "psp": "ppsspp",
+      "psx": "duckstation",
+      "ps2": "armsx2",
+      "gamecube": "dolphin",
+      "wii": "dolphin",
+      "wiiu": "cemu",
+      "dreamcast": "flycast",
+      "psvita": "vita3k",
+      "xbox": "hakux",
+      "nes": "retroarch",
+      "snes": "retroarch",
+      "megadrive": "retroarch",
+      "mastersystem": "retroarch"
+    },
+    "demanding": [
+      "switch",
+      "ps3",
+      "wiiu",
+      "xbox360"
+    ]
+  }
+}
