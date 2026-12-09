@@ -1,0 +1,72 @@
+# Every day, reads where the makers of each emulator publish its Android app (emulators/sources.json)
+# and writes emulators/catalog.json, which Avalon reads to install and update emulators. Each new
+# file is downloaded once and checked: package, version code, signing key and SHA-256. Also when
+# the sources change on main. On a pull request it only reads and checks, and publishes nothing.
+name: Emulator catalog
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+  # A change to the sources is in the catalog at once.
+  push:
+    branches: [main]
+    paths:
+      - "emulators/sources.json"
+      - "tools/**"
+      - ".github/workflows/emulator-catalog.yml"
+  pull_request:
+    paths:
+      - "emulators/**"
+      - "tools/**"
+      - ".github/workflows/emulator-catalog.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: emulator-catalog-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test the choices
+        run: python3 -m unittest discover -s tools -v
+
+      - name: Read the sources and write the catalog
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CATALOG_REPORTS: ${{ runner.temp }}
+        run: python3 -I tools/emulator_catalog.py emulators/sources.json emulators/catalog.json
+
+      - name: Publish it
+        if: github.event_name != 'pull_request'
+        run: |
+          if [ -z "$(git status --porcelain -- emulators/catalog.json)" ]; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add emulators/catalog.json
+          git commit -q -F "$RUNNER_TEMP/commit-message.txt"
+          for attempt in 1 2 3 4; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1
+
+      - name: Fail on what was left out
+        run: |
+          if [ -s "$RUNNER_TEMP/problems.txt" ]; then
+            echo "These sources kept their last good version, or have none:"
+            cat "$RUNNER_TEMP/problems.txt"
+            exit 1
+          fi

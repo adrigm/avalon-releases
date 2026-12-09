@@ -1,0 +1,335 @@
+#!/usr/bin/env python3
+"""
+Writes the catalog of emulators Avalon installs and updates: for each source in sources.json, the
+newest version its makers published, the one file of it for a handheld, and what that file is,
+read from the file itself (package, version code, key it is signed with, SHA-256).
+
+    python3 -I tools/emulator_catalog.py emulators/sources.json emulators/catalog.json
+
+Only files not seen before are downloaded. A new file that is not what its source says (another
+package, another key, another size or digest) is left out: the last good one stays in the catalog,
+and the problem is written to problems.txt (in CATALOG_REPORTS, or here) for the workflow to fail on.
+
+Needs aapt2 and apksigner from the Android build tools (found under ANDROID_HOME). GITHUB_TOKEN,
+when set, is sent to api.github.com and nowhere else.
+"""
+
+import datetime
+import glob
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import urllib.request
+
+USER_AGENT = "Avalon-emulator-catalog (+https://github.com/adrigm/avalon-releases)"
+MOST_BYTES = 1024 * 1024 * 1024
+MOST_EARLIER = 20
+RELEASES_ASKED = 10
+
+
+# --- Asking -------------------------------------------------------------------------------------
+
+def fetch(url, token=None):
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+    if token and url.startswith("https://api.github.com/"):
+        request.add_header("Authorization", "Bearer " + token)
+        request.add_header("X-GitHub-Api-Version", "2022-11-28")
+    with urllib.request.urlopen(request, timeout=60) as answer:
+        return answer.read().decode("utf-8")
+
+
+def download(url, size, folder):
+    """The file at url, into folder, with its SHA-256. Refuses one bigger than it was said to be."""
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    path = os.path.join(folder, "app.apk")
+    digest = hashlib.sha256()
+    got = 0
+    with urllib.request.urlopen(request, timeout=120) as answer, open(path, "wb") as out:
+        while True:
+            chunk = answer.read(1024 * 1024)
+            if not chunk:
+                break
+            got += len(chunk)
+            if got > size or got > MOST_BYTES:
+                raise ValueError("more bytes than the %d it was said to have" % size)
+            digest.update(chunk)
+            out.write(chunk)
+    if got != size:
+        raise ValueError("%d bytes, not %d" % (got, size))
+    return path, digest.hexdigest()
+
+
+# --- Which file -----------------------------------------------------------------------------------
+
+def processor_of(name):
+    text = name.lower()
+    if "x86_64" in text or "x86-64" in text or "amd64" in text:
+        return "x86_64"
+    if "x86" in text:
+        return "x86"
+    if "arm64" in text or "aarch64" in text:
+        return "arm64"
+    if "armeabi" in text or "armv7" in text or "arm32" in text:
+        return "arm32"
+    return None
+
+
+def pick(names, prefer, abis, avoid=None):
+    """The one of the apps of a version that is for the handheld, as Avalon picks it. None when unclear."""
+    runs = []
+    for abi in abis:
+        kind = processor_of(abi)
+        if kind and kind not in runs:
+            runs.append(kind)
+    left = [i for i, name in enumerate(names) if processor_of(name) is None or not runs or processor_of(name) in runs]
+    ranks = [runs.index(processor_of(names[i])) for i in left if processor_of(names[i]) in runs]
+    if ranks:
+        best = runs[min(ranks)]
+        left = [i for i in left if processor_of(names[i]) in (None, best)]
+    if avoid:
+        left = [i for i in left if avoid.lower() not in names[i].lower()]
+    if prefer:
+        preferred = [i for i in left if prefer.lower() in names[i].lower()]
+        if preferred:
+            left = preferred
+    played = [i for i in left if "debug" not in names[i].lower()]
+    if played:
+        left = played
+    return left[0] if len(left) == 1 else None
+
+
+def digest_of(asset):
+    text = (asset.get("digest") or "").lower()
+    if not text.startswith("sha256:"):
+        return None
+    value = text.split(":", 1)[1]
+    return value if re.fullmatch(r"[0-9a-f]{64}", value) else None
+
+
+def newest(entries, source, abis):
+    """
+    ("found", release, earlier digests), ("unclear", None, None) or ("none", None, None), from the
+    versions as GitHub lists them: drafts never, previews only after the version found.
+    """
+    found = None
+    earlier = []
+    downloads = source["downloads"]
+    for release in entries:
+        if not isinstance(release, dict) or release.get("draft"):
+            continue
+        if release.get("prerelease") and found is None:
+            continue
+        apps = []
+        seen = set()
+        for asset in release.get("assets") or []:
+            name = asset.get("name") or ""
+            url = asset.get("browser_download_url") or ""
+            if not name.lower().endswith(".apk") or not url.startswith(downloads):
+                continue
+            key = digest_of(asset) or name
+            if key in seen:
+                continue
+            seen.add(key)
+            apps.append(asset)
+        if not apps:
+            continue
+        index = pick([a.get("name") or "" for a in apps], source.get("prefer"), abis, source.get("avoid"))
+        if found is not None:
+            if index is not None and digest_of(apps[index]):
+                earlier.append(digest_of(apps[index]))
+            continue
+        if index is None:
+            return "unclear", None, None
+        asset = apps[index]
+        size = asset.get("size") or 0
+        version = (release.get("tag_name") or release.get("name") or "").strip()
+        if version.startswith("v"):
+            version = version[1:]
+        if size <= 0 or not version:
+            return "none", None, None
+        found = {
+            "version": version,
+            "url": asset["browser_download_url"],
+            "size": size,
+            "published_sha256": digest_of(asset),
+            "published": release.get("published_at") or release.get("created_at"),
+        }
+    if found is None:
+        return "none", None, None
+    return "found", found, [d for d in earlier if d != found["published_sha256"]]
+
+
+# --- What a file is -------------------------------------------------------------------------------
+
+def build_tool(name):
+    home = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT") or ""
+    candidates = sorted(glob.glob(os.path.join(home, "build-tools", "*", name)), key=version_key)
+    if not candidates:
+        raise SystemExit("No %s under %s/build-tools" % (name, home))
+    return candidates[-1]
+
+
+def version_key(path):
+    folder = os.path.basename(os.path.dirname(path))
+    return [int(part) if part.isdigit() else -1 for part in re.split(r"[.\-]", folder)]
+
+
+def read_apk(path, aapt2, apksigner):
+    badging = subprocess.run([aapt2, "dump", "badging", path], capture_output=True, text=True, timeout=120)
+    line = next((l for l in badging.stdout.splitlines() if l.startswith("package:")), "")
+    package = re.search(r"name='([^']*)'", line)
+    code = re.search(r"versionCode='(\d+)'", line)
+    name = re.search(r"versionName='([^']*)'", line)
+    sdk = re.search(r"^(?:minSdkVersion|sdkVersion):'(\d+)'", badging.stdout, re.M)
+    certs = subprocess.run([apksigner, "verify", "--print-certs", path], capture_output=True, text=True, timeout=120)
+    signers = sorted(set(re.findall(r"certificate SHA-256 digest: ([0-9a-f]{64})", certs.stdout)))
+    if certs.returncode != 0:
+        signers = []
+    return {
+        "package": package.group(1) if package else None,
+        "versionCode": int(code.group(1)) if code else None,
+        "versionName": name.group(1) if name else None,
+        "minSdk": int(sdk.group(1)) if sdk else None,
+        "signedBy": signers,
+    }
+
+
+# --- The catalog ----------------------------------------------------------------------------------
+
+def shape(source):
+    """Fills in what a GitHub source leaves out."""
+    source = dict(source)
+    repository = source.get("github")
+    if repository:
+        source.setdefault("feed", "https://api.github.com/repos/%s/releases?per_page=%d" % (repository, RELEASES_ASKED))
+        source.setdefault("downloads", "https://github.com/%s/releases/download/" % repository)
+        source.setdefault("page", "https://github.com/%s/releases/latest" % repository)
+        source.setdefault("shown", "github.com/%s" % repository)
+    return source
+
+
+def entry_for(source, release, file_facts, sha256, earlier):
+    return {
+        "id": source["id"],
+        "package": source["package"],
+        "version": release["version"],
+        "versionCode": file_facts["versionCode"],
+        "versionName": file_facts["versionName"],
+        "minSdk": file_facts["minSdk"],
+        "url": release["url"],
+        "size": release["size"],
+        "sha256": sha256,
+        "published": release["published"],
+        "signers": source.get("signers", []),
+        "page": source["page"],
+        "shown": source["shown"],
+        "earlier": earlier[:MOST_EARLIER],
+    }
+
+
+def merge_earlier(*lists, leave_out=None):
+    merged = []
+    for values in lists:
+        for value in values or []:
+            if value and value != leave_out and value not in merged:
+                merged.append(value)
+    return merged
+
+
+def main(sources_path, catalog_path):
+    with open(sources_path, encoding="utf-8") as handle:
+        sources = json.load(handle)
+    before = {}
+    if os.path.exists(catalog_path):
+        with open(catalog_path, encoding="utf-8") as handle:
+            before = {e["id"]: e for e in json.load(handle).get("emulators", [])}
+    token = os.environ.get("GITHUB_TOKEN")
+    abis = sources["abis"]
+    aapt2, apksigner = build_tool("aapt2"), build_tool("apksigner")
+
+    emulators, problems, news, lines = [], [], [], []
+    for raw in sources["sources"]:
+        source = shape(raw)
+        sid = source["id"]
+        last = before.get(sid)
+        try:
+            listed = json.loads(fetch(source["feed"], token))
+            entries = listed if isinstance(listed, list) else [listed]
+            state, release, earlier = newest(entries, source, abis)
+            if state == "unclear":
+                raise ValueError("its newest version has several apps and none can be told for a handheld")
+            if state == "none":
+                raise ValueError("no version with an app")
+            same_file = last is not None and last["url"] == release["url"] and last["size"] == release["size"] and \
+                (release["published_sha256"] is None or release["published_sha256"] == last["sha256"])
+            if same_file:
+                entry = dict(last)
+                entry["earlier"] = merge_earlier(earlier, last.get("earlier"), leave_out=last["sha256"])[:MOST_EARLIER]
+                entry["signers"] = source.get("signers", [])
+                entry["page"], entry["shown"] = source["page"], source["shown"]
+                emulators.append(entry)
+                lines.append((sid, entry["version"], "same as before"))
+                continue
+            with tempfile.TemporaryDirectory() as folder:
+                path, sha256 = download(release["url"], release["size"], folder)
+                if release["published_sha256"] and release["published_sha256"] != sha256:
+                    raise ValueError("its file adds up to %s, not the %s its page says" % (sha256, release["published_sha256"]))
+                facts = read_apk(path, aapt2, apksigner)
+            if facts["package"] != source["package"]:
+                raise ValueError("%s is %s, not %s" % (release["version"], facts["package"], source["package"]))
+            if facts["versionCode"] is None:
+                raise ValueError("%s says no version code" % release["version"])
+            allowed = set(source.get("signers", []))
+            if allowed and not allowed.intersection(facts["signedBy"]):
+                raise ValueError("%s is signed by %s, not by the key of its makers" % (release["version"], ", ".join(facts["signedBy"]) or "nobody"))
+            if last and last.get("versionCode") and facts["versionCode"] < last["versionCode"]:
+                raise ValueError("%s has version code %d, below the %d of %s" % (release["version"], facts["versionCode"], last["versionCode"], last["version"]))
+            earlier = merge_earlier(earlier, [last["sha256"]] if last else [], last.get("earlier") if last else [], leave_out=sha256)
+            entry = entry_for(source, release, facts, sha256, earlier)
+            emulators.append(entry)
+            news.append("%s %s" % (sid, release["version"]))
+            lines.append((sid, release["version"], "new: code %d" % facts["versionCode"]))
+        except Exception as error:  # One source failing leaves the others, and its last good entry, as they are.
+            problems.append("%s: %s" % (sid, error))
+            if last:
+                emulators.append(last)
+            lines.append((sid, last["version"] if last else "-", "PROBLEM: %s" % error))
+
+    catalog = {
+        "schema": 1,
+        "about": "Written every day by the workflow Emulator catalog from emulators/sources.json: do not edit by hand.",
+        "abi": abis[0],
+        "emulators": emulators,
+        "recommended": {key: value for key, value in sources.get("recommended", {}).items() if key != "about"},
+    }
+    with open(catalog_path, "w", encoding="utf-8") as handle:
+        json.dump(catalog, handle, indent=2, ensure_ascii=False)
+        handle.write("\n")
+    reports = os.environ.get("CATALOG_REPORTS", ".")
+    with open(os.path.join(reports, "problems.txt"), "w", encoding="utf-8") as handle:
+        handle.write("".join(p + "\n" for p in problems))
+    with open(os.path.join(reports, "commit-message.txt"), "w", encoding="utf-8") as handle:
+        handle.write("Emulator catalog: " + (", ".join(news) if news else "sources") + "\n")
+
+    # One notice with every line, and a warning for each problem: the checks of a pull request show them.
+    print("::notice title=Emulator catalog::" + "%0A".join("%s %s · %s" % line for line in lines).replace("\n", " "))
+    for problem in problems:
+        print("::warning title=Emulator catalog::" + problem.replace("\n", " "))
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as handle:
+            handle.write("| Emulator | Version | |\n|---|---|---|\n")
+            for sid, version, what in lines:
+                handle.write("| %s | %s | %s |\n" % (sid, version, what.replace("|", "/")))
+    print("%d emulators, %d new, %d problems, at %s" % (len(emulators), len(news), len(problems),
+                                                        datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        raise SystemExit("usage: emulator_catalog.py sources.json catalog.json")
+    main(sys.argv[1], sys.argv[2])
