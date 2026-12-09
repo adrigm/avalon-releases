@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from emulator_catalog import newest, pick  # noqa: E402
+from emulator_catalog import newest, pick, with_first_run  # noqa: E402
 
 ARM64 = ["arm64-v8a", "armeabi-v7a", "armeabi"]
 
@@ -63,6 +63,20 @@ class NewestTest(unittest.TestCase):
     def test_two_apps_and_nothing_to_tell_them_apart(self):
         entries = [{"tag_name": "1", "assets": [self.asset("a13.apk"), self.asset("a15.apk")]}]
         self.assertEqual("unclear", newest(entries, self.SOURCE, ARM64)[0])
+
+
+
+class FirstRunTest(unittest.TestCase):
+    def test_the_steps_of_the_source_go_with_its_entry(self):
+        entry = with_first_run({"id": "eden", "firstRun": ["old"]}, {"id": "eden", "firstRun": ["keys", "firmware"]})
+        self.assertEqual(["keys", "firmware"], entry["firstRun"])
+
+    def test_a_source_without_steps_leaves_none(self):
+        self.assertNotIn("firstRun", with_first_run({"id": "melonds", "firstRun": ["keys"]}, {"id": "melonds"}))
+
+    def test_a_step_avalon_has_no_words_for_is_a_problem(self):
+        with self.assertRaises(ValueError):
+            with_first_run({"id": "x"}, {"id": "x", "firstRun": ["bios"]})
 
 
 if __name__ == "__main__":

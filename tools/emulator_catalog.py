@@ -29,6 +29,8 @@ USER_AGENT = "Avalon-emulator-catalog (+https://github.com/adrigm/avalon-release
 MOST_BYTES = 1024 * 1024 * 1024
 MOST_EARLIER = 20
 RELEASES_ASKED = 10
+# The kinds of question an emulator asks the first time it opens that Avalon has words for.
+FIRST_RUN_STEPS = ("notifications", "permissions", "userFolder", "gamesFolder", "keys", "firmware")
 
 
 # --- Asking -------------------------------------------------------------------------------------
@@ -213,7 +215,7 @@ def shape(source):
 
 
 def entry_for(source, release, file_facts, sha256, earlier):
-    return {
+    entry = {
         "id": source["id"],
         "package": source["package"],
         "version": release["version"],
@@ -229,6 +231,20 @@ def entry_for(source, release, file_facts, sha256, earlier):
         "shown": source["shown"],
         "earlier": earlier[:MOST_EARLIER],
     }
+    return with_first_run(entry, source)
+
+
+def with_first_run(entry, source):
+    """What the emulator asks the first time it opens, when its source says: Avalon tells it before."""
+    entry = dict(entry)
+    entry.pop("firstRun", None)
+    steps = source.get("firstRun")
+    if steps is not None:
+        unknown = [step for step in steps if step not in FIRST_RUN_STEPS]
+        if unknown:
+            raise ValueError("first run steps Avalon does not know: %s" % ", ".join(unknown))
+        entry["firstRun"] = list(steps)
+    return entry
 
 
 def merge_earlier(*lists, leave_out=None):
@@ -271,7 +287,7 @@ def main(sources_path, catalog_path):
                 entry["earlier"] = merge_earlier(earlier, last.get("earlier"), leave_out=last["sha256"])[:MOST_EARLIER]
                 entry["signers"] = source.get("signers", [])
                 entry["page"], entry["shown"] = source["page"], source["shown"]
-                emulators.append(entry)
+                emulators.append(with_first_run(entry, source))
                 lines.append((sid, entry["version"], "same as before"))
                 continue
             with tempfile.TemporaryDirectory() as folder:
