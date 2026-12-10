@@ -444,7 +444,7 @@ def main(sources_path, catalog_path):
 
     catalog = {
         "schema": 1,
-        "about": "Written every day by the workflow Emulator catalog from emulators/sources.json: do not edit by hand.",
+        "about": "Written four times a day by the workflow Emulator catalog from emulators/sources.json: do not edit by hand.",
         "abi": abis[0],
         "emulators": emulators,
         # Apart from the rest: a launcher that does not know of them never takes one for the version to bring.
