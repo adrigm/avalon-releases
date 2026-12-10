@@ -480,6 +480,180 @@
         "af197308a06e2da1aba4dc6e12e264c3cc895b39be93b865d8052fcc419df0da",
         "4c0220e8b5f20a5ee13d460f56466dcb226f040f336ec4d8f10bdb4447cb9035"
       ]
+    },
+    {
+      "id": "retroarch",
+      "package": "com.retroarch.aarch64",
+      "version": "1.22.2",
+      "versionCode": 1763607214,
+      "versionName": "1.22.2_GIT",
+      "minSdk": 16,
+      "url": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk",
+      "size": 183956821,
+      "sha256": "7bd5d208dfe93cc8e2ea6c04608948ce1a045980f160a58ca2d0993aa20ad213",
+      "published": "2025-11-20T02:54:53Z",
+      "signers": [
+        "d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"
+      ],
+      "page": "https://www.retroarch.com/?page=platforms",
+      "shown": "buildbot.libretro.com",
+      "earlier": []
+    },
+    {
+      "id": "ppsspp",
+      "package": "org.ppsspp.ppsspp",
+      "version": "2.0",
+      "versionCode": 200000000,
+      "versionName": "v2.0",
+      "minSdk": 21,
+      "url": "https://www.ppsspp.org/files/2_0/ppsspp.apk",
+      "size": 47073352,
+      "sha256": "a7595823673b1808c497876a27f814ac9344f564f6bd33dfe9edc2280aa0dba8",
+      "published": "2026-12-09T14:34:58Z",
+      "signers": [
+        "c5342629df16762391907b3297aad122b4c1a8a9e608dfb94217a08e3bbf13a2"
+      ],
+      "page": "https://www.ppsspp.org/download/",
+      "shown": "ppsspp.org",
+      "earlier": []
+    },
+    {
+      "id": "dolphin",
+      "package": "org.dolphinemu.dolphinemu",
+      "version": "2609b",
+      "versionCode": 43134,
+      "versionName": "2609b",
+      "minSdk": 24,
+      "url": "https://dl.dolphin-emu.org/releases/2609b/dolphin-2609b.apk",
+      "size": 21998829,
+      "sha256": "9171e6d39a8d691e5a1fe1e518c56f909768fa837ee21437a06241f87f4b5130",
+      "published": "2026-11-08T01:30:31Z",
+      "signers": [
+        "8e7556d64ce8f7f15e36c4b3380aab0e326431146f9b26d2adee35326951fcab"
+      ],
+      "page": "https://dolphin-emu.org/download/",
+      "shown": "dolphin-emu.org",
+      "earlier": []
+    }
+  ],
+  "nightly": [
+    {
+      "id": "retroarch",
+      "package": "com.retroarch.aarch64",
+      "version": "2026-12-09",
+      "versionCode": 1796843271,
+      "versionName": "1.22.2_GIT",
+      "minSdk": 21,
+      "url": "https://buildbot.libretro.com/nightly/android/2026-12-09-RetroArch_aarch64.apk",
+      "size": 198725740,
+      "sha256": "4945118833e55802b9be52265458eb9b2f86761d8ab57525d7eee0870a2ca2f4",
+      "published": "2026-12-09T19:15:16Z",
+      "signers": [
+        "d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"
+      ],
+      "page": "https://buildbot.libretro.com/nightly/android/",
+      "shown": "buildbot.libretro.com",
+      "earlier": []
+    },
+    {
+      "id": "ppsspp",
+      "package": "org.ppsspp.ppsspp",
+      "version": "2.0",
+      "versionCode": 200000000,
+      "versionName": "v2.0",
+      "minSdk": 21,
+      "url": "https://builds.ppsspp.org/builds/v2.0/ppsspp_v2.0.apk",
+      "size": 47067352,
+      "sha256": "3393719028fe7f7bd17243385061bdd9b5573f8cb5c8c855dc7150642610a5c7",
+      "published": "2026-12-09T13:56:33Z",
+      "signers": [
+        "c5342629df16762391907b3297aad122b4c1a8a9e608dfb94217a08e3bbf13a2"
+      ],
+      "page": "https://www.ppsspp.org/devbuilds/",
+      "shown": "builds.ppsspp.org",
+      "earlier": []
+    },
+    {
+      "id": "dolphin",
+      "package": "org.dolphinemu.dolphinemu",
+      "version": "2609-358",
+      "versionCode": 43381,
+      "versionName": "2609-358",
+      "minSdk": 24,
+      "url": "https://dl.dolphin-emu.org/builds/80/b8/dolphin-master-2609-358.apk",
+      "size": 22315058,
+      "sha256": "fa89911bc5aa837a56f4a207ca875e4e97557f118f8224912fb8b226dc96ff59",
+      "published": "2026-12-07T18:27:09Z",
+      "signers": [
+        "8e7556d64ce8f7f15e36c4b3380aab0e326431146f9b26d2adee35326951fcab"
+      ],
+      "page": "https://dolphin-emu.org/download/",
+      "shown": "dolphin-emu.org",
+      "earlier": []
+    },
+    {
+      "id": "azahar",
+      "package": "org.azahar_emu.azahar",
+      "version": "2127.1",
+      "versionCode": 34437200,
+      "versionName": "2127.1-vanilla",
+      "minSdk": 29,
+      "url": "https://github.com/azahar-emu/azahar/releases/download/2127.1/azahar-android-vanilla-2127.1.apk",
+      "size": 51235759,
+      "sha256": "237e005c31f547b85d2483aa35ad63b789a222c0fc211ec8c93f2cb1c9eda600",
+      "published": "2026-11-29T21:38:39Z",
+      "signers": [
+        "5ba2563e0d13fae2aba067d1c230cd1c863a93005c10d648ce5b331792aa0af1"
+      ],
+      "page": "https://github.com/azahar-emu/azahar/releases/latest",
+      "shown": "github.com/azahar-emu/azahar",
+      "earlier": [
+        "06f93611ef19e03f60c5ec91063fe7e29e3f20ff456e77139dfd91106e19e1f6",
+        "54b22d5c6c25383944b99806b8722fd0f738e42eaccd8cea9fc11695081ef196",
+        "3e3b4ed9ea6d072f1cc39c78446cca6dcc1a9716eceb83343d2587ab0887a395",
+        "4f8b34bd43c0a2306c42933bebc508b2495bc7849943d274369af3e4e92224e9",
+        "1c551974b53593f1d47477c665411464725f9e95644dc5c8437e8ccdc910c6af",
+        "bb33214bc29357c388300b0cba59631debd620b1fdaf23d5ecdcb0f80745508b",
+        "65e75811387f74b269f1b13f754b51f0a902ffaa8304cc3adb7add5d491005b5",
+        "00ed7f28c9604af8cffbf83a072cfd487074a298c2d0cda2fa6168212d2d1c01",
+        "89edd733f475595eec3e0ce5fb127d44e3f2d176378dfb0f4d91e80a4755666b"
+      ]
+    },
+    {
+      "id": "melonds",
+      "package": "me.magnum.melonds.nightly",
+      "version": "2026-11-20",
+      "versionCode": 41,
+      "versionName": "2.0.1 (909647b) GH (NIGHTLY)",
+      "minSdk": 24,
+      "url": "https://github.com/rafaelvcaetano/melonDS-android/releases/download/nightly-release/app-gitHub-nightly-release.apk",
+      "size": 20440431,
+      "sha256": "03ef80ab1ca907c67f8210286e0cf7dcd20dfbfeb054cacce8776f2353ed893e",
+      "published": "2026-11-20T01:32:35Z",
+      "signers": [
+        "0493bb8749289f0304cc868489dd68b930c19ccc4dce2da876bfe6b9bdbabebc"
+      ],
+      "page": "https://github.com/rafaelvcaetano/melonDS-android/releases/tag/nightly-release",
+      "shown": "github.com/rafaelvcaetano/melonDS-android",
+      "earlier": []
+    },
+    {
+      "id": "eden",
+      "package": "dev.eden.eden_emulator.nightly",
+      "version": "2026-12-08",
+      "versionCode": 34510308,
+      "versionName": "84aa4b9",
+      "minSdk": 33,
+      "url": "https://nightly.eden-emu.dev/v1796709313.34de325f73/Eden-Android-34de325f73-standard.apk",
+      "size": 28815680,
+      "sha256": "a05c92bff5da24268e137c1e4fd8a79f29b66ee1e428dc0c9f4a276555e0aaca",
+      "published": "2026-12-08T07:01:44+00:00",
+      "signers": [
+        "7fca26483b2d1b3dc3e6d9bb836e2fee18f09dc644353befd2fce8606bd2a40a"
+      ],
+      "page": "https://nightly.eden-emu.dev/",
+      "shown": "nightly.eden-emu.dev",
+      "earlier": []
     }
   ],
   "recommended": {
