@@ -180,6 +180,8 @@ def newest(entries, source, abis):
             "size": size,
             "published_sha256": digest_of(asset),
             "published": release.get("published_at") or release.get("created_at"),
+            # A release published again and again under one tag keeps its first date: its file says when it was built.
+            "file_updated": asset.get("updated_at"),
         }
     if found is None:
         return "none", None, None
@@ -263,6 +265,9 @@ def listed(source, token, abis):
         state, release, earlier = newest(answer if isinstance(answer, list) else [answer], source, abis)
         if state != "found":
             return state, None, None
+        if source.get("tag") and release.get("file_updated"):
+            release = dict(release, published=release["file_updated"])
+        release.pop("file_updated", None)
         if source.get("dated"):
             release = dict(release, version=dated_version(release))
         return state, release, earlier

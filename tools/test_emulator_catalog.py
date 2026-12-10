@@ -137,6 +137,13 @@ class PreviewsTest(unittest.TestCase):
         state, release, _ = newest(entries, dict(self.SOURCE, previews=False), ARM64)
         self.assertEqual("2127", release["version"])
 
+    def test_a_release_published_again_tells_when_its_file_was_built(self):
+        entries = {"tag_name": "nightly-release", "prerelease": True, "published_at": "2023-07-28T00:00:00Z",
+                   "assets": [{"name": "melonDS-nightly.apk", "browser_download_url": self.SOURCE["downloads"] + "nightly-release/melonDS-nightly.apk",
+                               "size": 5, "updated_at": "2026-12-08T03:00:00Z"}]}
+        state, release, _ = newest([entries], self.SOURCE, ARM64)
+        self.assertEqual(("found", "2023-07-28T00:00:00Z", "2026-12-08T03:00:00Z"), (state, release["published"], release["file_updated"]))
+
     def test_a_build_named_after_a_commit_is_named_after_its_day(self):
         self.assertEqual("2026-12-08", dated_version({"version": "1796709313.34de325f73", "published": "2026-12-08T07:01:44+00:00"}))
         self.assertEqual("nightly-release", dated_version({"version": "nightly-release", "published": None}))
