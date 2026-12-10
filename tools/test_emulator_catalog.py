@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from emulator_catalog import dated_version, index_versions, newest, pick, ppsspp_latest, with_first_run  # noqa: E402
+from emulator_catalog import dated_version, dolphin_latest, index_versions, newest, pick, ppsspp_latest, with_first_run  # noqa: E402
 
 ARM64 = ["arm64-v8a", "armeabi-v7a", "armeabi"]
 
@@ -140,3 +140,17 @@ class PreviewsTest(unittest.TestCase):
     def test_a_build_named_after_a_commit_is_named_after_its_day(self):
         self.assertEqual("2026-12-08", dated_version({"version": "1796709313.34de325f73", "published": "2026-12-08T07:01:44+00:00"}))
         self.assertEqual("nightly-release", dated_version({"version": "nightly-release", "published": None}))
+
+
+class DolphinTest(unittest.TestCase):
+    SOURCE = {"dolphinUpdate": {"latest": "https://dolphin-emu.org/update/latest/dev", "system": "Android"}}
+
+    def test_the_file_for_android_of_the_last_build(self):
+        answer = {"shortrev": "2609-358", "date": "2026-12-07T18:27:09.620Z", "artifacts": [
+            {"system": "Linux x64 (AppImage)", "url": "https://dl.dolphin-emu.org/builds/89/66/dolphin-master-2609-358.AppImage"},
+            {"system": "Android", "url": "https://dl.dolphin-emu.org/builds/80/b8/dolphin-master-2609-358.apk"}]}
+        self.assertEqual(("2609-358", "https://dl.dolphin-emu.org/builds/80/b8/dolphin-master-2609-358.apk", "2026-12-07T18:27:09Z"),
+                         dolphin_latest(answer, self.SOURCE))
+
+    def test_none_for_android_is_none(self):
+        self.assertIsNone(dolphin_latest({"shortrev": "2609b", "artifacts": [{"system": "Windows", "url": "x.7z"}]}, self.SOURCE))

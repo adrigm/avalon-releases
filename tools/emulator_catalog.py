@@ -9,7 +9,7 @@ which Avalon only reads for a player who asked for them.
 A source lists its versions in one of three ways: as GitHub lists the releases of a repository
 ("github", or "feed" with the same shape), as links on a page of its makers ("index": the page, a
 pattern with the version in it, and the address of the file of a version), or as the build server
-of PPSSPP tells its last build ("ppssppBuilds").
+of PPSSPP ("ppssppBuilds") or the update service of Dolphin ("dolphinUpdate") tell their last build.
 
     python3 -I tools/emulator_catalog.py emulators/sources.json emulators/catalog.json
 
@@ -221,6 +221,19 @@ def ppsspp_latest(status, source, abis):
     return version, builds["files"] + description + "/" + files[index], made
 
 
+def dolphin_latest(answer, source):
+    """The version Dolphin's update service says is the last of its track, as (version, address of the file for Android, when it was made)."""
+    system = source["dolphinUpdate"].get("system", "Android")
+    version = (answer.get("shortrev") or "").strip()
+    urls = [a.get("url") for a in answer.get("artifacts") or [] if a.get("system") == system and (a.get("url") or "").endswith(".apk")]
+    if not version or len(urls) != 1:
+        return None
+    made = None
+    if answer.get("date"):
+        made = datetime.datetime.fromisoformat(answer["date"].replace("Z", "+00:00")).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return version, urls[0], made
+
+
 def dated_version(release):
     """The name of a build named after a commit, or published again and again under one tag: the day it was published."""
     return (release.get("published") or "")[:10] or release["version"]
@@ -235,8 +248,11 @@ def listed(source, token, abis):
         version, url = versions[0]
         size, published = head(url)
         release = {"version": version, "url": url, "size": size, "published_sha256": None, "published": published}
-    elif "ppssppBuilds" in source:
-        latest = ppsspp_latest(json.loads(fetch(source["ppssppBuilds"]["status"])), source, abis)
+    elif "ppssppBuilds" in source or "dolphinUpdate" in source:
+        if "ppssppBuilds" in source:
+            latest = ppsspp_latest(json.loads(fetch(source["ppssppBuilds"]["status"])), source, abis)
+        else:
+            latest = dolphin_latest(json.loads(fetch(source["dolphinUpdate"]["latest"])), source)
         if latest is None:
             return "none", None, None
         version, url, made = latest
