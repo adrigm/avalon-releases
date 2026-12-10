@@ -1,5 +1,5 @@
 {
-  "about": "Written by hand. Where the makers of each emulator publish its Android app, how to tell which file is the one for a handheld, and the keys they sign it with (SHA-256 of the certificate, as apksigner prints it). The daily workflow reads these places and writes catalog.json. A new source is only added after reading its license, its code and its releases by hand. firstRun: what the emulator asks the first time it opens, in kinds Avalon has words for (notifications, permissions, userFolder, gamesFolder, keys, firmware), checked on the emulator itself.",
+  "about": "Written by hand. Where the makers of each emulator publish its Android app, how to tell which file is the one for a handheld, and the keys they sign it with (SHA-256 of the certificate, as apksigner prints it). The daily workflow reads these places and writes catalog.json. A new source is only added after reading its license, its code and its releases by hand. firstRun: what the emulator asks the first time it opens, in kinds Avalon has words for (notifications, permissions, userFolder, gamesFolder, keys, firmware), checked on the emulator itself. A source lists its versions as GitHub does (github, or feed), as links on a page of its makers (index: the page, a pattern with (?P<version>…) and the address of the file of a version; dots turns 1_20 into 1.20), or as PPSSPP's build server tells its last build (ppssppBuilds). nightly: the builds some makers publish every day, for the players who ask for them: the same app as the stable one where package is the same, another app beside it where it is not. previews: their previews count as versions; tag: one release published again and again under that tag; dated: its version is the day it was published, for builds named after a commit or under one tag.",
   "abis": ["arm64-v8a", "armeabi-v7a", "armeabi"],
   "sources": [
     {"id": "azahar", "package": "org.azahar_emu.azahar", "github": "azahar-emu/azahar", "prefer": "vanilla",
@@ -43,7 +43,36 @@
     {"id": "gbaduo", "package": "com.khumam.gbaduo", "github": "khumam/gba-duo",
      "signers": ["2e0699b2ed8e90312cc8da369b34679c9f14ecc73374a2a43efc4d0a4da56d3b"]},
     {"id": "retrods", "package": "io.github.iosue_iulianus.retrods", "github": "iosue-iulianus/retro-ds",
-     "signers": ["263c322111bd9731f97e7925c0cdb4e9e7c5fd5e5280938d76dafef71a6f055c"]}
+     "signers": ["263c322111bd9731f97e7925c0cdb4e9e7c5fd5e5280938d76dafef71a6f055c"]},
+    {"id": "retroarch", "package": "com.retroarch.aarch64",
+     "index": {"page": "https://buildbot.libretro.com/stable/", "pattern": "href=\"/stable/(?P<version>\\d+(?:\\.\\d+)+)/\"",
+               "url": "https://buildbot.libretro.com/stable/{version}/android/RetroArch_aarch64.apk"},
+     "downloads": "https://buildbot.libretro.com/stable/", "page": "https://www.retroarch.com/?page=platforms", "shown": "buildbot.libretro.com",
+     "signers": ["d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"]},
+    {"id": "ppsspp", "package": "org.ppsspp.ppsspp",
+     "index": {"page": "https://www.ppsspp.org/download/", "pattern": "https://www\\.ppsspp\\.org/files/(?P<version>\\d+(?:_\\d+)*)/ppsspp\\.apk",
+               "url": "https://www.ppsspp.org/files/{version}/ppsspp.apk", "dots": true},
+     "downloads": "https://www.ppsspp.org/files/", "page": "https://www.ppsspp.org/download/", "shown": "ppsspp.org",
+     "signers": ["c5342629df16762391907b3297aad122b4c1a8a9e608dfb94217a08e3bbf13a2"]}
+  ],
+  "nightly": [
+    {"id": "retroarch", "package": "com.retroarch.aarch64",
+     "index": {"page": "https://buildbot.libretro.com/nightly/android/", "pattern": "href=\"/nightly/android/(?P<version>\\d{4}-\\d{2}-\\d{2})-RetroArch_aarch64\\.apk\"",
+               "url": "https://buildbot.libretro.com/nightly/android/{version}-RetroArch_aarch64.apk"},
+     "downloads": "https://buildbot.libretro.com/nightly/android/", "page": "https://buildbot.libretro.com/nightly/android/", "shown": "buildbot.libretro.com",
+     "signers": ["d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"]},
+    {"id": "ppsspp", "package": "org.ppsspp.ppsspp",
+     "ppssppBuilds": {"status": "https://builds.ppsspp.org/meta/status.json", "files": "https://builds.ppsspp.org/builds/", "platform": "Android"},
+     "downloads": "https://builds.ppsspp.org/builds/", "page": "https://www.ppsspp.org/devbuilds/", "shown": "builds.ppsspp.org",
+     "signers": ["c5342629df16762391907b3297aad122b4c1a8a9e608dfb94217a08e3bbf13a2"]},
+    {"id": "azahar", "package": "org.azahar_emu.azahar", "github": "azahar-emu/azahar", "prefer": "vanilla", "previews": true,
+     "signers": ["5ba2563e0d13fae2aba067d1c230cd1c863a93005c10d648ce5b331792aa0af1"]},
+    {"id": "melonds", "package": "me.magnum.melonds.nightly", "github": "rafaelvcaetano/melonDS-android", "tag": "nightly-release",
+     "previews": true, "dated": true},
+    {"id": "eden", "package": "dev.eden.eden_emulator.nightly", "feed": "https://nightly.eden-emu.dev/latest/release.json",
+     "downloads": "https://nightly.eden-emu.dev/", "page": "https://nightly.eden-emu.dev/", "shown": "nightly.eden-emu.dev",
+     "prefer": "standard", "dated": true,
+     "signers": ["7fca26483b2d1b3dc3e6d9bb836e2fee18f09dc644353befd2fce8606bd2a40a"]}
   ],
   "recommended": {
     "about": "The emulator Avalon puts first for each platform, by the emulator ids of Avalon. dual: handhelds with two screens. single: the rest. A platform left out keeps Avalon's own order.",

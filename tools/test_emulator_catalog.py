@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from emulator_catalog import newest, pick, with_first_run  # noqa: E402
+from emulator_catalog import dated_version, index_versions, newest, pick, ppsspp_latest, with_first_run  # noqa: E402
 
 ARM64 = ["arm64-v8a", "armeabi-v7a", "armeabi"]
 
@@ -81,3 +81,62 @@ class FirstRunTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class IndexTest(unittest.TestCase):
+    RETROARCH = {"index": {"page": "https://buildbot.libretro.com/stable/",
+                           "pattern": r'href="/stable/(?P<version>\d+(?:\.\d+)+)/"',
+                           "url": "https://buildbot.libretro.com/stable/{version}/android/RetroArch_aarch64.apk"}}
+    PPSSPP = {"index": {"page": "https://www.ppsspp.org/download/",
+                        "pattern": r"https://www\.ppsspp\.org/files/(?P<version>\d+(?:_\d+)*)/ppsspp\.apk",
+                        "url": "https://www.ppsspp.org/files/{version}/ppsspp.apk", "dots": True}}
+
+    def test_the_newest_by_its_numbers_not_by_its_letters(self):
+        page = '<a href="/stable/1.9.9/">x</a><a href="/stable/1.22.2/">y</a><a href="/stable/1.22.10/">z</a><a href="/stable/altstore.json">'
+        versions = index_versions(page, self.RETROARCH)
+        self.assertEqual(["1.22.10", "1.22.2", "1.9.9"], [v for v, _ in versions])
+        self.assertEqual("https://buildbot.libretro.com/stable/1.22.10/android/RetroArch_aarch64.apk", versions[0][1])
+
+    def test_underscores_are_points_in_the_name_but_not_in_the_address(self):
+        page = ('href="https://www.ppsspp.org/files/1_20_4/ppsspp.apk" href="https://www.ppsspp.org/files/2_0/ppsspp_vr.apk" '
+                'href="https://www.ppsspp.org/files/2_0/ppsspp.apk" href="https://www.ppsspp.org/files/2_0/ppsspp.apk"')
+        versions = index_versions(page, self.PPSSPP)
+        self.assertEqual([("2.0", "https://www.ppsspp.org/files/2_0/ppsspp.apk"), ("1.20.4", "https://www.ppsspp.org/files/1_20_4/ppsspp.apk")], versions)
+
+    def test_days_sort_as_days(self):
+        source = {"index": {"pattern": r"/(?P<version>\d{4}-\d{2}-\d{2})-RetroArch_aarch64\.apk", "url": "{version}"}}
+        page = "/2026-11-30-RetroArch_aarch64.apk /2026-12-09-RetroArch_aarch64.apk /2026-12-09-RetroArch.apk"
+        self.assertEqual(["2026-12-09", "2026-11-30"], [v for v, _ in index_versions(page, source)])
+
+
+class PpssppBuildsTest(unittest.TestCase):
+    SOURCE = {"ppssppBuilds": {"files": "https://builds.ppsspp.org/builds/", "platform": "Android"}}
+
+    def test_the_last_build_and_its_file(self):
+        status = {"latest": {"description": "v2.0-5-g8b7632cf1c04", "date": "2026-12-09 23:52:35 +0100",
+                             "builds": {"Android": ["ppsspp_v2.0-5-g8b7632cf1c04.apk"], "AndroidVR": ["ppsspp_vr.apk"]}}}
+        self.assertEqual(("2.0-5-g8b7632cf1c04", "https://builds.ppsspp.org/builds/v2.0-5-g8b7632cf1c04/ppsspp_v2.0-5-g8b7632cf1c04.apk",
+                          "2026-12-09T22:52:35Z"), ppsspp_latest(status, self.SOURCE, ARM64))
+
+    def test_no_file_for_android_is_none(self):
+        status = {"latest": {"description": "v2.0", "builds": {"Android": [], "Windows": ["x.zip"]}}}
+        self.assertIsNone(ppsspp_latest(status, self.SOURCE, ARM64))
+
+
+class PreviewsTest(unittest.TestCase):
+    SOURCE = {"downloads": "https://github.com/a/b/releases/download/", "previews": True}
+
+    def test_a_preview_is_the_newest_where_the_source_is_the_previews(self):
+        entries = [
+            {"tag_name": "2128-rc1", "prerelease": True, "published_at": "2026-12-09T00:00:00Z",
+             "assets": [{"name": "emu.apk", "browser_download_url": self.SOURCE["downloads"] + "2128-rc1/emu.apk", "size": 5}]},
+            {"tag_name": "2127", "assets": [{"name": "emu.apk", "browser_download_url": self.SOURCE["downloads"] + "2127/emu.apk", "size": 5}]},
+        ]
+        state, release, _ = newest(entries, self.SOURCE, ARM64)
+        self.assertEqual(("found", "2128-rc1"), (state, release["version"]))
+        state, release, _ = newest(entries, dict(self.SOURCE, previews=False), ARM64)
+        self.assertEqual("2127", release["version"])
+
+    def test_a_build_named_after_a_commit_is_named_after_its_day(self):
+        self.assertEqual("2026-12-08", dated_version({"version": "1796709313.34de325f73", "published": "2026-12-08T07:01:44+00:00"}))
+        self.assertEqual("nightly-release", dated_version({"version": "nightly-release", "published": None}))

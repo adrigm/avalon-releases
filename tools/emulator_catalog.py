@@ -2,7 +2,14 @@
 """
 Writes the catalog of emulators Avalon installs and updates: for each source in sources.json, the
 newest version its makers published, the one file of it for a handheld, and what that file is,
-read from the file itself (package, version code, key it is signed with, SHA-256).
+read from the file itself (package, version code, key it is signed with, SHA-256). The sources in
+"nightly" are the builds some makers publish every day: they go to the catalog's own "nightly" list,
+which Avalon only reads for a player who asked for them.
+
+A source lists its versions in one of three ways: as GitHub lists the releases of a repository
+("github", or "feed" with the same shape), as links on a page of its makers ("index": the page, a
+pattern with the version in it, and the address of the file of a version), or as the build server
+of PPSSPP tells its last build ("ppssppBuilds").
 
     python3 -I tools/emulator_catalog.py emulators/sources.json emulators/catalog.json
 
@@ -15,6 +22,7 @@ when set, is sent to api.github.com and nowhere else.
 """
 
 import datetime
+import email.utils
 import glob
 import hashlib
 import json
@@ -63,6 +71,18 @@ def download(url, size, folder):
     if got != size:
         raise ValueError("%d bytes, not %d" % (got, size))
     return path, digest.hexdigest()
+
+
+def head(url):
+    """The size of the file at url and when it last changed, as its server says, without downloading it."""
+    request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=60) as answer:
+        size = int(answer.headers.get("Content-Length") or 0)
+        modified = answer.headers.get("Last-Modified")
+    published = None
+    if modified:
+        published = email.utils.parsedate_to_datetime(modified).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return size, published
 
 
 # --- Which file -----------------------------------------------------------------------------------
@@ -115,7 +135,8 @@ def digest_of(asset):
 def newest(entries, source, abis):
     """
     ("found", release, earlier digests), ("unclear", None, None) or ("none", None, None), from the
-    versions as GitHub lists them: drafts never, previews only after the version found.
+    versions as GitHub lists them: drafts never, previews only after the version found, unless the
+    source is the previews of its makers ("previews").
     """
     found = None
     earlier = []
@@ -123,7 +144,7 @@ def newest(entries, source, abis):
     for release in entries:
         if not isinstance(release, dict) or release.get("draft"):
             continue
-        if release.get("prerelease") and found is None:
+        if release.get("prerelease") and found is None and not source.get("previews"):
             continue
         apps = []
         seen = set()
@@ -163,6 +184,77 @@ def newest(entries, source, abis):
     if found is None:
         return "none", None, None
     return "found", found, [d for d in earlier if d != found["published_sha256"]]
+
+
+def number_key(version):
+    """A version as numbers to sort by: "1.22.2" before "1.22.10", "2026-12-09" after "2026-11-30"."""
+    return [int(part) for part in re.findall(r"\d+", version)]
+
+
+def index_versions(page, source):
+    """The versions a page of the makers links to, newest first, each as (its name, the address of its file)."""
+    index = source["index"]
+    found = {}
+    for match in re.finditer(index["pattern"], page):
+        raw = match.group("version")
+        found[raw] = index["url"].format(version=raw)
+    ordered = sorted(found.items(), key=lambda item: number_key(item[0]), reverse=True)
+    return [(raw.replace("_", ".") if index.get("dots") else raw, url) for raw, url in ordered]
+
+
+def ppsspp_latest(status, source, abis):
+    """
+    The last build PPSSPP's build server finished, as (version, address of its file, when it was
+    made), or None when it has no file for Android that can be told for a handheld.
+    """
+    builds = source["ppssppBuilds"]
+    latest = status.get("latest") or {}
+    description = (latest.get("description") or "").strip()
+    files = (latest.get("builds") or {}).get(builds.get("platform", "Android")) or []
+    index = pick(files, source.get("prefer"), abis, source.get("avoid"))
+    if not description or index is None:
+        return None
+    made = None
+    if latest.get("date"):
+        made = datetime.datetime.strptime(latest["date"], "%Y-%m-%d %H:%M:%S %z").astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    version = description[1:] if description.startswith("v") else description
+    return version, builds["files"] + description + "/" + files[index], made
+
+
+def dated_version(release):
+    """The name of a build named after a commit, or published again and again under one tag: the day it was published."""
+    return (release.get("published") or "")[:10] or release["version"]
+
+
+def listed(source, token, abis):
+    """("found", release, earlier digests), ("unclear", …) or ("none", …), however the source lists its versions."""
+    if "index" in source:
+        versions = index_versions(fetch(source["index"]["page"]), source)
+        if not versions:
+            return "none", None, None
+        version, url = versions[0]
+        size, published = head(url)
+        release = {"version": version, "url": url, "size": size, "published_sha256": None, "published": published}
+    elif "ppssppBuilds" in source:
+        latest = ppsspp_latest(json.loads(fetch(source["ppssppBuilds"]["status"])), source, abis)
+        if latest is None:
+            return "none", None, None
+        version, url, made = latest
+        size, published = head(url)
+        release = {"version": version, "url": url, "size": size, "published_sha256": None, "published": made or published}
+    else:
+        answer = json.loads(fetch(source["feed"], token))
+        state, release, earlier = newest(answer if isinstance(answer, list) else [answer], source, abis)
+        if state != "found":
+            return state, None, None
+        if source.get("dated"):
+            release = dict(release, version=dated_version(release))
+        return state, release, earlier
+    if release["size"] <= 0:
+        raise ValueError("its server does not say how big %s is" % url)
+    if not url.startswith(source["downloads"]):
+        raise ValueError("%s is not under %s" % (url, source["downloads"]))
+    return "found", release, []
 
 
 # --- What a file is -------------------------------------------------------------------------------
@@ -206,6 +298,10 @@ def shape(source):
     """Fills in what a GitHub source leaves out."""
     source = dict(source)
     repository = source.get("github")
+    if repository and source.get("tag"):
+        # One release its makers publish again and again under the same tag.
+        source.setdefault("feed", "https://api.github.com/repos/%s/releases/tags/%s" % (repository, source["tag"]))
+        source.setdefault("page", "https://github.com/%s/releases/tag/%s" % (repository, source["tag"]))
     if repository:
         source.setdefault("feed", "https://api.github.com/repos/%s/releases?per_page=%d" % (repository, RELEASES_ASKED))
         source.setdefault("downloads", "https://github.com/%s/releases/download/" % repository)
@@ -256,26 +352,17 @@ def merge_earlier(*lists, leave_out=None):
     return merged
 
 
-def main(sources_path, catalog_path):
-    with open(sources_path, encoding="utf-8") as handle:
-        sources = json.load(handle)
-    before = {}
-    if os.path.exists(catalog_path):
-        with open(catalog_path, encoding="utf-8") as handle:
-            before = {e["id"]: e for e in json.load(handle).get("emulators", [])}
-    token = os.environ.get("GITHUB_TOKEN")
-    abis = sources["abis"]
-    aapt2, apksigner = build_tool("aapt2"), build_tool("apksigner")
-
-    emulators, problems, news, lines = [], [], [], []
-    for raw in sources["sources"]:
+def read_all(raws, before, token, abis, tools, lines, problems, news, label=""):
+    """The entries of a list of sources: each new file downloaded and checked, a source that fails keeping its last good entry."""
+    aapt2, apksigner = tools
+    entries = []
+    for raw in raws:
         source = shape(raw)
         sid = source["id"]
+        name = sid + label
         last = before.get(sid)
         try:
-            listed = json.loads(fetch(source["feed"], token))
-            entries = listed if isinstance(listed, list) else [listed]
-            state, release, earlier = newest(entries, source, abis)
+            state, release, earlier = listed(source, token, abis)
             if state == "unclear":
                 raise ValueError("its newest version has several apps and none can be told for a handheld")
             if state == "none":
@@ -287,8 +374,8 @@ def main(sources_path, catalog_path):
                 entry["earlier"] = merge_earlier(earlier, last.get("earlier"), leave_out=last["sha256"])[:MOST_EARLIER]
                 entry["signers"] = source.get("signers", [])
                 entry["page"], entry["shown"] = source["page"], source["shown"]
-                emulators.append(with_first_run(entry, source))
-                lines.append((sid, entry["version"], "same as before"))
+                entries.append(with_first_run(entry, source))
+                lines.append((name, entry["version"], "same as before"))
                 continue
             with tempfile.TemporaryDirectory() as folder:
                 path, sha256 = download(release["url"], release["size"], folder)
@@ -306,20 +393,41 @@ def main(sources_path, catalog_path):
                 raise ValueError("%s has version code %d, below the %d of %s" % (release["version"], facts["versionCode"], last["versionCode"], last["version"]))
             earlier = merge_earlier(earlier, [last["sha256"]] if last else [], last.get("earlier") if last else [], leave_out=sha256)
             entry = entry_for(source, release, facts, sha256, earlier)
-            emulators.append(entry)
-            news.append("%s %s" % (sid, release["version"]))
-            lines.append((sid, release["version"], "new: code %d" % facts["versionCode"]))
+            entries.append(entry)
+            news.append("%s %s" % (name, release["version"]))
+            lines.append((name, release["version"], "new: code %d" % facts["versionCode"]))
         except Exception as error:  # One source failing leaves the others, and its last good entry, as they are.
-            problems.append("%s: %s" % (sid, error))
+            problems.append("%s: %s" % (name, error))
             if last:
-                emulators.append(last)
-            lines.append((sid, last["version"] if last else "-", "PROBLEM: %s" % error))
+                entries.append(last)
+            lines.append((name, last["version"] if last else "-", "PROBLEM: %s" % error))
+    return entries
+
+
+def main(sources_path, catalog_path):
+    with open(sources_path, encoding="utf-8") as handle:
+        sources = json.load(handle)
+    before, before_nightly = {}, {}
+    if os.path.exists(catalog_path):
+        with open(catalog_path, encoding="utf-8") as handle:
+            written = json.load(handle)
+        before = {e["id"]: e for e in written.get("emulators", [])}
+        before_nightly = {e["id"]: e for e in written.get("nightly", [])}
+    token = os.environ.get("GITHUB_TOKEN")
+    abis = sources["abis"]
+    tools = build_tool("aapt2"), build_tool("apksigner")
+
+    problems, news, lines = [], [], []
+    emulators = read_all(sources["sources"], before, token, abis, tools, lines, problems, news)
+    nightly = read_all(sources.get("nightly", []), before_nightly, token, abis, tools, lines, problems, news, label=" nightly")
 
     catalog = {
         "schema": 1,
         "about": "Written every day by the workflow Emulator catalog from emulators/sources.json: do not edit by hand.",
         "abi": abis[0],
         "emulators": emulators,
+        # Apart from the rest: a launcher that does not know of them never takes one for the version to bring.
+        "nightly": nightly,
         "recommended": {key: value for key, value in sources.get("recommended", {}).items() if key != "about"},
     }
     with open(catalog_path, "w", encoding="utf-8") as handle:
@@ -341,7 +449,7 @@ def main(sources_path, catalog_path):
             handle.write("| Emulator | Version | |\n|---|---|---|\n")
             for sid, version, what in lines:
                 handle.write("| %s | %s | %s |\n" % (sid, version, what.replace("|", "/")))
-    print("%d emulators, %d new, %d problems, at %s" % (len(emulators), len(news), len(problems),
+    print("%d emulators, %d nightly, %d new, %d problems, at %s" % (len(emulators), len(nightly), len(news), len(problems),
                                                         datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")))
 
 
