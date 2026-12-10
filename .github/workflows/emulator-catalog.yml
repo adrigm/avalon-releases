@@ -1,4 +1,4 @@
-# Every day, reads where the makers of each emulator publish its Android app (emulators/sources.json)
+# Four times a day, reads where the makers of each emulator publish its Android app (emulators/sources.json)
 # and writes emulators/catalog.json, which Avalon reads to install and update emulators. Each new
 # file is downloaded once and checked: package, version code, signing key and SHA-256. Also when
 # the sources change on main. On a pull request it only reads and checks, and publishes nothing.
@@ -6,7 +6,9 @@ name: Emulator catalog
 
 on:
   schedule:
-    - cron: "17 5 * * *"
+    # Every six hours, off the top of the hour: GitHub delays scheduled runs when it is busy, and
+    # now and then drops one, so a run missed is made up by the next one, not a day later.
+    - cron: "17 5,11,17,23 * * *"
   workflow_dispatch:
   # A change to the sources is in the catalog at once.
   push:
