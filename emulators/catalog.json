@@ -176,20 +176,22 @@
     {
       "id": "vita3k",
       "package": "org.vita3k.emulator",
-      "version": "4551",
+      "version": "4553",
       "versionCode": 21,
       "versionName": "0.2.1",
       "minSdk": 28,
-      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4551/vita3k-4551-03f2ee95-android.apk",
-      "size": 30005443,
-      "sha256": "4460fd0c8bb164dcdc5690c1928997dd8f964e5c47010f9ecc5198b6aa9a04b3",
-      "published": "2026-12-10T02:44:27Z",
+      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4553/vita3k-4553-fbbdf078-android.apk",
+      "size": 30004527,
+      "sha256": "dd37ec7177781b6fba3a87ebb9c871ad586e6fbc004096465dbbf18cd9e7acc9",
+      "published": "2026-12-11T03:44:06Z",
       "signers": [
         "eadeff93b5fb0317051111f77d56abbaa0e6716cc847969926aa36dac4beb202"
       ],
       "page": "https://github.com/Vita3K/Vita3K-builds/releases/latest",
       "shown": "github.com/Vita3K/Vita3K-builds",
       "earlier": [
+        "df0874b8f0dda78aa0ef9573d4c24e5ec9cee9f197c2ace9caf48b87e8978404",
+        "4460fd0c8bb164dcdc5690c1928997dd8f964e5c47010f9ecc5198b6aa9a04b3",
         "93da584ca4314df30a3b7d8a40ade32fa5ab3d56f6d1693d62da3604209618c3",
         "27d4e52b6baca362ff550306858a548fbd7d20eb59f0a78cda24173d1e48e514",
         "e91c91b0ef3e4ff69fafaf4a2139505977f3c5de37d49e5c7da311aa8d1804be",
@@ -405,20 +407,21 @@
     {
       "id": "gbads",
       "package": "io.github.kyannon.gbads",
-      "version": "1.9",
-      "versionCode": 974,
-      "versionName": "1.9",
+      "version": "1.9.1",
+      "versionCode": 992,
+      "versionName": "1.9.1",
       "minSdk": 26,
-      "url": "https://github.com/kyannon/gba-ds/releases/download/v1.9/gba-ds-v1.9-android.apk",
-      "size": 44908504,
-      "sha256": "ee875bce40a2c7cce14f03b0cec3dc4068d70b470bf44c096c5edd56e94ccad6",
-      "published": "2026-12-08T20:24:58Z",
+      "url": "https://github.com/kyannon/gba-ds/releases/download/v1.9.1/gba-ds-v1.9.1-android.apk",
+      "size": 45176672,
+      "sha256": "2870acd192f5cebcf77aba048c22b454d9c8eb5eff0226a62e001f2b706eba1b",
+      "published": "2026-12-10T23:35:42Z",
       "signers": [
         "95241fdd11b567f6d680c4c7678ebbf6463c52a6e3c9505b14c6a7962f046958"
       ],
       "page": "https://github.com/kyannon/gba-ds/releases/latest",
       "shown": "github.com/kyannon/gba-ds",
       "earlier": [
+        "ee875bce40a2c7cce14f03b0cec3dc4068d70b470bf44c096c5edd56e94ccad6",
         "6a77dc83489c14df70ce51408a654cb2bd9e75b0590cd8af10c07ae8e87b59a7",
         "3239fc8f66d814133e7dec4b11eda9b1f8052cffa356598e817cc259f88832bf",
         "70ee89ea77dc4a038df3544603408fc941317f0268541ab8d264c30a93dbdbf9",
@@ -541,40 +544,42 @@
     {
       "id": "retroarch",
       "package": "com.retroarch.aarch64",
-      "version": "2026-12-10",
-      "versionCode": 1796871697,
+      "version": "2026-12-11",
+      "versionCode": 1796954585,
       "versionName": "1.22.2_GIT",
       "minSdk": 21,
-      "url": "https://buildbot.libretro.com/nightly/android/2026-12-10-RetroArch_aarch64.apk",
-      "size": 198793911,
-      "sha256": "892abab53e97123e4aed9d9245a5bf53418833801ebb9aa4ea1ec84a5aeed536",
-      "published": "2026-12-10T03:07:59Z",
+      "url": "https://buildbot.libretro.com/nightly/android/2026-12-11-RetroArch_aarch64.apk",
+      "size": 198833476,
+      "sha256": "1724c14fc878c75b107a1c955e6e603ecd5132d90395c1b1288540211dd1748d",
+      "published": "2026-12-11T02:10:04Z",
       "signers": [
         "d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"
       ],
       "page": "https://buildbot.libretro.com/nightly/android/",
       "shown": "buildbot.libretro.com",
       "earlier": [
+        "892abab53e97123e4aed9d9245a5bf53418833801ebb9aa4ea1ec84a5aeed536",
         "4945118833e55802b9be52265458eb9b2f86761d8ab57525d7eee0870a2ca2f4"
       ]
     },
     {
       "id": "ppsspp",
       "package": "org.ppsspp.ppsspp",
-      "version": "2.0-12-g28d1d9324dd3",
-      "versionCode": 200000012,
-      "versionName": "v2.0-12-HEAD",
+      "version": "2.0-68-gede539e8ccc4",
+      "versionCode": 200000068,
+      "versionName": "v2.0-68-HEAD",
       "minSdk": 21,
-      "url": "https://builds.ppsspp.org/builds/v2.0-12-g28d1d9324dd3/ppsspp_v2.0-12-g28d1d9324dd3.apk",
-      "size": 47086354,
-      "sha256": "07cc7422d46cbc3af5676423e5100fc7af6ffc51823286bdfcda4ee1a7615f7d",
-      "published": "2026-12-10T01:07:32Z",
+      "url": "https://builds.ppsspp.org/builds/v2.0-68-gede539e8ccc4/ppsspp_v2.0-68-gede539e8ccc4.apk",
+      "size": 47099119,
+      "sha256": "80522e1d28156d2c7931ab2be049b10964650fd7856431ea43e246f874e7a5ee",
+      "published": "2026-12-11T00:14:26Z",
       "signers": [
         "c5342629df16762391907b3297aad122b4c1a8a9e608dfb94217a08e3bbf13a2"
       ],
       "page": "https://www.ppsspp.org/devbuilds/",
       "shown": "builds.ppsspp.org",
       "earlier": [
+        "07cc7422d46cbc3af5676423e5100fc7af6ffc51823286bdfcda4ee1a7615f7d",
         "3393719028fe7f7bd17243385061bdd9b5573f8cb5c8c855dc7150642610a5c7"
       ]
     },
@@ -647,20 +652,22 @@
     {
       "id": "eden",
       "package": "dev.eden.eden_emulator.nightly",
-      "version": "2026-12-08",
-      "versionCode": 34510308,
+      "version": "2026-12-10",
+      "versionCode": 34528196,
       "versionName": "84aa4b9",
       "minSdk": 33,
-      "url": "https://nightly.eden-emu.dev/v1796709313.34de325f73/Eden-Android-34de325f73-standard.apk",
-      "size": 28815680,
-      "sha256": "a05c92bff5da24268e137c1e4fd8a79f29b66ee1e428dc0c9f4a276555e0aaca",
-      "published": "2026-12-08T07:01:44+00:00",
+      "url": "https://nightly.eden-emu.dev/v1796886898.a5ddb07dd1/Eden-Android-a5ddb07dd1-standard.apk",
+      "size": 28986080,
+      "sha256": "5931e931d6e909cd6aaf81c1ce2ada1f757df09eb7b2016d014a414a7cc8b4eb",
+      "published": "2026-12-10T08:30:54+00:00",
       "signers": [
         "7fca26483b2d1b3dc3e6d9bb836e2fee18f09dc644353befd2fce8606bd2a40a"
       ],
       "page": "https://nightly.eden-emu.dev/",
       "shown": "nightly.eden-emu.dev",
-      "earlier": []
+      "earlier": [
+        "a05c92bff5da24268e137c1e4fd8a79f29b66ee1e428dc0c9f4a276555e0aaca"
+      ]
     }
   ],
   "recommended": {
