@@ -176,20 +176,23 @@
     {
       "id": "vita3k",
       "package": "org.vita3k.emulator",
-      "version": "4553",
+      "version": "4557",
       "versionCode": 21,
       "versionName": "0.2.1",
       "minSdk": 28,
-      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4553/vita3k-4553-fbbdf078-android.apk",
-      "size": 30004527,
-      "sha256": "dd37ec7177781b6fba3a87ebb9c871ad586e6fbc004096465dbbf18cd9e7acc9",
-      "published": "2026-12-11T03:44:06Z",
+      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4557/vita3k-4557-cf554ed9-android.apk",
+      "size": 29995255,
+      "sha256": "8d34b96b41997e5019f7997acac47dc26b9b57a0ac54d63288e7549246b641d6",
+      "published": "2026-12-11T13:14:47Z",
       "signers": [
         "eadeff93b5fb0317051111f77d56abbaa0e6716cc847969926aa36dac4beb202"
       ],
       "page": "https://github.com/Vita3K/Vita3K-builds/releases/latest",
       "shown": "github.com/Vita3K/Vita3K-builds",
       "earlier": [
+        "093966c102362e10bbe6c65f303e497ccf58cbe41f951934a36a78ca292d28db",
+        "9e2729b591fb09c705ff7c5f33b99dbda1f978c5bb161dab49f963b0454b7ee5",
+        "dd37ec7177781b6fba3a87ebb9c871ad586e6fbc004096465dbbf18cd9e7acc9",
         "df0874b8f0dda78aa0ef9573d4c24e5ec9cee9f197c2ace9caf48b87e8978404",
         "4460fd0c8bb164dcdc5690c1928997dd8f964e5c47010f9ecc5198b6aa9a04b3",
         "93da584ca4314df30a3b7d8a40ade32fa5ab3d56f6d1693d62da3604209618c3",
@@ -207,20 +210,21 @@
     {
       "id": "armsx1",
       "package": "com.nanodata.armsx",
-      "version": "0.7.0",
-      "versionCode": 93486714,
-      "versionName": "0.7.0",
+      "version": "0.7.1",
+      "versionCode": 93486719,
+      "versionName": "0.7.1",
       "minSdk": 28,
-      "url": "https://github.com/ARMSX2/ARMSX1/releases/download/0.7.0/ARMSX1-0.7.0.apk",
-      "size": 67446644,
-      "sha256": "b6390db1d56222de15c9e398f6cf12cf6672b8458cb70489325411500e2f9766",
-      "published": "2026-12-06T19:13:40Z",
+      "url": "https://github.com/ARMSX2/ARMSX1/releases/download/0.7.1/ARMSX1-0.7.1.apk",
+      "size": 68054070,
+      "sha256": "d88c45fba6a4a4485505e5c2a8a97a2f3672311c83de9a19d96bece999cc09ab",
+      "published": "2026-12-11T20:46:41Z",
       "signers": [
         "40a7027b67646e13e19f38dd7f96c0419e54dd4e497a999d6d182b3c0f48a87d"
       ],
       "page": "https://github.com/ARMSX2/ARMSX1/releases/latest",
       "shown": "github.com/ARMSX2/ARMSX1",
       "earlier": [
+        "b6390db1d56222de15c9e398f6cf12cf6672b8458cb70489325411500e2f9766",
         "ea15878f07ca04e930302e97e0d565ed1072be46519bc8bbfa356da2e5a6db93",
         "121bccccea97a9051b061f25ec671039e613788b76e95c80ee5a21adf6127574",
         "a786c480a4cbb04ffd459c3d8af2b931d424e4cb8ef6ba6f9754df2293ac7ccd",
@@ -545,19 +549,20 @@
       "id": "retroarch",
       "package": "com.retroarch.aarch64",
       "version": "2026-12-11",
-      "versionCode": 1796954585,
+      "versionCode": 1797016056,
       "versionName": "1.22.2_GIT",
       "minSdk": 21,
       "url": "https://buildbot.libretro.com/nightly/android/2026-12-11-RetroArch_aarch64.apk",
-      "size": 198833476,
-      "sha256": "1724c14fc878c75b107a1c955e6e603ecd5132d90395c1b1288540211dd1748d",
-      "published": "2026-12-11T02:10:04Z",
+      "size": 198895793,
+      "sha256": "a9652e30624a01f0a0071c0edd58cfa9e62dd93a2cbcca4ed31352dd65616908",
+      "published": "2026-12-11T19:14:54Z",
       "signers": [
         "d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"
       ],
       "page": "https://buildbot.libretro.com/nightly/android/",
       "shown": "buildbot.libretro.com",
       "earlier": [
+        "1724c14fc878c75b107a1c955e6e603ecd5132d90395c1b1288540211dd1748d",
         "892abab53e97123e4aed9d9245a5bf53418833801ebb9aa4ea1ec84a5aeed536",
         "4945118833e55802b9be52265458eb9b2f86761d8ab57525d7eee0870a2ca2f4"
       ]
@@ -565,20 +570,21 @@
     {
       "id": "ppsspp",
       "package": "org.ppsspp.ppsspp",
-      "version": "2.0-68-gede539e8ccc4",
-      "versionCode": 200000068,
-      "versionName": "v2.0-68-HEAD",
+      "version": "2.0-97-g3af372315a62",
+      "versionCode": 200000097,
+      "versionName": "v2.0-97-HEAD",
       "minSdk": 21,
-      "url": "https://builds.ppsspp.org/builds/v2.0-68-gede539e8ccc4/ppsspp_v2.0-68-gede539e8ccc4.apk",
-      "size": 47099119,
-      "sha256": "80522e1d28156d2c7931ab2be049b10964650fd7856431ea43e246f874e7a5ee",
-      "published": "2026-12-11T00:14:26Z",
+      "url": "https://builds.ppsspp.org/builds/v2.0-97-g3af372315a62/ppsspp_v2.0-97-g3af372315a62.apk",
+      "size": 47109595,
+      "sha256": "d41dce57aac68ee065188817f53c71407fca8647af0fe671972e09a262830c12",
+      "published": "2026-12-11T17:49:58Z",
       "signers": [
         "c5342629df16762391907b3297aad122b4c1a8a9e608dfb94217a08e3bbf13a2"
       ],
       "page": "https://www.ppsspp.org/devbuilds/",
       "shown": "builds.ppsspp.org",
       "earlier": [
+        "80522e1d28156d2c7931ab2be049b10964650fd7856431ea43e246f874e7a5ee",
         "07cc7422d46cbc3af5676423e5100fc7af6ffc51823286bdfcda4ee1a7615f7d",
         "3393719028fe7f7bd17243385061bdd9b5573f8cb5c8c855dc7150642610a5c7"
       ]
@@ -652,20 +658,21 @@
     {
       "id": "eden",
       "package": "dev.eden.eden_emulator.nightly",
-      "version": "2026-12-10",
-      "versionCode": 34528196,
+      "version": "2026-12-11",
+      "versionCode": 34537256,
       "versionName": "84aa4b9",
       "minSdk": 33,
-      "url": "https://nightly.eden-emu.dev/v1796886898.a5ddb07dd1/Eden-Android-a5ddb07dd1-standard.apk",
-      "size": 28986080,
-      "sha256": "5931e931d6e909cd6aaf81c1ce2ada1f757df09eb7b2016d014a414a7cc8b4eb",
-      "published": "2026-12-10T08:30:54+00:00",
+      "url": "https://nightly.eden-emu.dev/v1796978801.e8b3df9b62/Eden-Android-e8b3df9b62-standard.apk",
+      "size": 28682470,
+      "sha256": "1c57608c0d0440f6b1e917546a2d06154fb6adda9330bc33db4e26d43e8b11ec",
+      "published": "2026-12-11T09:50:48+00:00",
       "signers": [
         "7fca26483b2d1b3dc3e6d9bb836e2fee18f09dc644353befd2fce8606bd2a40a"
       ],
       "page": "https://nightly.eden-emu.dev/",
       "shown": "nightly.eden-emu.dev",
       "earlier": [
+        "5931e931d6e909cd6aaf81c1ce2ada1f757df09eb7b2016d014a414a7cc8b4eb",
         "a05c92bff5da24268e137c1e4fd8a79f29b66ee1e428dc0c9f4a276555e0aaca"
       ]
     }
