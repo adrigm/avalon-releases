@@ -177,20 +177,22 @@
     {
       "id": "vita3k",
       "package": "org.vita3k.emulator",
-      "version": "4648",
+      "version": "4652",
       "versionCode": 21,
       "versionName": "0.2.1",
       "minSdk": 28,
-      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4648/vita3k-4648-a4adf0e8f-android.apk",
-      "size": 30170567,
-      "sha256": "2bb36f4907647f2054e13b68927965fd38838724357fc369a859a88108de9641",
-      "published": "2026-12-15T14:51:42Z",
+      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4652/vita3k-4652-e59932a91-android.apk",
+      "size": 30178639,
+      "sha256": "1ab757134cafd661ea579ebd1e254d2a1c1fbf7915aa5c6d092e35fa2af69764",
+      "published": "2026-12-16T03:15:05Z",
       "signers": [
         "eadeff93b5fb0317051111f77d56abbaa0e6716cc847969926aa36dac4beb202"
       ],
       "page": "https://github.com/Vita3K/Vita3K-builds/releases/latest",
       "shown": "github.com/Vita3K/Vita3K-builds",
       "earlier": [
+        "8016431878507541cca5d3e47b4c989f1f80a885172351a9bf1494573f3644c2",
+        "2bb36f4907647f2054e13b68927965fd38838724357fc369a859a88108de9641",
         "e31520e56782cf74772b7e2ab085c56c7041eb2c3f40e360b10dda954f3972cc",
         "d87c92aed2890484cacd2db3cf85c1d8e1f3e4bc56359e197c12e63415c28b43",
         "3f9482525c1e715ffa52c5b5caa70198f48eacc0d6694b8788f1ce42b2eac166",
@@ -208,9 +210,7 @@
         "09957e5d206732b7248fd60bd7a7640dbac116b9170a887d416eff528608c286",
         "ee4c5c5f5c245123daa866a3223707fcb24ea636f1cd0d4d90ac2c3142543f95",
         "814f82a1e569f4e011b30ca73d11ae9130c1f4e441ff98912fa717b6899665a1",
-        "57f401b63215dbe2a3760400e1834401ce7324b7ddf17376b4d1b42c936fd483",
-        "a9249366059631c360a07faaabc8439ded9bbc058f5372eb6fbb799b01a2fb12",
-        "e47758fd8de6045eed2c469e8999b8b532861feb6f195660ec7cb0a086a8b058"
+        "57f401b63215dbe2a3760400e1834401ce7324b7ddf17376b4d1b42c936fd483"
       ]
     },
     {
@@ -392,20 +392,21 @@
     {
       "id": "melondualds",
       "package": "me.magnum.melondualds",
-      "version": "0.8.0",
-      "versionCode": 44,
-      "versionName": "0.8.0",
+      "version": "0.8.1",
+      "versionCode": 45,
+      "versionName": "0.8.1",
       "minSdk": 24,
-      "url": "https://github.com/SapphireRhodonite/WatermelonDS/releases/download/0.8.0/WatermelonDS-0.8.0.apk",
-      "size": 28803553,
-      "sha256": "861777cc3cbff12f51ae2900de2fd6c40e4391775c4b43e516eabe5185c2fed1",
-      "published": "2026-11-27T07:57:22Z",
+      "url": "https://github.com/SapphireRhodonite/WatermelonDS/releases/download/0.8.1/WatermelonDS-0.8.1.apk",
+      "size": 28929998,
+      "sha256": "459d8769a5c18904142ec3f2bbe542ea76b8dace0beaa1b08277ead858454453",
+      "published": "2026-12-16T05:58:49Z",
       "signers": [
         "a0305f51b38871df8b211f31d283732a2eaadfbe90edf20684488626ea938524"
       ],
       "page": "https://github.com/SapphireRhodonite/WatermelonDS/releases/latest",
       "shown": "github.com/SapphireRhodonite/WatermelonDS",
       "earlier": [
+        "861777cc3cbff12f51ae2900de2fd6c40e4391775c4b43e516eabe5185c2fed1",
         "5a2479e02e1a85ab5f9b18cd5f9182162ac8ca92010eaabe566d7a82013892ea",
         "275b16222b9ea7bb7e36f660b7d3d80b535a3707910578fba19ec35259f08456",
         "24a6e8d0a33a852cb6714ed95c6df6ed3ebceeb42dc3a18c0ef5701f5a7f7c54",
@@ -557,20 +558,21 @@
     {
       "id": "retroarch",
       "package": "com.retroarch.aarch64",
-      "version": "2026-12-15",
-      "versionCode": 1797329696,
+      "version": "2026-12-16",
+      "versionCode": 1797393741,
       "versionName": "1.22.2_GIT",
       "minSdk": 21,
-      "url": "https://buildbot.libretro.com/nightly/android/2026-12-15-RetroArch_aarch64.apk",
-      "size": 198966666,
-      "sha256": "50897a1b817a12a34c50784ff8fb498019222f16adf3ce116684c45cc8103bdb",
-      "published": "2026-12-15T10:23:48Z",
+      "url": "https://buildbot.libretro.com/nightly/android/2026-12-16-RetroArch_aarch64.apk",
+      "size": 199144911,
+      "sha256": "705e806abb09481515cca0c6e87cc18b33eaab78516eef1045bd1b762d2b1b75",
+      "published": "2026-12-16T04:08:43Z",
       "signers": [
         "d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"
       ],
       "page": "https://buildbot.libretro.com/nightly/android/",
       "shown": "buildbot.libretro.com",
       "earlier": [
+        "50897a1b817a12a34c50784ff8fb498019222f16adf3ce116684c45cc8103bdb",
         "abc602447c28ecb2eaa0ba7fba3463cf3e9c396c5a841db5541a0f29e1efc514",
         "fba0710aa0d74299ef0b87d93445007cace2217adf78ef5ed6514fac8a172695",
         "32882a32719c122931693330bdf28a6700a0b624cca5fea1ee7d09e2749b1024",
@@ -683,20 +685,21 @@
     {
       "id": "eden",
       "package": "dev.eden.eden_emulator.nightly",
-      "version": "2026-12-12",
-      "versionCode": 34545979,
-      "versionName": "84aa4b9",
+      "version": "2026-12-16",
+      "versionCode": 34579013,
+      "versionName": "3d198c5",
       "minSdk": 33,
-      "url": "https://nightly.eden-emu.dev/v1797065992.e6bedeeef9/Eden-Android-e6bedeeef9-standard.apk",
-      "size": 28682230,
-      "sha256": "17c7282c10e90129c2fdafd4b9fd1cc092c8fe11a0b77e1b285b7f32d9e35922",
-      "published": "2026-12-12T10:06:36+00:00",
+      "url": "https://nightly.eden-emu.dev/v1797395179.3726c5790d/Eden-Android-3726c5790d-standard.apk",
+      "size": 28726182,
+      "sha256": "191dca7686d2a2450cd3fb5546b7f78874112681bd8ce831dea4b3a06dd560c0",
+      "published": "2026-12-16T06:13:43+00:00",
       "signers": [
         "7fca26483b2d1b3dc3e6d9bb836e2fee18f09dc644353befd2fce8606bd2a40a"
       ],
       "page": "https://nightly.eden-emu.dev/",
       "shown": "nightly.eden-emu.dev",
       "earlier": [
+        "17c7282c10e90129c2fdafd4b9fd1cc092c8fe11a0b77e1b285b7f32d9e35922",
         "1c57608c0d0440f6b1e917546a2d06154fb6adda9330bc33db4e26d43e8b11ec",
         "5931e931d6e909cd6aaf81c1ce2ada1f757df09eb7b2016d014a414a7cc8b4eb",
         "a05c92bff5da24268e137c1e4fd8a79f29b66ee1e428dc0c9f4a276555e0aaca"
