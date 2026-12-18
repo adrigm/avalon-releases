@@ -56,6 +56,16 @@ class NewestTest(unittest.TestCase):
         self.assertEqual(a, release["published_sha256"])
         self.assertEqual([b], earlier)
 
+    def test_a_version_with_no_app_is_passed_over(self):
+        # Azahar RF publishes a driver for its GPU as a version of its own, with a zip and no app.
+        entries = [
+            {"tag_name": "turnip-v51", "assets": [self.asset("Turnip_Azahar_v51.zip")]},
+            {"tag_name": "9399f2793", "assets": [self.asset("azahar-rf-9399f2793.apk", "d" * 64)]},
+        ]
+        state, release, _ = newest(entries, self.SOURCE, ARM64)
+        self.assertEqual("found", state)
+        self.assertEqual("9399f2793", release["version"])
+
     def test_files_from_elsewhere_do_not_count(self):
         entries = [{"tag_name": "1", "assets": [{"name": "x.apk", "browser_download_url": "https://elsewhere/x.apk", "size": 3}]}]
         self.assertEqual("none", newest(entries, self.SOURCE, ARM64)[0])
