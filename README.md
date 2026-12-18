@@ -23,7 +23,7 @@ With the Android build tools: `apksigner verify --print-certs avalon-X.apk`. Eac
 
 ## For apps and websites
 
-`channels/stable.json` and `channels/beta.json` describe the latest version of each channel: number, APK link, size, SHA-256 and release notes in each language. Avalon reads them from `https://raw.githubusercontent.com/adrigm/avalon-releases/main/channels/`. They are written by the release workflow: do not edit them by hand. Each file stays under 200 KiB, as Avalon up to 0.9.0-beta.20 reads no more than 256 KiB of it: when the notes of a version do not fit, the file keeps the newest ones, and the page of the release has them all.
+`channels/stable.json` and `channels/beta.json` describe the latest version of each channel: number, APK link, size, SHA-256 and release notes in each language. Avalon reads them from `https://raw.githubusercontent.com/adrigm/avalon-releases/main/channels/`. They are written by the release workflow: do not edit them by hand. The notes of a beta, in its file and on its release page, tell only what it adds to the previous beta; those of a stable version tell everything it brings. Each file stays under 200 KiB, as Avalon up to 0.9.0-beta.20 reads no more than 256 KiB of it: when the notes of a version do not fit, the file keeps the newest ones, and the page of the release has them all.
 
 ## Emulator catalog
 
