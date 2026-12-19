@@ -206,20 +206,23 @@
     {
       "id": "vita3k",
       "package": "org.vita3k.emulator",
-      "version": "4693",
+      "version": "4696",
       "versionCode": 21,
       "versionName": "0.2.1",
       "minSdk": 28,
-      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4693/vita3k-4693-5ff088fa0-android.apk",
-      "size": 30308287,
-      "sha256": "1409b11bb1c90b4913ae0867921cb4216d6bfe4202816370377ab38614afbdaa",
-      "published": "2026-12-18T15:39:44Z",
+      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4696/vita3k-4696-e2d52ccf8-android.apk",
+      "size": 30310251,
+      "sha256": "9cb9576f8f28f0036ab302a200d4df3aa4acf214e387a42c79c7c41d954a59e1",
+      "published": "2026-12-19T01:56:55Z",
       "signers": [
         "eadeff93b5fb0317051111f77d56abbaa0e6716cc847969926aa36dac4beb202"
       ],
       "page": "https://github.com/Vita3K/Vita3K-builds/releases/latest",
       "shown": "github.com/Vita3K/Vita3K-builds",
       "earlier": [
+        "9e18b190d8381957212d58ee4b7efa695fcb5ff73c8045e74e509972d1f4b32c",
+        "9a6b3aea1b9eff522f09bd1c0296e0281fad4537864d702cfbbe81f4dab72144",
+        "1409b11bb1c90b4913ae0867921cb4216d6bfe4202816370377ab38614afbdaa",
         "09028a7edb2924bc90e69bba53631850ce8e05848c98cac124e19c763addc74e",
         "64fead1a19760a65914f547ecc9e1bed118c1089c014846bff0bb86b80416b7f",
         "97d2b2dec941fe573d347502bde94b0e53f4321b30ed3c777c407879a39e8b96",
@@ -236,10 +239,7 @@
         "46f4f298a0bf2a0f77285c67b459e0e1ce7c5e760efe293eaa6fe1de543f6f93",
         "19fec29d9776e1c254655bcfb3f63eca94f4509725d7156815c57c40813fc0dd",
         "51a63dff8281e088ce7adba8646db73575796ba936f5a512049a2680ee5d15e3",
-        "7f6af58dbf61cd4772713074976ef5ec401953b9a24597af0444cda5d8608c30",
-        "0df658492eccbf45068b0d4fd3c99f0c631a62723b4b0217c123d01d95ac32d7",
-        "efdb8f53330ad546454da048494d07ba836e3cbe290c0c29adf2b42e01153374",
-        "8d2ad7465e627bcb7f8c3021f500348dce51e41a1fda923a43693aea1361349c"
+        "7f6af58dbf61cd4772713074976ef5ec401953b9a24597af0444cda5d8608c30"
       ]
     },
     {
@@ -593,19 +593,20 @@
       "id": "retroarch",
       "package": "com.retroarch.aarch64",
       "version": "2026-12-18",
-      "versionCode": 1797613409,
+      "versionCode": 1797620880,
       "versionName": "1.22.2_GIT",
       "minSdk": 21,
       "url": "https://buildbot.libretro.com/nightly/android/2026-12-18-RetroArch_aarch64.apk",
-      "size": 200929725,
-      "sha256": "d9b4d5cd584472f779da7c9d7c0c3c99c1930fcafb9d25dceafb4f8936f8652a",
-      "published": "2026-12-18T17:12:30Z",
+      "size": 200955031,
+      "sha256": "aae59d08ec59891d6e34fd735bfd6f6d218907e8f8adaa45a80cf6d391622ff7",
+      "published": "2026-12-18T19:16:03Z",
       "signers": [
         "d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"
       ],
       "page": "https://buildbot.libretro.com/nightly/android/",
       "shown": "buildbot.libretro.com",
       "earlier": [
+        "d9b4d5cd584472f779da7c9d7c0c3c99c1930fcafb9d25dceafb4f8936f8652a",
         "1927dcb1122af0debbc3acc3265d49850668bb64ff4c99c23fed30c1acb1e50d",
         "51f62fc0f41da6e69b5a7cd95fa03538cbe0b4015c970917b3ee4ad8eb14d889",
         "a2f1aa4bda2061809ba1fd67772028da7198c8d40798243d701fe83b1cb2cac3",
