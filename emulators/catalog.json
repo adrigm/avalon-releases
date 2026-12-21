@@ -450,20 +450,21 @@
     {
       "id": "gbads",
       "package": "io.github.kyannon.gbads",
-      "version": "1.9.4",
-      "versionCode": 1049,
-      "versionName": "1.9.4",
+      "version": "1.9.5",
+      "versionCode": 1076,
+      "versionName": "1.9.5",
       "minSdk": 26,
-      "url": "https://github.com/kyannon/gba-ds/releases/download/v1.9.4/gba-ds-v1.9.4-android.apk",
-      "size": 46793380,
-      "sha256": "397e1a2a3e4093b026d788e5fde76bcabfbd0ea6baee633351d1ee656b2dc751",
-      "published": "2026-12-19T03:30:52Z",
+      "url": "https://github.com/kyannon/gba-ds/releases/download/v1.9.5/gba-ds-v1.9.5-android.apk",
+      "size": 47888612,
+      "sha256": "dbc6e503827a953e97a968c027b12c26cbaca9da034de19223dd00c0f08ee0e7",
+      "published": "2026-12-20T22:57:10Z",
       "signers": [
         "95241fdd11b567f6d680c4c7678ebbf6463c52a6e3c9505b14c6a7962f046958"
       ],
       "page": "https://github.com/kyannon/gba-ds/releases/latest",
       "shown": "github.com/kyannon/gba-ds",
       "earlier": [
+        "397e1a2a3e4093b026d788e5fde76bcabfbd0ea6baee633351d1ee656b2dc751",
         "1deb77f3c5c3ce58e59ffa13ad060ab88f299699853e960c0635c780ffe7bb8b",
         "9521bb8cdae699b1c6b3c9643687d3197fa95cef0c980cecf1dede1157814504",
         "2870acd192f5cebcf77aba048c22b454d9c8eb5eff0226a62e001f2b706eba1b",
@@ -511,20 +512,21 @@
     {
       "id": "retrods",
       "package": "io.github.iosue_iulianus.retrods",
-      "version": "2.0.0",
-      "versionCode": 311,
-      "versionName": "2.0.0",
+      "version": "2.0.1",
+      "versionCode": 313,
+      "versionName": "2.0.1",
       "minSdk": 26,
-      "url": "https://github.com/iosue-iulianus/retro-ds/releases/download/v2.0.0/retrods-v2.0.0-android.apk",
-      "size": 14219498,
-      "sha256": "66426a885e7b2b873f1dc9d2b934c3c676728a9282c8765ca14634cf4209296e",
-      "published": "2026-12-20T20:22:41Z",
+      "url": "https://github.com/iosue-iulianus/retro-ds/releases/download/v2.0.1/retrods-v2.0.1-android.apk",
+      "size": 14221926,
+      "sha256": "b3a228866025ace8edd0d422fbc37b3fe1f59d33e15d4acd5b9f7d40ea88e23e",
+      "published": "2026-12-20T23:57:17Z",
       "signers": [
         "263c322111bd9731f97e7925c0cdb4e9e7c5fd5e5280938d76dafef71a6f055c"
       ],
       "page": "https://github.com/iosue-iulianus/retro-ds/releases/latest",
       "shown": "github.com/iosue-iulianus/retro-ds",
       "earlier": [
+        "66426a885e7b2b873f1dc9d2b934c3c676728a9282c8765ca14634cf4209296e",
         "e22d6db2bb369c5b6611d9da8195c84fc5959218f28c159d13ffb1aca7c63a32",
         "b57e6a54920095171a05ee6e3ebe5fc40b0ca856ed99279560218a25419da9b8",
         "412ac714fe32643ba2641b227a5eff2a66cb615de7cf2b19807f61b36955b6d2",
@@ -597,19 +599,20 @@
       "id": "retroarch",
       "package": "com.retroarch.aarch64",
       "version": "2026-12-20",
-      "versionCode": 1797786056,
+      "versionCode": 1797800483,
       "versionName": "1.22.2_GIT",
       "minSdk": 21,
       "url": "https://buildbot.libretro.com/nightly/android/2026-12-20-RetroArch_aarch64.apk",
-      "size": 203788622,
-      "sha256": "b36c00af6803c50aeeddb9909de872ade957fbf66d0a7fb7fa297f36dc2e486f",
-      "published": "2026-12-20T17:11:05Z",
+      "size": 203862520,
+      "sha256": "58c097c287e74d74df567c519153eeaa0967fb45a2fe1e9383319040e289894b",
+      "published": "2026-12-20T21:10:32Z",
       "signers": [
         "d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"
       ],
       "page": "https://buildbot.libretro.com/nightly/android/",
       "shown": "buildbot.libretro.com",
       "earlier": [
+        "b36c00af6803c50aeeddb9909de872ade957fbf66d0a7fb7fa297f36dc2e486f",
         "b3a7f1e134d285edaa15c86001a8de0f50a66b2b8981831d2d49158003fece77",
         "27096bdfbb1e7cfcbb2acf7db49a42daef1eb2e6b71168dbbb7deaac5011ba1f",
         "214323a834d3bf30fb408a78c01f94124c2dc6f02d84caec5d9530ed00f8e714",
@@ -628,27 +631,27 @@
         "50897a1b817a12a34c50784ff8fb498019222f16adf3ce116684c45cc8103bdb",
         "abc602447c28ecb2eaa0ba7fba3463cf3e9c396c5a841db5541a0f29e1efc514",
         "fba0710aa0d74299ef0b87d93445007cace2217adf78ef5ed6514fac8a172695",
-        "32882a32719c122931693330bdf28a6700a0b624cca5fea1ee7d09e2749b1024",
-        "6170384ba4c870137db2be3bd8af8b343b3e3f8498cdb4ae4bdaf57e80c7039e"
+        "32882a32719c122931693330bdf28a6700a0b624cca5fea1ee7d09e2749b1024"
       ]
     },
     {
       "id": "ppsspp",
       "package": "org.ppsspp.ppsspp",
-      "version": "2.0.1-125-g30158909d89b",
-      "versionCode": 200010125,
-      "versionName": "v2.0.1-125-HEAD",
+      "version": "2.0.1-136-gf98ce2a4b313",
+      "versionCode": 200010136,
+      "versionName": "v2.0.1-136-HEAD",
       "minSdk": 21,
-      "url": "https://builds.ppsspp.org/builds/v2.0.1-125-g30158909d89b/ppsspp_v2.0.1-125-g30158909d89b.apk",
-      "size": 47366191,
-      "sha256": "71bdee985235323f5e5ddd3edc0d0ff2dc86421be9abdf658773d241edb277b2",
-      "published": "2026-12-20T18:26:15Z",
+      "url": "https://builds.ppsspp.org/builds/v2.0.1-136-gf98ce2a4b313/ppsspp_v2.0.1-136-gf98ce2a4b313.apk",
+      "size": 47369615,
+      "sha256": "7d1bc2b4c44e2cc7b9045f3338f20b14466bd7ab092f0437af41a7212b858864",
+      "published": "2026-12-21T00:29:45Z",
       "signers": [
         "c5342629df16762391907b3297aad122b4c1a8a9e608dfb94217a08e3bbf13a2"
       ],
       "page": "https://www.ppsspp.org/devbuilds/",
       "shown": "builds.ppsspp.org",
       "earlier": [
+        "71bdee985235323f5e5ddd3edc0d0ff2dc86421be9abdf658773d241edb277b2",
         "5708bbabb53ffe44804704b8996cb681b26a7a61566115b870a2cee5fa74ca3b",
         "5e3723c1a6b7ee94e0adc4137d1175b280052e101a1eb8074331048363cf0239",
         "eeed66e895bb7918e0828c4d8074632ceeaf2fd137ca689d1c705262923b016b",
@@ -667,8 +670,7 @@
         "ece2cd7c47054d3a8d4c92be53d865bda2e4aa67d9a87bce4eac6881acf6cb28",
         "d41dce57aac68ee065188817f53c71407fca8647af0fe671972e09a262830c12",
         "80522e1d28156d2c7931ab2be049b10964650fd7856431ea43e246f874e7a5ee",
-        "07cc7422d46cbc3af5676423e5100fc7af6ffc51823286bdfcda4ee1a7615f7d",
-        "3393719028fe7f7bd17243385061bdd9b5573f8cb5c8c855dc7150642610a5c7"
+        "07cc7422d46cbc3af5676423e5100fc7af6ffc51823286bdfcda4ee1a7615f7d"
       ]
     },
     {
