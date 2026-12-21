@@ -206,20 +206,22 @@
     {
       "id": "vita3k",
       "package": "org.vita3k.emulator",
-      "version": "4710",
+      "version": "4713",
       "versionCode": 21,
       "versionName": "0.2.1",
       "minSdk": 28,
-      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4710/vita3k-4710-084de54bd-android.apk",
-      "size": 30336223,
-      "sha256": "d4c16b1b8bc06b7a1d086b91115f09ab4e35a905025e0b82985143fccaaa3090",
-      "published": "2026-12-20T15:26:28Z",
+      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4713/vita3k-4713-187b09ede-android.apk",
+      "size": 30337227,
+      "sha256": "83c39946fee3c7a3aa499e2411105cb492084d8b2cd1c12682d60572b312cf16",
+      "published": "2026-12-21T13:55:07Z",
       "signers": [
         "eadeff93b5fb0317051111f77d56abbaa0e6716cc847969926aa36dac4beb202"
       ],
       "page": "https://github.com/Vita3K/Vita3K-builds/releases/latest",
       "shown": "github.com/Vita3K/Vita3K-builds",
       "earlier": [
+        "e573f85366d6e2e5aacc704faed586f26fbd7fadc58e8f71cca914872da601f8",
+        "d4c16b1b8bc06b7a1d086b91115f09ab4e35a905025e0b82985143fccaaa3090",
         "cb55844f44f06d0cec11f8b83feefc79619b06e092b2bdb35ffe96e04e6de9a1",
         "50e46cb38467a3739d107a4abd0286cd05443a76e878eb0581e6143862108092",
         "f45f8a07e59be466a3af8577563322608dc2e02378dcb058bac5170a4da289b2",
@@ -237,9 +239,7 @@
         "09028a7edb2924bc90e69bba53631850ce8e05848c98cac124e19c763addc74e",
         "64fead1a19760a65914f547ecc9e1bed118c1089c014846bff0bb86b80416b7f",
         "97d2b2dec941fe573d347502bde94b0e53f4321b30ed3c777c407879a39e8b96",
-        "5510eae2791a5f26725529ca74e7bf2152daefd3b529e405550ac5a5c01b2927",
-        "197610424779305762b26300a618b5307ce1db71889a9aac6faadc4dd22b9af7",
-        "61677910642f68181c8d2a178b50e2cc932a81604506bf2c47b5522b0749d279"
+        "5510eae2791a5f26725529ca74e7bf2152daefd3b529e405550ac5a5c01b2927"
       ]
     },
     {
@@ -599,19 +599,20 @@
       "id": "retroarch",
       "package": "com.retroarch.aarch64",
       "version": "2026-12-21",
-      "versionCode": 1797854441,
+      "versionCode": 1797886972,
       "versionName": "1.22.2_GIT",
       "minSdk": 21,
       "url": "https://buildbot.libretro.com/nightly/android/2026-12-21-RetroArch_aarch64.apk",
-      "size": 204457652,
-      "sha256": "273f448049418ab361b6e35e37d057063876d832266c2dee66283d42210dbb53",
-      "published": "2026-12-21T12:10:46Z",
+      "size": 204592581,
+      "sha256": "200ca169684855afdc5c8998214b4afcc16da3967764905c7a75b2168727be8a",
+      "published": "2026-12-21T21:11:55Z",
       "signers": [
         "d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"
       ],
       "page": "https://buildbot.libretro.com/nightly/android/",
       "shown": "buildbot.libretro.com",
       "earlier": [
+        "273f448049418ab361b6e35e37d057063876d832266c2dee66283d42210dbb53",
         "58c097c287e74d74df567c519153eeaa0967fb45a2fe1e9383319040e289894b",
         "b36c00af6803c50aeeddb9909de872ade957fbf66d0a7fb7fa297f36dc2e486f",
         "b3a7f1e134d285edaa15c86001a8de0f50a66b2b8981831d2d49158003fece77",
@@ -630,27 +631,27 @@
         "1b923099d113970ea9399d991ca3ae1dec4e9bf950c3eef28d8c49f3a92a8936",
         "705e806abb09481515cca0c6e87cc18b33eaab78516eef1045bd1b762d2b1b75",
         "50897a1b817a12a34c50784ff8fb498019222f16adf3ce116684c45cc8103bdb",
-        "abc602447c28ecb2eaa0ba7fba3463cf3e9c396c5a841db5541a0f29e1efc514",
-        "fba0710aa0d74299ef0b87d93445007cace2217adf78ef5ed6514fac8a172695"
+        "abc602447c28ecb2eaa0ba7fba3463cf3e9c396c5a841db5541a0f29e1efc514"
       ]
     },
     {
       "id": "ppsspp",
       "package": "org.ppsspp.ppsspp",
-      "version": "2.0.1-156-gd9a06404b7c7",
-      "versionCode": 200010156,
-      "versionName": "v2.0.1-156-HEAD",
+      "version": "2.0.1-164-g1ddfe7dabd8a",
+      "versionCode": 200010164,
+      "versionName": "v2.0.1-164-HEAD",
       "minSdk": 21,
-      "url": "https://builds.ppsspp.org/builds/v2.0.1-156-gd9a06404b7c7/ppsspp_v2.0.1-156-gd9a06404b7c7.apk",
-      "size": 47387058,
-      "sha256": "f4522666a716bc614c7de514f25c9d09bdb558060c60d9729dff14675826cd83",
-      "published": "2026-12-21T11:05:11Z",
+      "url": "https://builds.ppsspp.org/builds/v2.0.1-164-g1ddfe7dabd8a/ppsspp_v2.0.1-164-g1ddfe7dabd8a.apk",
+      "size": 47389919,
+      "sha256": "4e56ddc521d7eec18d3512e76fd7db72b5a93f43a52a7b6910c58bee8075e98f",
+      "published": "2026-12-21T20:11:03Z",
       "signers": [
         "c5342629df16762391907b3297aad122b4c1a8a9e608dfb94217a08e3bbf13a2"
       ],
       "page": "https://www.ppsspp.org/devbuilds/",
       "shown": "builds.ppsspp.org",
       "earlier": [
+        "f4522666a716bc614c7de514f25c9d09bdb558060c60d9729dff14675826cd83",
         "7d1bc2b4c44e2cc7b9045f3338f20b14466bd7ab092f0437af41a7212b858864",
         "71bdee985235323f5e5ddd3edc0d0ff2dc86421be9abdf658773d241edb277b2",
         "5708bbabb53ffe44804704b8996cb681b26a7a61566115b870a2cee5fa74ca3b",
@@ -669,27 +670,27 @@
         "67147daa5ed892a835f42fa5c8b399b9dcf731028810c85d8307ec4958c2f7b3",
         "f9388af40d479adf2244aaa3357edc76e52a1a3117d0c3fed270d1a90937a08a",
         "ece2cd7c47054d3a8d4c92be53d865bda2e4aa67d9a87bce4eac6881acf6cb28",
-        "d41dce57aac68ee065188817f53c71407fca8647af0fe671972e09a262830c12",
-        "80522e1d28156d2c7931ab2be049b10964650fd7856431ea43e246f874e7a5ee"
+        "d41dce57aac68ee065188817f53c71407fca8647af0fe671972e09a262830c12"
       ]
     },
     {
       "id": "dolphin",
       "package": "org.dolphinemu.dolphinemu",
-      "version": "2609-398",
-      "versionCode": 43419,
-      "versionName": "2609-398",
+      "version": "2609-404",
+      "versionCode": 43425,
+      "versionName": "2609-404",
       "minSdk": 24,
-      "url": "https://dl.dolphin-emu.org/builds/20/bf/dolphin-master-2609-398.apk",
+      "url": "https://dl.dolphin-emu.org/builds/dc/19/dolphin-master-2609-404.apk",
       "size": 22319151,
-      "sha256": "40985bd19a1548bcda6776376ec71425511c11e86539c8d9ab596e7a4d213a12",
-      "published": "2026-12-19T23:58:23Z",
+      "sha256": "7ef1917fc33429eeb5a78b9302b0266b7036f1e43de9e84f9e9f75d4d3cb6446",
+      "published": "2026-12-21T17:45:31Z",
       "signers": [
         "8e7556d64ce8f7f15e36c4b3380aab0e326431146f9b26d2adee35326951fcab"
       ],
       "page": "https://dolphin-emu.org/download/",
       "shown": "dolphin-emu.org",
       "earlier": [
+        "40985bd19a1548bcda6776376ec71425511c11e86539c8d9ab596e7a4d213a12",
         "963ed3ba96ac48a440b6a3e769f8a1531f0f485c884187823d93cb384f239067",
         "20327ae49eb86388c970585da9105b47f3bfc764916fc813061b8821190e2846",
         "df9fb3384cc30aeb1bc493021fef57ee1783ff1d705d530390d6ff0c313c6887",
