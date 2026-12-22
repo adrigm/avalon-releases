@@ -598,20 +598,21 @@
     {
       "id": "retroarch",
       "package": "com.retroarch.aarch64",
-      "version": "2026-12-21",
-      "versionCode": 1797886972,
+      "version": "2026-12-22",
+      "versionCode": 1797935039,
       "versionName": "1.22.2_GIT",
       "minSdk": 21,
-      "url": "https://buildbot.libretro.com/nightly/android/2026-12-21-RetroArch_aarch64.apk",
-      "size": 204592581,
-      "sha256": "200ca169684855afdc5c8998214b4afcc16da3967764905c7a75b2168727be8a",
-      "published": "2026-12-21T21:11:55Z",
+      "url": "https://buildbot.libretro.com/nightly/android/2026-12-22-RetroArch_aarch64.apk",
+      "size": 204643722,
+      "sha256": "e9e1dc1efae0046bba341e8427a2fc02116e1e1301034132946e419ae21578c9",
+      "published": "2026-12-22T10:32:32Z",
       "signers": [
         "d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"
       ],
       "page": "https://buildbot.libretro.com/nightly/android/",
       "shown": "buildbot.libretro.com",
       "earlier": [
+        "200ca169684855afdc5c8998214b4afcc16da3967764905c7a75b2168727be8a",
         "273f448049418ab361b6e35e37d057063876d832266c2dee66283d42210dbb53",
         "58c097c287e74d74df567c519153eeaa0967fb45a2fe1e9383319040e289894b",
         "b36c00af6803c50aeeddb9909de872ade957fbf66d0a7fb7fa297f36dc2e486f",
@@ -630,27 +631,27 @@
         "1acf04564b54275e0f40c53b85c141408663e2f2738ab6608e99af7bed8c0ad9",
         "1b923099d113970ea9399d991ca3ae1dec4e9bf950c3eef28d8c49f3a92a8936",
         "705e806abb09481515cca0c6e87cc18b33eaab78516eef1045bd1b762d2b1b75",
-        "50897a1b817a12a34c50784ff8fb498019222f16adf3ce116684c45cc8103bdb",
-        "abc602447c28ecb2eaa0ba7fba3463cf3e9c396c5a841db5541a0f29e1efc514"
+        "50897a1b817a12a34c50784ff8fb498019222f16adf3ce116684c45cc8103bdb"
       ]
     },
     {
       "id": "ppsspp",
       "package": "org.ppsspp.ppsspp",
-      "version": "2.0.1-164-g1ddfe7dabd8a",
-      "versionCode": 200010164,
-      "versionName": "v2.0.1-164-HEAD",
+      "version": "2.0.1-174-g161d8cfd7f0f",
+      "versionCode": 200010174,
+      "versionName": "v2.0.1-174-HEAD",
       "minSdk": 21,
-      "url": "https://builds.ppsspp.org/builds/v2.0.1-164-g1ddfe7dabd8a/ppsspp_v2.0.1-164-g1ddfe7dabd8a.apk",
-      "size": 47389919,
-      "sha256": "4e56ddc521d7eec18d3512e76fd7db72b5a93f43a52a7b6910c58bee8075e98f",
-      "published": "2026-12-21T20:11:03Z",
+      "url": "https://builds.ppsspp.org/builds/v2.0.1-174-g161d8cfd7f0f/ppsspp_v2.0.1-174-g161d8cfd7f0f.apk",
+      "size": 47390620,
+      "sha256": "3d2e299d370d8e47cbe7e6aa3442780f2ac664f6db34be5baa13839720facf59",
+      "published": "2026-12-22T00:04:24Z",
       "signers": [
         "c5342629df16762391907b3297aad122b4c1a8a9e608dfb94217a08e3bbf13a2"
       ],
       "page": "https://www.ppsspp.org/devbuilds/",
       "shown": "builds.ppsspp.org",
       "earlier": [
+        "4e56ddc521d7eec18d3512e76fd7db72b5a93f43a52a7b6910c58bee8075e98f",
         "f4522666a716bc614c7de514f25c9d09bdb558060c60d9729dff14675826cd83",
         "7d1bc2b4c44e2cc7b9045f3338f20b14466bd7ab092f0437af41a7212b858864",
         "71bdee985235323f5e5ddd3edc0d0ff2dc86421be9abdf658773d241edb277b2",
@@ -669,8 +670,7 @@
         "581a61eef96d8704a792ebca67670f6315aff99428120fa0b648353f97f71ec3",
         "67147daa5ed892a835f42fa5c8b399b9dcf731028810c85d8307ec4958c2f7b3",
         "f9388af40d479adf2244aaa3357edc76e52a1a3117d0c3fed270d1a90937a08a",
-        "ece2cd7c47054d3a8d4c92be53d865bda2e4aa67d9a87bce4eac6881acf6cb28",
-        "d41dce57aac68ee065188817f53c71407fca8647af0fe671972e09a262830c12"
+        "ece2cd7c47054d3a8d4c92be53d865bda2e4aa67d9a87bce4eac6881acf6cb28"
       ]
     },
     {
