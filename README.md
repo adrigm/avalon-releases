@@ -29,6 +29,8 @@ With the Android build tools: `apksigner verify --print-certs avalon-X.apk`. Eac
 
 When a version is published here, the workflow *Announce on Discord* waits for its article on [avalon-launcher.com](https://avalon-launcher.com/news) and posts what it brings in #announcements, on [Avalon's Discord](https://discord.gg/kv6GH8fuFS). The text is `announcements/<tag>.md`, which the release workflow puts here with the version. Without it, the workflow sums up the release notes.
 
+The workflow *Emulator catalog* tells #emulator-updates about each new version of the emulators below, except their nightly builds.
+
 ## Emulator catalog
 
 Avalon can install and update some emulators for you, always from the page where their makers publish them. `emulators/catalog.json` tells it, for each one, the newest version, the one file of it for a handheld, and what that file is: its package, its version code, the SHA-256 of the key its makers sign it with, and its own SHA-256. Avalon checks every file it downloads against it, and Android asks you before anything new is installed.
