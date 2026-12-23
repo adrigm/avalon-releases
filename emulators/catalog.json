@@ -677,20 +677,21 @@
     {
       "id": "dolphin",
       "package": "org.dolphinemu.dolphinemu",
-      "version": "2609-404",
-      "versionCode": 43425,
-      "versionName": "2609-404",
+      "version": "2609-406",
+      "versionCode": 43427,
+      "versionName": "2609-406",
       "minSdk": 24,
-      "url": "https://dl.dolphin-emu.org/builds/dc/19/dolphin-master-2609-404.apk",
+      "url": "https://dl.dolphin-emu.org/builds/a6/9d/dolphin-master-2609-406.apk",
       "size": 22319151,
-      "sha256": "7ef1917fc33429eeb5a78b9302b0266b7036f1e43de9e84f9e9f75d4d3cb6446",
-      "published": "2026-12-21T17:45:31Z",
+      "sha256": "d47bb4486d0687a78c1b1b7ed2ec1988017cd86aff115a06302b769a4330347e",
+      "published": "2026-12-23T12:20:44Z",
       "signers": [
         "8e7556d64ce8f7f15e36c4b3380aab0e326431146f9b26d2adee35326951fcab"
       ],
       "page": "https://dolphin-emu.org/download/",
       "shown": "dolphin-emu.org",
       "earlier": [
+        "7ef1917fc33429eeb5a78b9302b0266b7036f1e43de9e84f9e9f75d4d3cb6446",
         "40985bd19a1548bcda6776376ec71425511c11e86539c8d9ab596e7a4d213a12",
         "963ed3ba96ac48a440b6a3e769f8a1531f0f485c884187823d93cb384f239067",
         "20327ae49eb86388c970585da9105b47f3bfc764916fc813061b8821190e2846",
