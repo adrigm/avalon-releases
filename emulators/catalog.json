@@ -599,20 +599,21 @@
     {
       "id": "retroarch",
       "package": "com.retroarch.aarch64",
-      "version": "2026-12-22",
-      "versionCode": 1797973332,
+      "version": "2026-12-23",
+      "versionCode": 1798027268,
       "versionName": "1.22.2_GIT",
       "minSdk": 21,
-      "url": "https://buildbot.libretro.com/nightly/android/2026-12-22-RetroArch_aarch64.apk",
-      "size": 205320938,
-      "sha256": "f6ed9235a590582e5cb5ef69ba4b7931edaec2173092376d3adb74d6d01d2c49",
-      "published": "2026-12-22T21:14:14Z",
+      "url": "https://buildbot.libretro.com/nightly/android/2026-12-23-RetroArch_aarch64.apk",
+      "size": 205463366,
+      "sha256": "5b394f3d90244a7e4a3a966c51a2627f9fc18a0dba7681db0f1f1e398da886f3",
+      "published": "2026-12-23T12:15:46Z",
       "signers": [
         "d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"
       ],
       "page": "https://buildbot.libretro.com/nightly/android/",
       "shown": "buildbot.libretro.com",
       "earlier": [
+        "f6ed9235a590582e5cb5ef69ba4b7931edaec2173092376d3adb74d6d01d2c49",
         "7607bb7e462e8da6adfb0bff7aaecfc5cd58ae631ea28867eb791b525fd40cd3",
         "e9e1dc1efae0046bba341e8427a2fc02116e1e1301034132946e419ae21578c9",
         "200ca169684855afdc5c8998214b4afcc16da3967764905c7a75b2168727be8a",
@@ -631,8 +632,7 @@
         "a2f1aa4bda2061809ba1fd67772028da7198c8d40798243d701fe83b1cb2cac3",
         "45bbc7198224563384298c143cb26942ae3909aa3dc839e95296a0e0885709d1",
         "470d8bc1ae6fd920f9be0bd32bf9e8c00a75ecd7217d34da15f8d4c0547a342d",
-        "1acf04564b54275e0f40c53b85c141408663e2f2738ab6608e99af7bed8c0ad9",
-        "1b923099d113970ea9399d991ca3ae1dec4e9bf950c3eef28d8c49f3a92a8936"
+        "1acf04564b54275e0f40c53b85c141408663e2f2738ab6608e99af7bed8c0ad9"
       ]
     },
     {
