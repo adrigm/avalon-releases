@@ -2,6 +2,9 @@
 # and writes emulators/catalog.json, which Avalon reads to install and update emulators. Each new
 # file is downloaded once and checked: package, version code, signing key and SHA-256. Also when
 # the sources change on main. On a pull request it only reads and checks, and publishes nothing.
+#
+# What is new goes to #emulator-updates, in the Discord of Avalon (tools/announce_emulators.py). The
+# webhook of the channel is the secret DISCORD_EMULATORS_WEBHOOK; without it, nothing is told.
 name: Emulator catalog
 
 on:
@@ -10,6 +13,10 @@ on:
     # now and then drops one, so a run missed is made up by the next one, not a day later.
     - cron: "17 5,11,17,23 * * *"
   workflow_dispatch:
+    inputs:
+      since:
+        description: Tell Discord what is new since this commit, when a message was lost (its full SHA). Empty, since the last run
+        required: false
   # A change to the sources is in the catalog at once.
   push:
     branches: [main]
@@ -42,6 +49,22 @@ jobs:
       - name: Test the choices
         run: python3 -m unittest discover -s tools -v
 
+      - name: Keep the catalog there was
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SINCE: ${{ inputs.since }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SINCE" ]; then
+            cp emulators/catalog.json "$RUNNER_TEMP/before.json"
+          elif [[ "$SINCE" =~ ^[0-9a-f]{40}$ ]]; then
+            gh api -H "Accept: application/vnd.github.raw+json" \
+              "repos/$GITHUB_REPOSITORY/contents/emulators/catalog.json?ref=$SINCE" > "$RUNNER_TEMP/before.json"
+          else
+            echo "::error::Not the full SHA of a commit"
+            exit 1
+          fi
+
       - name: Read the sources and write the catalog
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -65,7 +88,16 @@ jobs:
           done
           exit 1
 
+      # On a pull request it only shows what it would say.
+      - name: Tell Discord what is new
+        env:
+          ACTION: ${{ github.event_name == 'pull_request' && 'text' || 'post' }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_EMULATORS_WEBHOOK }}
+        run: python3 -I tools/announce_emulators.py "$ACTION" "$RUNNER_TEMP/before.json" emulators/catalog.json emulators/sources.json
+
+      # Also when Discord did not take the message: the catalog is published by then.
       - name: Fail on what was left out
+        if: ${{ !cancelled() }}
         run: |
           if [ -s "$RUNNER_TEMP/problems.txt" ]; then
             echo "These sources kept their last good version, or have none:"
