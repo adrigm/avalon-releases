@@ -1,0 +1,95 @@
+# Tells #announcements, in the Discord of Avalon, about each new version: when its release is published
+# here, waits for the website to have the article about it, and posts what it brings (tools/announce.py).
+# The website goes up some minutes after the release. If in two hours it has not, the message goes
+# out all the same, with the links to the page of the release.
+#
+# The text is announcements/<tag>.md, which comes with the version. Without it, a summary of the page
+# of the release. The webhook of the channel is the secret DISCORD_ANNOUNCEMENTS_WEBHOOK.
+#
+# By hand: Actions > Announce on Discord > Run workflow, with the tag of a version. It posts again even
+# if that version was already told. "Only show it" posts nothing.
+name: Announce on Discord
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of the version (v0.9.0-beta.28)
+        required: true
+      dry_run:
+        description: Only show it
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: announce-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      # Before the wait, so that a missing secret is known at once.
+      - name: Is there a webhook
+        if: ${{ !inputs.dry_run }}
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_ANNOUNCEMENTS_WEBHOOK }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK" ]; then
+            echo "::error::The secret DISCORD_ANNOUNCEMENTS_WEBHOOK is missing"
+            exit 1
+          fi
+
+      # The tool and the text as main has them: the text comes with the file of the channel, right
+      # after the release, so it is read again after the wait.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Wait for the website
+        id: website
+        env:
+          TRIES: ${{ github.event_name == 'release' && 120 || 1 }}
+        run: |
+          set -euo pipefail
+          page=$(python3 -I tools/announce.py page "$TAG")
+          for try in $(seq "$TRIES"); do
+            if [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$page" || true)" = 200 ]; then
+              echo "It is up: $page"
+              echo "flag=--website" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if [ "$try" -lt "$TRIES" ]; then sleep 60; fi
+          done
+          echo "Not up: $page"
+          echo "flag=" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: What it says
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEBSITE: ${{ steps.website.outputs.flag }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq .body > "$RUNNER_TEMP/body.md"
+          python3 -I tools/announce.py text "$TAG" "$RUNNER_TEMP/body.md" $WEBSITE | tee "$RUNNER_TEMP/text.md"
+          { echo '```'; cat "$RUNNER_TEMP/text.md"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Post it
+        if: ${{ !inputs.dry_run }}
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_ANNOUNCEMENTS_WEBHOOK }}
+          WEBSITE: ${{ steps.website.outputs.flag }}
+        run: python3 -I tools/announce.py post "$TAG" "$RUNNER_TEMP/body.md" $WEBSITE
