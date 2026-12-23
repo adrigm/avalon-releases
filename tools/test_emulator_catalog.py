@@ -1,11 +1,17 @@
 """The choices of emulator_catalog.py, the same as Avalon's own (EmulatorSourcesTest). python3 -m unittest discover tools"""
 
+import datetime
+import io
+import json
 import os
 import sys
 import unittest
+import urllib.error
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from emulator_catalog import dated_version, dolphin_latest, index_versions, newest, pick, ppsspp_latest, with_first_run  # noqa: E402
+import emulator_catalog  # noqa: E402
+from emulator_catalog import commit_message, dated_version, dolphin_latest, index_versions, newest, pick, ppsspp_latest, to_tell, with_first_run  # noqa: E402
 
 ARM64 = ["arm64-v8a", "armeabi-v7a", "armeabi"]
 
@@ -171,3 +177,77 @@ class DolphinTest(unittest.TestCase):
 
     def test_none_for_android_is_none(self):
         self.assertIsNone(dolphin_latest({"shortrev": "2609b", "artifacts": [{"system": "Windows", "url": "x.7z"}]}, self.SOURCE))
+
+
+class ToTellTest(unittest.TestCase):
+    START = datetime.datetime(2026, 12, 23, 12, 0, tzinfo=datetime.timezone.utc)
+    SILENT = {"name": "eden", "problem": "HTTP Error 403: Forbidden", "passing": True}
+    WRONG_KEY = {"name": "eden", "problem": "1.2 is signed by nobody", "passing": False}
+
+    def told(self, runs):
+        """The hours, of runs as (hour, problems), in which the workflow would fail."""
+        known, hours = {}, []
+        for hour, problems in runs:
+            known, telling = to_tell(problems, known, self.START + datetime.timedelta(hours=hour))
+            known = json.loads(json.dumps(known))
+            if telling:
+                hours.append(hour)
+        return hours
+
+    def test_a_place_that_does_not_answer_is_told_after_two_days_and_then_each_week(self):
+        self.assertEqual([48, 216], self.told([(hour, [self.SILENT]) for hour in range(0, 240, 6)]))
+
+    def test_a_place_that_answers_in_between_is_never_told(self):
+        self.assertEqual([], self.told([(hour, [self.SILENT] if hour % 24 else []) for hour in range(0, 240, 6)]))
+
+    def test_a_file_that_is_not_what_its_source_says_is_told_at_once_and_once(self):
+        self.assertEqual([0, 168], self.told([(hour, [self.WRONG_KEY]) for hour in range(0, 240, 6)]))
+        self.assertEqual([6], self.told([(0, [self.SILENT]), (6, [self.WRONG_KEY]), (12, [self.SILENT]), (18, [self.WRONG_KEY])]))
+
+    def test_one_that_came_back_after_it_was_mended_is_told_again(self):
+        self.assertEqual([0, 12], self.told([(0, [self.WRONG_KEY]), (6, []), (12, [self.WRONG_KEY])]))
+
+    def test_the_log_says_what_came_and_what_went(self):
+        self.assertEqual("Emulator catalog: flycast 2.8", commit_message(["flycast 2.8"], {"eden": {}}, {}))
+        self.assertEqual("Emulator catalog: no good answer for eden; good answer again for dolphin", commit_message([], {"eden": {}}, {"dolphin": {}}))
+        self.assertEqual("Emulator catalog: still no good answer for eden", commit_message([], {"eden": {"told": "x"}}, {"eden": {"told": None}}))
+        self.assertEqual("Emulator catalog: sources", commit_message([], {"eden": {}}, {"eden": {}}))
+
+
+class ReadAllTest(unittest.TestCase):
+    """What kind of problem each failure is: only the ones of the place wait."""
+    SOURCE = {"id": "emu", "package": "org.emu", "github": "a/b", "signers": ["ab"]}
+    LAST = {"id": "emu", "package": "org.emu", "version": "2", "versionCode": 20, "url": "https://github.com/a/b/releases/download/2/emu.apk",
+            "size": 5, "sha256": "f" * 64}
+
+    def problem(self, last=LAST, answer=None, error=None, package="org.emu", code=21, signed_by=("ab",)):
+        release = {"tag_name": "3", "assets": [{"name": "emu.apk", "size": 5,
+                                                "browser_download_url": "https://github.com/a/b/releases/download/3/emu.apk"}]}
+        facts = {"package": package, "versionCode": code, "versionName": "3", "minSdk": 29, "signedBy": list(signed_by)}
+        problems = []
+        with mock.patch.object(emulator_catalog, "fetch", side_effect=error, return_value=answer or json.dumps([release])), \
+                mock.patch.object(emulator_catalog, "download", return_value=("app.apk", "e" * 64)), \
+                mock.patch.object(emulator_catalog, "read_apk", return_value=facts):
+            entries = emulator_catalog.read_all([self.SOURCE], {"emu": last} if last else {}, None, ARM64, ("aapt2", "apksigner"), [], problems, [])
+        if not problems:
+            return None
+        self.assertEqual([last] if last else [], entries)
+        return problems[0]["passing"]
+
+    def test_a_good_file_is_no_problem(self):
+        self.assertIsNone(self.problem())
+
+    def test_what_mends_itself_waits(self):
+        forbidden = urllib.error.HTTPError("https://api.github.com/", 403, "Forbidden", {}, io.BytesIO())
+        self.assertTrue(self.problem(error=forbidden))
+        self.assertTrue(self.problem(error=TimeoutError()))
+        self.assertTrue(self.problem(answer="<html>Back soon</html>"))
+        self.assertTrue(self.problem(answer="[]"))
+        self.assertTrue(self.problem(code=19))
+        self.assertFalse(self.problem(last=None, error=forbidden))
+
+    def test_what_is_not_as_its_source_says_does_not(self):
+        self.assertFalse(self.problem(package="org.other"))
+        self.assertFalse(self.problem(signed_by=("cd",)))
+        self.assertFalse(self.problem(code=None))
+        self.assertFalse(self.problem(error=KeyError("tag_name")))

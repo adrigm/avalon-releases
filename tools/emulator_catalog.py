@@ -11,11 +11,17 @@ A source lists its versions in one of three ways: as GitHub lists the releases o
 pattern with the version in it, and the address of the file of a version), or as the build server
 of PPSSPP ("ppssppBuilds") or the update service of Dolphin ("dolphinUpdate") tell their last build.
 
-    python3 -I tools/emulator_catalog.py emulators/sources.json emulators/catalog.json
+    python3 -I tools/emulator_catalog.py emulators/sources.json emulators/catalog.json [emulators/problems.json]
 
 Only files not seen before are downloaded. A new file that is not what its source says (another
-package, another key, another size or digest) is left out: the last good one stays in the catalog,
-and the problem is written to problems.txt (in CATALOG_REPORTS, or here) for the workflow to fail on.
+package, another key, another size or digest) is left out: the last good one stays in the catalog.
+
+The problems someone has to look at are written to problems.txt (in CATALOG_REPORTS, or here) for the
+workflow to fail on, as each failed run is an email. A file that is not what its source says is one at
+once. A place that does not answer, or that shows an older version than before, mostly mends itself by
+the next run: it is one when it lasts longer than PATIENCE. problems.json remembers since when each
+problem is there and when it was last told, so the same one is not told again until REMINDER has
+passed. Without that file, as on a pull request, only the first kind counts, and always.
 
 Needs aapt2 and apksigner from the Android build tools (found under ANDROID_HOME). GITHUB_TOKEN,
 when set, is sent to api.github.com and nowhere else.
@@ -25,12 +31,15 @@ import datetime
 import email.utils
 import glob
 import hashlib
+import http.client
 import json
 import os
 import re
+import ssl
 import subprocess
 import sys
 import tempfile
+import urllib.error
 import urllib.request
 
 USER_AGENT = "Avalon-emulator-catalog (+https://github.com/adrigm/avalon-releases)"
@@ -39,6 +48,18 @@ MOST_EARLIER = 20
 RELEASES_ASKED = 10
 # The kinds of question an emulator asks the first time it opens that Avalon has words for.
 FIRST_RUN_STEPS = ("notifications", "permissions", "userFolder", "gamesFolder", "keys", "firmware")
+# How long a place may go without answering well before someone has to look: some eight runs.
+PATIENCE = datetime.timedelta(days=2)
+# How long before a problem still there is told again.
+REMINDER = datetime.timedelta(days=7)
+MOMENT = "%Y-%m-%dT%H:%M:%SZ"
+
+
+class Passing(Exception):
+    """A problem of the place a version is read from, not of the version: it mostly mends itself."""
+
+
+PASSING = (Passing, urllib.error.URLError, http.client.HTTPException, ConnectionError, TimeoutError, ssl.SSLError, json.JSONDecodeError)
 
 
 # --- Asking -------------------------------------------------------------------------------------
@@ -69,7 +90,7 @@ def download(url, size, folder):
             digest.update(chunk)
             out.write(chunk)
     if got != size:
-        raise ValueError("%d bytes, not %d" % (got, size))
+        raise Passing("cut short: %d bytes, not %d" % (got, size))
     return path, digest.hexdigest()
 
 
@@ -272,7 +293,7 @@ def listed(source, token, abis):
             release = dict(release, version=dated_version(release))
         return state, release, earlier
     if release["size"] <= 0:
-        raise ValueError("its server does not say how big %s is" % url)
+        raise Passing("its server does not say how big %s is" % url)
     if not url.startswith(source["downloads"]):
         raise ValueError("%s is not under %s" % (url, source["downloads"]))
     return "found", release, []
@@ -387,7 +408,7 @@ def read_all(raws, before, token, abis, tools, lines, problems, news, label=""):
             if state == "unclear":
                 raise ValueError("its newest version has several apps and none can be told for a handheld")
             if state == "none":
-                raise ValueError("no version with an app")
+                raise Passing("no version with an app")
             same_file = last is not None and last["url"] == release["url"] and last["size"] == release["size"] and \
                 (release["published_sha256"] is None or release["published_sha256"] == last["sha256"])
             if same_file:
@@ -411,21 +432,56 @@ def read_all(raws, before, token, abis, tools, lines, problems, news, label=""):
             if allowed and not allowed.intersection(facts["signedBy"]):
                 raise ValueError("%s is signed by %s, not by the key of its makers" % (release["version"], ", ".join(facts["signedBy"]) or "nobody"))
             if last and last.get("versionCode") and facts["versionCode"] < last["versionCode"]:
-                raise ValueError("%s has version code %d, below the %d of %s" % (release["version"], facts["versionCode"], last["versionCode"], last["version"]))
+                raise Passing("%s has version code %d, below the %d of %s" % (release["version"], facts["versionCode"], last["versionCode"], last["version"]))
             earlier = merge_earlier(earlier, [last["sha256"]] if last else [], last.get("earlier") if last else [], leave_out=sha256)
             entry = entry_for(source, release, facts, sha256, earlier)
             entries.append(entry)
             news.append("%s %s" % (name, release["version"]))
             lines.append((name, release["version"], "new: code %d" % facts["versionCode"]))
         except Exception as error:  # One source failing leaves the others, and its last good entry, as they are.
-            problems.append("%s: %s" % (name, error))
+            # With no good entry to keep, the emulator is missing from the catalog: that does not wait.
+            problems.append({"name": name, "problem": str(error), "passing": last is not None and isinstance(error, PASSING)})
             if last:
                 entries.append(last)
             lines.append((name, last["version"] if last else "-", "PROBLEM: %s" % error))
     return entries
 
 
-def main(sources_path, catalog_path):
+def to_tell(problems, known, now):
+    """
+    What to remember of the problems of this run, by the name of their source, and those to tell now,
+    from what was remembered of the run before: see PATIENCE and REMINDER.
+    """
+    remembered, telling = {}, []
+    for problem in problems:
+        record = known.get(problem["name"])
+        # A place that does not answer says nothing of the problem its file had: that one is still there.
+        if record is None or (record["passing"] and not problem["passing"]):
+            record = {"since": now.strftime(MOMENT), "passing": problem["passing"], "problem": problem["problem"], "told": None}
+        due = not record["passing"] or now - moment(record["since"]) >= PATIENCE
+        if due and (record["told"] is None or now - moment(record["told"]) >= REMINDER):
+            record = dict(record, told=now.strftime(MOMENT))
+            telling.append("%s: %s (since %s)" % (problem["name"], problem["problem"], record["since"]))
+        remembered[problem["name"]] = record
+    return remembered, telling
+
+
+def moment(text):
+    return datetime.datetime.strptime(text, MOMENT).replace(tzinfo=datetime.timezone.utc)
+
+
+def commit_message(news, remembered, known):
+    """What changed, for the log: new versions, or else the problems that came or went."""
+    if news:
+        return "Emulator catalog: " + ", ".join(news)
+    came = [name for name in remembered if name not in known]
+    went = [name for name in known if name not in remembered]
+    told = [name for name in remembered if name in known and remembered[name] != known[name]]
+    parts = [(what, names) for what, names in (("no good answer for ", came), ("still no good answer for ", told), ("good answer again for ", went)) if names]
+    return "Emulator catalog: " + ("; ".join(what + ", ".join(names) for what, names in parts) or "sources")
+
+
+def main(sources_path, catalog_path, problems_path=None):
     with open(sources_path, encoding="utf-8") as handle:
         sources = json.load(handle)
     before, before_nightly = {}, {}
@@ -454,27 +510,40 @@ def main(sources_path, catalog_path):
     with open(catalog_path, "w", encoding="utf-8") as handle:
         json.dump(catalog, handle, indent=2, ensure_ascii=False)
         handle.write("\n")
+    known, remembered = {}, {}
+    if problems_path:
+        if os.path.exists(problems_path):
+            with open(problems_path, encoding="utf-8") as handle:
+                known = json.load(handle)["problems"]
+        remembered, telling = to_tell(problems, known, datetime.datetime.now(datetime.timezone.utc))
+        with open(problems_path, "w", encoding="utf-8") as handle:
+            json.dump({"about": "Written by the workflow Emulator catalog: the sources that kept their last good version in its last run, "
+                                "since when, and when the workflow last failed to tell it. Do not edit by hand.",
+                       "problems": remembered}, handle, indent=2, ensure_ascii=False)
+            handle.write("\n")
+    else:
+        telling = ["%s: %s" % (p["name"], p["problem"]) for p in problems if not p["passing"]]
     reports = os.environ.get("CATALOG_REPORTS", ".")
     with open(os.path.join(reports, "problems.txt"), "w", encoding="utf-8") as handle:
-        handle.write("".join(p + "\n" for p in problems))
+        handle.write("".join(line + "\n" for line in telling))
     with open(os.path.join(reports, "commit-message.txt"), "w", encoding="utf-8") as handle:
-        handle.write("Emulator catalog: " + (", ".join(news) if news else "sources") + "\n")
+        handle.write(commit_message(news, remembered, known) + "\n")
 
     # One notice with every line, and a warning for each problem: the checks of a pull request show them.
     print("::notice title=Emulator catalog::" + "%0A".join("%s %s · %s" % line for line in lines).replace("\n", " "))
     for problem in problems:
-        print("::warning title=Emulator catalog::" + problem.replace("\n", " "))
+        print("::warning title=Emulator catalog::" + ("%s: %s" % (problem["name"], problem["problem"])).replace("\n", " "))
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as handle:
             handle.write("| Emulator | Version | |\n|---|---|---|\n")
             for sid, version, what in lines:
                 handle.write("| %s | %s | %s |\n" % (sid, version, what.replace("|", "/")))
-    print("%d emulators, %d nightly, %d new, %d problems, at %s" % (len(emulators), len(nightly), len(news), len(problems),
+    print("%d emulators, %d nightly, %d new, %d problems, %d to tell, at %s" % (len(emulators), len(nightly), len(news), len(problems), len(telling),
                                                         datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")))
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        raise SystemExit("usage: emulator_catalog.py sources.json catalog.json")
-    main(sys.argv[1], sys.argv[2])
+    if len(sys.argv) not in (3, 4):
+        raise SystemExit("usage: emulator_catalog.py sources.json catalog.json [problems.json]")
+    main(*sys.argv[1:])

@@ -3,6 +3,10 @@
 # file is downloaded once and checked: package, version code, signing key and SHA-256. Also when
 # the sources change on main. On a pull request it only reads and checks, and publishes nothing.
 #
+# It fails, which is an email, only for what someone has to look at: a file that is not what its source
+# says, or a place that has not answered well for two days. Until then the last good version stays, and
+# emulators/problems.json remembers what is wrong and since when, so each problem is told once.
+#
 # What is new goes to #emulator-updates, in the Discord of Avalon (tools/announce_emulators.py). The
 # webhook of the channel is the secret DISCORD_EMULATORS_WEBHOOK; without it, nothing is told.
 name: Emulator catalog
@@ -69,18 +73,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CATALOG_REPORTS: ${{ runner.temp }}
-        run: python3 -I tools/emulator_catalog.py emulators/sources.json emulators/catalog.json
+          # Not on a pull request, which publishes nothing to remember.
+          PROBLEMS: ${{ github.event_name != 'pull_request' && 'emulators/problems.json' || '' }}
+        run: python3 -I tools/emulator_catalog.py emulators/sources.json emulators/catalog.json ${PROBLEMS:+"$PROBLEMS"}
 
       - name: Publish it
         if: github.event_name != 'pull_request'
         run: |
-          if [ -z "$(git status --porcelain -- emulators/catalog.json)" ]; then
+          if [ -z "$(git status --porcelain -- emulators/catalog.json emulators/problems.json)" ]; then
             echo "Nothing new."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add emulators/catalog.json
+          git add emulators/catalog.json emulators/problems.json
           git commit -q -F "$RUNNER_TEMP/commit-message.txt"
           for attempt in 1 2 3 4; do
             git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
@@ -96,11 +102,11 @@ jobs:
         run: python3 -I tools/announce_emulators.py "$ACTION" "$RUNNER_TEMP/before.json" emulators/catalog.json emulators/sources.json
 
       # Also when Discord did not take the message: the catalog is published by then.
-      - name: Fail on what was left out
+      - name: Fail on what someone has to look at
         if: ${{ !cancelled() }}
         run: |
           if [ -s "$RUNNER_TEMP/problems.txt" ]; then
-            echo "These sources kept their last good version, or have none:"
+            echo "Someone has to look at these sources, which kept their last good version or have none:"
             cat "$RUNNER_TEMP/problems.txt"
             exit 1
           fi
