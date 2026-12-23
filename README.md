@@ -11,6 +11,10 @@ This repository only holds the published versions. The code is not public.
 
 Download the `.apk` on the console and install it. Once installed, Avalon updates itself: it checks for new versions when it starts and once a day, tells you what they bring and installs them. Choose the channel in **Settings › System › Updates**. The first time, Android asks you to let Avalon install apps; from then on it can update without asking.
 
+## Support Avalon
+
+Avalon is free, with no ads and nothing locked. If you like it, you can help keep it going on [Patreon](https://www.patreon.com/c/avalonlauncher). The app is the same for everyone, patron or not.
+
 ## Check that an APK is genuine
 
 Every version is signed with the same key. SHA-256 fingerprint of the signing certificate:
