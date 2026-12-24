@@ -26,19 +26,23 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import announce  # noqa: E402
 
 # A version as its makers write it. Anything else is not told: it would go out in the name of Avalon.
-VERSION = re.compile(r"[\w.+-][\w.+ -]{0,39}")
+VERSION = re.compile(r"[\w.+-][\w.+ -]{0,39}( \(\d{1,12}\))?")
 
 # What goes before the number, as Avalon leaves it out: "duo-v0.14.0", "XenDroid-c4f6863".
 NAMED = re.compile(r"[A-Za-z][A-Za-z_-]*[-_]v?(?=\d|[0-9a-fA-F]{7})")
 STAGES = {"alpha", "beta", "rc", "pre", "preview", "nightly", "dev", "canary", "test"}
 # What git says of a build after a tag: "v2.7-1-g44e4c7b50".
 DESCRIBED = re.compile(r"-\d+-g[0-9a-f]{7,40}$")
+# The commit and the number of a build, after the version they are of: "0.6.7+f394f5d94.11916".
+BUILT = re.compile(r"(?<=\d)\+[0-9a-f]{7,40}\.(\d+)$")
 
 
 def shown(version):
     """[version] as Avalon shows it to the player (EmulatorVersions.shown in the app)."""
     version = DESCRIBED.sub("", version.strip()) or version
     version = re.sub(r"^v(?=\d)", "", version)
+    if BUILT.search(version):
+        return BUILT.sub(r" (\1)", version)
     named = NAMED.match(version)
     if not named or named[0].rstrip("-_v").lower() in STAGES:
         return version

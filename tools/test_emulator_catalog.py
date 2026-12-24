@@ -11,7 +11,8 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import emulator_catalog  # noqa: E402
-from emulator_catalog import commit_message, dated_version, dolphin_latest, index_versions, newest, pick, ppsspp_latest, to_tell, with_first_run  # noqa: E402
+from emulator_catalog import (  # noqa: E402
+    commit_message, dated_version, dolphin_latest, entry_for, index_versions, newest, pick, ppsspp_latest, shape, to_tell, with_first_run)
 
 ARM64 = ["arm64-v8a", "armeabi-v7a", "armeabi"]
 
@@ -72,6 +73,22 @@ class NewestTest(unittest.TestCase):
         self.assertEqual("found", state)
         self.assertEqual("9399f2793", release["version"])
 
+    def test_the_last_one_published_whatever_place_it_has_in_the_list(self):
+        # XenDroid: GitHub lists its last version under the one published five hours before it.
+        a, b, c = "a" * 64, "b" * 64, "c" * 64
+        entries = [
+            {"tag_name": "XenDroid-c4f6863", "published_at": "2026-08-14T11:11:00Z", "assets": [self.asset("x-c4f6863.apk", a)]},
+            {"tag_name": "XenDroid-0b11201", "published_at": "2026-08-14T12:30:00-04:00", "assets": [self.asset("x-0b11201.apk", b)]},
+            {"tag_name": "XenDroid-1f6734c", "published_at": "2026-08-10T09:00:00Z", "assets": [self.asset("x-1f6734c.apk", c)]},
+        ]
+        state, release, earlier = newest(entries, self.SOURCE, ARM64)
+        self.assertEqual("found", state)
+        self.assertEqual("XenDroid-0b11201", release["version"])
+        self.assertEqual([a, c], earlier)
+        # Where one does not say when, as they are listed.
+        entries[2]["published_at"] = None
+        self.assertEqual("XenDroid-c4f6863", newest(entries, self.SOURCE, ARM64)[1]["version"])
+
     def test_files_from_elsewhere_do_not_count(self):
         entries = [{"tag_name": "1", "assets": [{"name": "x.apk", "browser_download_url": "https://elsewhere/x.apk", "size": 3}]}]
         self.assertEqual("none", newest(entries, self.SOURCE, ARM64)[0])
@@ -80,6 +97,18 @@ class NewestTest(unittest.TestCase):
         entries = [{"tag_name": "1", "assets": [self.asset("a13.apk"), self.asset("a15.apk")]}]
         self.assertEqual("unclear", newest(entries, self.SOURCE, ARM64)[0])
 
+
+class NamedTest(unittest.TestCase):
+    FACTS = {"versionCode": 261, "versionName": "0.5.6", "minSdk": 29}
+
+    def entry(self, **more):
+        source = shape({"id": "xendroidplus", "package": "xendroid.compose.fork", "github": "a/b", **more})
+        release = {"version": "XenDroid-v261-6e5400e6", "url": "https://example.org/x.apk", "size": 10, "published": "2026-12-15T00:00:00Z"}
+        return entry_for(source, release, self.FACTS, "a" * 64, [])
+
+    def test_a_version_by_what_its_app_says(self):
+        self.assertEqual("0.5.6 (261)", self.entry(named=True)["version"])
+        self.assertEqual("XenDroid-v261-6e5400e6", self.entry()["version"])
 
 
 class FirstRunTest(unittest.TestCase):

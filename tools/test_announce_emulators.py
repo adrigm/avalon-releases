@@ -35,6 +35,9 @@ class AnnounceEmulatorsTest(unittest.TestCase):
             "333d9c782": "333d9c782",
             "beta-3": "beta-3",
             "2609b": "2609b",
+            "v0.6.7+f394f5d94.11916": "0.6.7 (11916)",
+            "0.5.6 (261)": "0.5.6 (261)",
+            "1.2+extra": "1.2+extra",
         }.items():
             self.assertEqual(expected, shown(version), version)
 
@@ -67,6 +70,11 @@ class AnnounceEmulatorsTest(unittest.TestCase):
         self.assertEqual(["- **Vita3K** 0.2.2 · [its page](<https://example.org/vita3k>)"],
                          news(before, catalog(("vita3k", "4720", "0.2.2")), SOURCES))
 
+    def test_a_version_with_the_number_of_its_build(self):
+        before = catalog(("ppsspp", "0.6.7+f394f5d94.11916"))
+        self.assertEqual(["- **PPSSPP** 0.6.7 (11920) · [its page](<https://example.org/ppsspp>)"],
+                         news(before, catalog(("ppsspp", "0.6.7+0a1b2c3d4.11920")), SOURCES))
+
     def test_an_emulator_new_in_the_catalog(self):
         told = news(catalog(("ppsspp", "2.0.2")), catalog(("ppsspp", "2.0.2"), ("gbads", "1.9.5")), SOURCES)
         self.assertEqual(["- **GBA DS** 1.9.5 · [its page](<https://example.org/gbads>). "
@@ -74,7 +82,7 @@ class AnnounceEmulatorsTest(unittest.TestCase):
 
     def test_a_version_that_is_not_one_is_not_told(self):
         before = catalog(("ppsspp", "2.0.2"))
-        for version in ("2.0.3 [free](https://example.net)", "@everyone", "2.0.3\n# Hello", "x" * 60):
+        for version in ("2.0.3 [free](https://example.net)", "@everyone", "2.0.3\n# Hello", "x" * 60, "2.0.3 (free)"):
             self.assertEqual([], news(before, catalog(("ppsspp", version)), SOURCES), version)
 
     def test_every_source_has_its_name(self):
