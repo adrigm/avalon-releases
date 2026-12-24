@@ -206,20 +206,21 @@
     {
       "id": "vita3k",
       "package": "org.vita3k.emulator",
-      "version": "4725",
+      "version": "4731",
       "versionCode": 21,
       "versionName": "0.2.1",
       "minSdk": 28,
-      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4725/vita3k-4725-6559e5b76-android.apk",
-      "size": 30330875,
-      "sha256": "89e7d022caadb1ab5857875f2bc0a252411f5ea8f9eb0784ed152f05ff7bdb9b",
-      "published": "2026-12-23T15:26:59Z",
+      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4731/vita3k-4731-9dac1d0d7-android.apk",
+      "size": 30342375,
+      "sha256": "8fd1942a4171065897a2ad0e45d5117f7064a6deda266d0c4f3096a70cf0d74c",
+      "published": "2026-12-24T01:08:02Z",
       "signers": [
         "eadeff93b5fb0317051111f77d56abbaa0e6716cc847969926aa36dac4beb202"
       ],
       "page": "https://github.com/Vita3K/Vita3K-builds/releases/latest",
       "shown": "github.com/Vita3K/Vita3K-builds",
       "earlier": [
+        "89e7d022caadb1ab5857875f2bc0a252411f5ea8f9eb0784ed152f05ff7bdb9b",
         "145b7f396d5d8c4f09df060996290dde4d05e75180093261586d957208896e09",
         "039638074e2f52f25364c88623d5d48de2911aa6af453ad7e3aead60a2eacb4a",
         "fd94eb4b2601878317f704b2cf084b2afef6ba1fd11cfb846ef34dcb1e18c50f",
@@ -238,8 +239,7 @@
         "0848165b6f7bfe03fb0e2bed655eb07d64737f94926fd7e001b524e936bf44ae",
         "4d4fdec4ce281c7cdb6e31f5bdfa6c546f4cdd4e1f005b94a862a945cc42f429",
         "8d416f8e688dea89704036264bbde27b3f23dd0dc4e2624d7f80ba9d3d69cdc3",
-        "9cb9576f8f28f0036ab302a200d4df3aa4acf214e387a42c79c7c41d954a59e1",
-        "9e18b190d8381957212d58ee4b7efa695fcb5ff73c8045e74e509972d1f4b32c"
+        "9cb9576f8f28f0036ab302a200d4df3aa4acf214e387a42c79c7c41d954a59e1"
       ]
     },
     {
@@ -450,20 +450,21 @@
     {
       "id": "gbads",
       "package": "io.github.kyannon.gbads",
-      "version": "1.9.5",
-      "versionCode": 1076,
-      "versionName": "1.9.5",
+      "version": "1.9.6",
+      "versionCode": 1091,
+      "versionName": "1.9.6",
       "minSdk": 26,
-      "url": "https://github.com/kyannon/gba-ds/releases/download/v1.9.5/gba-ds-v1.9.5-android.apk",
-      "size": 47888612,
-      "sha256": "dbc6e503827a953e97a968c027b12c26cbaca9da034de19223dd00c0f08ee0e7",
-      "published": "2026-12-20T22:57:10Z",
+      "url": "https://github.com/kyannon/gba-ds/releases/download/v1.9.6/gba-ds-v1.9.6-android.apk",
+      "size": 47926244,
+      "sha256": "4940aa16be0f11bfe6a3d02531c3f0b008859dc99bd9a8257682751066cf98d6",
+      "published": "2026-12-23T22:45:16Z",
       "signers": [
         "95241fdd11b567f6d680c4c7678ebbf6463c52a6e3c9505b14c6a7962f046958"
       ],
       "page": "https://github.com/kyannon/gba-ds/releases/latest",
       "shown": "github.com/kyannon/gba-ds",
       "earlier": [
+        "dbc6e503827a953e97a968c027b12c26cbaca9da034de19223dd00c0f08ee0e7",
         "397e1a2a3e4093b026d788e5fde76bcabfbd0ea6baee633351d1ee656b2dc751",
         "1deb77f3c5c3ce58e59ffa13ad060ab88f299699853e960c0635c780ffe7bb8b",
         "9521bb8cdae699b1c6b3c9643687d3197fa95cef0c980cecf1dede1157814504",
@@ -601,19 +602,20 @@
       "id": "retroarch",
       "package": "com.retroarch.aarch64",
       "version": "2026-12-23",
-      "versionCode": 1798045238,
+      "versionCode": 1798059721,
       "versionName": "1.22.2_GIT",
       "minSdk": 21,
       "url": "https://buildbot.libretro.com/nightly/android/2026-12-23-RetroArch_aarch64.apk",
-      "size": 205463099,
-      "sha256": "846413248bfcec56362d8cafa0a199e3597b595435e4bc2be4312d24ad735053",
-      "published": "2026-12-23T17:11:24Z",
+      "size": 204625264,
+      "sha256": "13d4dce1be225795486b625c76e498ce6feedeab2b446929f994779d94581f95",
+      "published": "2026-12-23T21:14:28Z",
       "signers": [
         "d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"
       ],
       "page": "https://buildbot.libretro.com/nightly/android/",
       "shown": "buildbot.libretro.com",
       "earlier": [
+        "846413248bfcec56362d8cafa0a199e3597b595435e4bc2be4312d24ad735053",
         "5b394f3d90244a7e4a3a966c51a2627f9fc18a0dba7681db0f1f1e398da886f3",
         "f6ed9235a590582e5cb5ef69ba4b7931edaec2173092376d3adb74d6d01d2c49",
         "7607bb7e462e8da6adfb0bff7aaecfc5cd58ae631ea28867eb791b525fd40cd3",
@@ -632,27 +634,27 @@
         "1927dcb1122af0debbc3acc3265d49850668bb64ff4c99c23fed30c1acb1e50d",
         "51f62fc0f41da6e69b5a7cd95fa03538cbe0b4015c970917b3ee4ad8eb14d889",
         "a2f1aa4bda2061809ba1fd67772028da7198c8d40798243d701fe83b1cb2cac3",
-        "45bbc7198224563384298c143cb26942ae3909aa3dc839e95296a0e0885709d1",
-        "470d8bc1ae6fd920f9be0bd32bf9e8c00a75ecd7217d34da15f8d4c0547a342d"
+        "45bbc7198224563384298c143cb26942ae3909aa3dc839e95296a0e0885709d1"
       ]
     },
     {
       "id": "ppsspp",
       "package": "org.ppsspp.ppsspp",
-      "version": "2.0.2-2-g6711a8bba8c5",
-      "versionCode": 200020002,
-      "versionName": "v2.0.2-2-HEAD",
+      "version": "2.0.2-7-g4795d7b915a2",
+      "versionCode": 200020007,
+      "versionName": "v2.0.2-7-HEAD",
       "minSdk": 21,
-      "url": "https://builds.ppsspp.org/builds/v2.0.2-2-g6711a8bba8c5/ppsspp_v2.0.2-2-g6711a8bba8c5.apk",
-      "size": 47396084,
-      "sha256": "c1285e8776c706512833e129c4f97ab1920a69eea608bddb9ad2917bcff8d92f",
-      "published": "2026-12-23T16:54:12Z",
+      "url": "https://builds.ppsspp.org/builds/v2.0.2-7-g4795d7b915a2/ppsspp_v2.0.2-7-g4795d7b915a2.apk",
+      "size": 47396457,
+      "sha256": "71d4edd9e85f4fd00d27ede954af96f4c0aea54e37a637ae8342562b0463ce1b",
+      "published": "2026-12-23T22:21:32Z",
       "signers": [
         "c5342629df16762391907b3297aad122b4c1a8a9e608dfb94217a08e3bbf13a2"
       ],
       "page": "https://www.ppsspp.org/devbuilds/",
       "shown": "builds.ppsspp.org",
       "earlier": [
+        "c1285e8776c706512833e129c4f97ab1920a69eea608bddb9ad2917bcff8d92f",
         "8acb58dbbbb9b9b0a321060ebcbb5da16c98a15e895f22c76679bbcf85bd5e56",
         "3d2e299d370d8e47cbe7e6aa3442780f2ac664f6db34be5baa13839720facf59",
         "4e56ddc521d7eec18d3512e76fd7db72b5a93f43a52a7b6910c58bee8075e98f",
@@ -671,8 +673,7 @@
         "3883f8f05af912110a7ccce4aee3f2a2c7a03c69ee63728baf046223a147655d",
         "3f93cbd02f6c60c82af0eaf5a7417aa64e0e3c6119c0e61d1b9d7d228fdb9479",
         "82d6e02479b42ae07dfd6040cedea223b66051a9b13d2b3d231efb54e7891d86",
-        "581a61eef96d8704a792ebca67670f6315aff99428120fa0b648353f97f71ec3",
-        "67147daa5ed892a835f42fa5c8b399b9dcf731028810c85d8307ec4958c2f7b3"
+        "581a61eef96d8704a792ebca67670f6315aff99428120fa0b648353f97f71ec3"
       ]
     },
     {
