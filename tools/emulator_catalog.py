@@ -153,18 +153,28 @@ def digest_of(asset):
     return value if re.fullmatch(r"[0-9a-f]{64}", value) else None
 
 
+def newest_first(entries):
+    """
+    The versions by when they were published, the last one first. As they are listed where one of
+    them does not say: XenDroid's 0b11201 came five hours after c4f6863, and GitHub lists it under it.
+    """
+    try:
+        moments = [datetime.datetime.fromisoformat(entry["published_at"].replace("Z", "+00:00")).timestamp() for entry in entries]
+    except (KeyError, AttributeError, ValueError):
+        return entries
+    return [entry for _, entry in sorted(zip(moments, entries), key=lambda pair: pair[0], reverse=True)]
+
+
 def newest(entries, source, abis):
     """
     ("found", release, earlier digests), ("unclear", None, None) or ("none", None, None), from the
-    versions as GitHub lists them: drafts never, previews only after the version found, unless the
-    source is the previews of its makers ("previews").
+    versions as GitHub tells them: drafts never, previews only when published before the version
+    found, unless the source is the previews of its makers ("previews").
     """
     found = None
     earlier = []
     downloads = source["downloads"]
-    for release in entries:
-        if not isinstance(release, dict) or release.get("draft"):
-            continue
+    for release in newest_first([entry for entry in entries if isinstance(entry, dict) and not entry.get("draft")]):
         if release.get("prerelease") and found is None and not source.get("previews"):
             continue
         apps = []
@@ -353,10 +363,14 @@ def shape(source):
 
 
 def entry_for(source, release, file_facts, sha256, earlier):
+    version = release["version"]
+    if source.get("named"):
+        # Its tag is the number of the build and its commit: the player knows it by what its app says.
+        version = "%s (%d)" % (file_facts["versionName"] or version, file_facts["versionCode"])
     entry = {
         "id": source["id"],
         "package": source["package"],
-        "version": release["version"],
+        "version": version,
         "versionCode": file_facts["versionCode"],
         "versionName": file_facts["versionName"],
         "minSdk": file_facts["minSdk"],
@@ -436,8 +450,8 @@ def read_all(raws, before, token, abis, tools, lines, problems, news, label=""):
             earlier = merge_earlier(earlier, [last["sha256"]] if last else [], last.get("earlier") if last else [], leave_out=sha256)
             entry = entry_for(source, release, facts, sha256, earlier)
             entries.append(entry)
-            news.append("%s %s" % (name, release["version"]))
-            lines.append((name, release["version"], "new: code %d" % facts["versionCode"]))
+            news.append("%s %s" % (name, entry["version"]))
+            lines.append((name, entry["version"], "new: code %d" % facts["versionCode"]))
         except Exception as error:  # One source failing leaves the others, and its last good entry, as they are.
             # With no good entry to keep, the emulator is missing from the catalog: that does not wait.
             problems.append({"name": name, "problem": str(error), "passing": last is not None and isinstance(error, PASSING)})
