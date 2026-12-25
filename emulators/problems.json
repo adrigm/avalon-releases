@@ -1,4 +1,11 @@
 {
   "about": "Written by the workflow Emulator catalog: the sources that kept their last good version in its last run, since when, and when the workflow last failed to tell it. Do not edit by hand.",
-  "problems": {}
+  "problems": {
+    "dolphin nightly": {
+      "since": "2026-12-25T12:11:10Z",
+      "passing": true,
+      "problem": "no version with an app",
+      "told": null
+    }
+  }
 }
