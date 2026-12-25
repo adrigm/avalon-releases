@@ -158,7 +158,8 @@
       "page": "https://github.com/rafaelvcaetano/melonDS-android/releases/latest",
       "shown": "github.com/rafaelvcaetano/melonDS-android",
       "earlier": [
-        "688d02a0099f0781e32b9517acb2e476cfd343efdef18fd6a103519ea25141de"
+        "688d02a0099f0781e32b9517acb2e476cfd343efdef18fd6a103519ea25141de",
+        "03ef80ab1ca907c67f8210286e0cf7dcd20dfbfeb054cacce8776f2353ed893e"
       ]
     },
     {
@@ -206,20 +207,21 @@
     {
       "id": "vita3k",
       "package": "org.vita3k.emulator",
-      "version": "4739",
+      "version": "4743",
       "versionCode": 21,
       "versionName": "0.2.1",
       "minSdk": 28,
-      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4739/vita3k-4739-97b44e28a-android.apk",
-      "size": 30354735,
-      "sha256": "4bd6675c9f9d8a06b91cf1474c4539ec6771d1342865eaf86baa1c3372f803b2",
-      "published": "2026-12-24T22:27:16Z",
+      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4743/vita3k-4743-32c134449-android.apk",
+      "size": 30371391,
+      "sha256": "400ea0016a5b8ac72fceadefbcaeaed70e61b55c4a5651ad4ececc4b15d802b8",
+      "published": "2026-12-25T04:35:11Z",
       "signers": [
         "eadeff93b5fb0317051111f77d56abbaa0e6716cc847969926aa36dac4beb202"
       ],
       "page": "https://github.com/Vita3K/Vita3K-builds/releases/latest",
       "shown": "github.com/Vita3K/Vita3K-builds",
       "earlier": [
+        "4bd6675c9f9d8a06b91cf1474c4539ec6771d1342865eaf86baa1c3372f803b2",
         "780960142c1f04f9d5f11c45ab1960aed4d32af9cba3965d059a00a74a0b9a88",
         "6209747e57affd73ce864631a5cfe5b81b5950ff34e56a2402c3155e8e242510",
         "b5491e791a2eb6cd679a4b0d782da2e9e29ee97f48629bb95ba6b0b7a369d186",
@@ -238,8 +240,7 @@
         "50e46cb38467a3739d107a4abd0286cd05443a76e878eb0581e6143862108092",
         "f45f8a07e59be466a3af8577563322608dc2e02378dcb058bac5170a4da289b2",
         "e325db638ecc2a5b03b8e9b870bea46f520606847a3797f37101c18ec4238bea",
-        "280765c0e1ee98bcab85492918eccc73a47d53e4cae664f256ee72e7a6ba1f95",
-        "058ebf584b988887be9b652924b41d57126d0b1fff0f0267dfac7e9eea8e999d"
+        "280765c0e1ee98bcab85492918eccc73a47d53e4cae664f256ee72e7a6ba1f95"
       ]
     },
     {
@@ -260,11 +261,11 @@
       "shown": "github.com/ARMSX2/ARMSX1",
       "earlier": [
         "b6390db1d56222de15c9e398f6cf12cf6672b8458cb70489325411500e2f9766",
-        "ea15878f07ca04e930302e97e0d565ed1072be46519bc8bbfa356da2e5a6db93",
         "121bccccea97a9051b061f25ec671039e613788b76e95c80ee5a21adf6127574",
         "a786c480a4cbb04ffd459c3d8af2b931d424e4cb8ef6ba6f9754df2293ac7ccd",
         "05543a3f18ce9f2fcf36420ccc1d5d44222d0a71a67fae91632aa010f9167f44",
         "772b0c94109f4f8f9af97dcac22e96688781ca3a858e57f1442ceef9a0fea677",
+        "ea15878f07ca04e930302e97e0d565ed1072be46519bc8bbfa356da2e5a6db93",
         "300bd15b6a334a4ed927b0eeb8493427f7831d91de5f84bf3082a719a694c5a6",
         "ca4c6591fb654209650991b2a0170cab70a8dd1aa25c9dd3516343cc47f220b2",
         "b42ae283f8b6949408de35bc5e56a9e6083572843618ce47f635ad99f545e8ec",
@@ -329,31 +330,93 @@
       ]
     },
     {
+      "id": "xendroidplus",
+      "package": "xendroid.compose.fork",
+      "version": "0.5.6 (261)",
+      "versionCode": 261,
+      "versionName": "0.5.6",
+      "minSdk": 29,
+      "url": "https://github.com/phforner0/Xendroid-Plus/releases/download/XenDroid-v261-6e5400e6/XenDroid_Release_6e5400e6.apk",
+      "size": 51782817,
+      "sha256": "d4786faf4034c62fbc8b9327738774bccae0e00175c8beadc855515cea0cb815",
+      "published": "2026-12-15T23:57:42Z",
+      "signers": [
+        "244a056f07aa5412c65544ab94048f560a4a95f8ac2ff6f0934d93cd43ae0ee9"
+      ],
+      "page": "https://github.com/phforner0/Xendroid-Plus/releases/latest",
+      "shown": "github.com/phforner0/Xendroid-Plus",
+      "earlier": [
+        "65121a3c4ebe8758b588a451787155670dd52b884a5c2b951db19521b280c50d",
+        "70509b48c292b22029c1d4e969e3fdb73338a4d6c0585b1c515b4887b85cd013",
+        "c69d43aa2a316d70ce86e3b46bb4f24ab93fce589d5169d861a3536ff2c0cd69",
+        "0e73813efdb7c9348438b92b64a92c8c4d99baa35247d80f66d4fe33f6d7205f",
+        "efaeedd856d098fb421abc22e3c973f970cb643eae10e9b0b32fba07fc09f51d",
+        "d21da076fb1d50314aab7b5475773acadcf41c6222b2cb1e193448ce6ae41ef1",
+        "8de46082bc437de0b2923a86789b3132d1fdbc58e65f5aa37eeb56c50f6be47f",
+        "2261b834b3897f13898ff2e384dacde854e041b840b53b368a78d676f4d37107",
+        "cec68443e4865bedd3d22bba9aa1653295805527ac7c56a5c9e94fed9218e3a9"
+      ],
+      "firstRun": [
+        "permissions"
+      ]
+    },
+    {
+      "id": "x360mobile",
+      "package": "emu.x360mobile.com",
+      "version": "0.6.7+f394f5d94.11916",
+      "versionCode": 60711916,
+      "versionName": "0.6.7+f394f5d94.11916",
+      "minSdk": 30,
+      "url": "https://github.com/Ashnar2602/X360-Mobile---OFFICIAL/releases/download/v0.6.7%2Bf394f5d94.11916/x360-mobile-0.6.7%2Bf394f5d94.11916.apk",
+      "size": 53460078,
+      "sha256": "c48eb96a14859edd9fcb8e6389e729d1dc4a5939d7065bc5a7b78bc8a2629cc7",
+      "published": "2026-12-11T19:15:37Z",
+      "signers": [
+        "4a1e7e3f6265d2279a59e4257c674c3c4a313ea6d8a69d30b806a6ff3df46637"
+      ],
+      "page": "https://github.com/Ashnar2602/X360-Mobile---OFFICIAL/releases/latest",
+      "shown": "github.com/Ashnar2602/X360-Mobile---OFFICIAL",
+      "earlier": [
+        "212a704f515b0ccac147b8c5601eca9608782be996251c254696b3af1f9dcdb2",
+        "4f91f3822d8febfe79eca6a9471551a5752baede1234c530ef669e1c821d013d",
+        "100d9fdf398ac0f363352472dc56437cf229e21684f8fbf93476091edd3d99dd",
+        "935e5a0e9f5fd3965645e6ed29e3f4b2ccd40e1f9f529ae10defe2c1cea56d3f",
+        "dc14de6d8442ebc136f2c8a1fb04e94472567fdc3907c809e15760c96f03358c",
+        "670b9d13aeb7a6e7c2b84db45bc782c7b622a14eaa9503373f7bb9b702ef3de8",
+        "1c9119030601295204aaeff31afbe740314c54925a5319ab1cb7ef1c6fe95a62",
+        "a10d40498d39b17330de0d05d704111ff04b7a36cf14127868cda274039b5fb1",
+        "20c888712a4e7ad8065b226bdf76f547decc952fce7cd9f394b7db71c5f60237"
+      ],
+      "firstRun": [
+        "permissions"
+      ]
+    },
+    {
       "id": "xendroid",
       "package": "xendroid.compose",
-      "version": "XenDroid-c4f6863",
+      "version": "XenDroid-0b11201",
       "versionCode": 1,
-      "versionName": "c4f6863",
+      "versionName": "0b11201",
       "minSdk": 29,
-      "url": "https://github.com/rfandango/XenDroid/releases/download/XenDroid-c4f6863/XenDroid_Release_c4f6863.apk",
+      "url": "https://github.com/rfandango/XenDroid/releases/download/XenDroid-0b11201/XenDroid_Release_0b11201.apk",
       "size": 13655333,
-      "sha256": "2e24d032016bc0d69c4ced80899b428a34a1076c696276364ad4e3a224cfe2e7",
-      "published": "2026-08-14T11:11:00Z",
+      "sha256": "9948e467af8193952a2a90c918996c015b3d15c6936616ea2b14dc5ccaca3d73",
+      "published": "2026-08-14T16:33:54Z",
       "signers": [
         "f23564bed36707b41e2622308553ced8dd6404ff1b5b7a0bf9663275054cadcd"
       ],
       "page": "https://github.com/rfandango/XenDroid/releases/latest",
       "shown": "github.com/rfandango/XenDroid",
       "earlier": [
-        "9948e467af8193952a2a90c918996c015b3d15c6936616ea2b14dc5ccaca3d73",
+        "2e24d032016bc0d69c4ced80899b428a34a1076c696276364ad4e3a224cfe2e7",
         "d1785f96fdf494d8f46bff4698e0a34ca667a9cae48bc98eca12bcce5947b63c",
         "5abdde48a61217515452ff881116c259d7627da755a1f2ae3d1166de4ab97bc5",
         "97c9557bb2f5c6c563983adae6be9aec8169287c46f5f2343e470d2f7e384ada",
         "a3a865992efc826d5d37b96a52f5bd9a4516f85a99b291325527741409a326fb",
         "10b956990c8796a2018db7a4c25363183fdb0b13557988920e51108bdbcc71dc",
         "e885e4bdc40903351ba384286241e468005e335e83bc42d615d297ab162f09c1",
-        "c55763929cae8914eec515ec73d3c00aa6f10b328af6b64ef7fef3a28b4ef958",
-        "d89c50f640cefc73bd579fe2519590e0b56a9e382635b5ecad03e1642e7c5c30"
+        "d89c50f640cefc73bd579fe2519590e0b56a9e382635b5ecad03e1642e7c5c30",
+        "c55763929cae8914eec515ec73d3c00aa6f10b328af6b64ef7fef3a28b4ef958"
       ]
     },
     {
@@ -680,20 +743,21 @@
     {
       "id": "dolphin",
       "package": "org.dolphinemu.dolphinemu",
-      "version": "2609-443",
-      "versionCode": 43463,
-      "versionName": "2609-443",
+      "version": "2612-1",
+      "versionCode": 43465,
+      "versionName": "2612-1",
       "minSdk": 24,
-      "url": "https://dl.dolphin-emu.org/builds/4f/c9/dolphin-master-2609-443.apk",
+      "url": "https://dl.dolphin-emu.org/builds/da/7c/dolphin-master-2612-1.apk",
       "size": 22319151,
-      "sha256": "217824a9f4c37068b96a63224d034f459b1760cd50941cbddeb179b8ba1b5202",
-      "published": "2026-12-24T06:41:55Z",
+      "sha256": "bb2a8bc259df7b25bf07f2ef13c8e03561495c90b477c99086d7148029d8ee9f",
+      "published": "2026-12-25T03:15:13Z",
       "signers": [
         "8e7556d64ce8f7f15e36c4b3380aab0e326431146f9b26d2adee35326951fcab"
       ],
       "page": "https://dolphin-emu.org/download/",
       "shown": "dolphin-emu.org",
       "earlier": [
+        "217824a9f4c37068b96a63224d034f459b1760cd50941cbddeb179b8ba1b5202",
         "25f0938dbffc1bd1f5b835f45b8b13a5742c2a2565cc65abb9379b2549802a6b",
         "d47bb4486d0687a78c1b1b7ed2ec1988017cd86aff115a06302b769a4330347e",
         "7ef1917fc33429eeb5a78b9302b0266b7036f1e43de9e84f9e9f75d4d3cb6446",
@@ -800,6 +864,7 @@
       "dreamcast": "flycast",
       "psvita": "vita3k",
       "xbox": "hakux",
+      "xbox360": "xendroidplus",
       "nes": "retroarch",
       "snes": "retroarch",
       "megadrive": "retroarch",
@@ -821,6 +886,7 @@
       "dreamcast": "flycast",
       "psvita": "vita3k",
       "xbox": "hakux",
+      "xbox360": "xendroidplus",
       "nes": "retroarch",
       "snes": "retroarch",
       "megadrive": "retroarch",
