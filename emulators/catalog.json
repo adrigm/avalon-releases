@@ -332,20 +332,22 @@
     {
       "id": "xendroidplus",
       "package": "xendroid.compose.fork",
-      "version": "0.5.6 (261)",
-      "versionCode": 261,
-      "versionName": "0.5.6",
+      "version": "0.6.0 (296)",
+      "versionCode": 296,
+      "versionName": "0.6.0",
       "minSdk": 29,
-      "url": "https://github.com/phforner0/Xendroid-Plus/releases/download/XenDroid-v261-6e5400e6/XenDroid_Release_6e5400e6.apk",
-      "size": 51782817,
-      "sha256": "d4786faf4034c62fbc8b9327738774bccae0e00175c8beadc855515cea0cb815",
-      "published": "2026-12-15T23:57:42Z",
+      "url": "https://github.com/phforner0/Xendroid-Plus/releases/download/XenDroid-v296-678b2dad/XenDroid_Release_678b2dad.apk",
+      "size": 53386888,
+      "sha256": "0b45ace80cae2ba874866662ebab196b715d21afb7e1fd8aa2cf23f3a50e83bc",
+      "published": "2026-12-25T19:46:45Z",
       "signers": [
         "244a056f07aa5412c65544ab94048f560a4a95f8ac2ff6f0934d93cd43ae0ee9"
       ],
       "page": "https://github.com/phforner0/Xendroid-Plus/releases/latest",
       "shown": "github.com/phforner0/Xendroid-Plus",
       "earlier": [
+        "14471e4f522019cad0fb8e7c22fa466afd5acdf348f516fccc139228524a8250",
+        "d4786faf4034c62fbc8b9327738774bccae0e00175c8beadc855515cea0cb815",
         "65121a3c4ebe8758b588a451787155670dd52b884a5c2b951db19521b280c50d",
         "70509b48c292b22029c1d4e969e3fdb73338a4d6c0585b1c515b4887b85cd013",
         "c69d43aa2a316d70ce86e3b46bb4f24ab93fce589d5169d861a3536ff2c0cd69",
@@ -668,19 +670,20 @@
       "id": "retroarch",
       "package": "com.retroarch.aarch64",
       "version": "2026-12-25",
-      "versionCode": 1798167774,
+      "versionCode": 1798226256,
       "versionName": "1.22.2_GIT",
       "minSdk": 21,
       "url": "https://buildbot.libretro.com/nightly/android/2026-12-25-RetroArch_aarch64.apk",
-      "size": 204847690,
-      "sha256": "cabd1f551a70087ecbba2327041e8003269c2cee190122573b2369fdd5b8ea9e",
-      "published": "2026-12-25T03:13:35Z",
+      "size": 205041793,
+      "sha256": "51c2d9354ac78f12384377fc9db92fbc772008f08d0de33f74820ac2980a64c5",
+      "published": "2026-12-25T19:29:13Z",
       "signers": [
         "d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"
       ],
       "page": "https://buildbot.libretro.com/nightly/android/",
       "shown": "buildbot.libretro.com",
       "earlier": [
+        "cabd1f551a70087ecbba2327041e8003269c2cee190122573b2369fdd5b8ea9e",
         "3166eb87346e0c9236d46c9def884892674043ca9c3450e9e03e37f1181fb34d",
         "13d4dce1be225795486b625c76e498ce6feedeab2b446929f994779d94581f95",
         "846413248bfcec56362d8cafa0a199e3597b595435e4bc2be4312d24ad735053",
@@ -699,27 +702,27 @@
         "118ec919f1b030bff59ce56168aa058a9ffa062020106b18cb2323db93773e46",
         "aae59d08ec59891d6e34fd735bfd6f6d218907e8f8adaa45a80cf6d391622ff7",
         "d9b4d5cd584472f779da7c9d7c0c3c99c1930fcafb9d25dceafb4f8936f8652a",
-        "1927dcb1122af0debbc3acc3265d49850668bb64ff4c99c23fed30c1acb1e50d",
-        "51f62fc0f41da6e69b5a7cd95fa03538cbe0b4015c970917b3ee4ad8eb14d889"
+        "1927dcb1122af0debbc3acc3265d49850668bb64ff4c99c23fed30c1acb1e50d"
       ]
     },
     {
       "id": "ppsspp",
       "package": "org.ppsspp.ppsspp",
-      "version": "2.0.2-29-gbd0dbffd7694",
-      "versionCode": 200020029,
-      "versionName": "v2.0.2-29-HEAD",
+      "version": "2.0.2-38-gbd751b9e7060",
+      "versionCode": 200020038,
+      "versionName": "v2.0.2-38-HEAD",
       "minSdk": 21,
-      "url": "https://builds.ppsspp.org/builds/v2.0.2-29-gbd0dbffd7694/ppsspp_v2.0.2-29-gbd0dbffd7694.apk",
-      "size": 47400723,
-      "sha256": "488ce3b9f7737dc8d722054f42451adf1fb51040d33e42f3f6a7526c76178c6c",
-      "published": "2026-12-24T23:40:57Z",
+      "url": "https://builds.ppsspp.org/builds/v2.0.2-38-gbd751b9e7060/ppsspp_v2.0.2-38-gbd751b9e7060.apk",
+      "size": 47411052,
+      "sha256": "80a8ff26b419dda53eda6451d09e00c6f29b6e022e8a912f8a0f644347be5f13",
+      "published": "2026-12-25T18:35:45Z",
       "signers": [
         "c5342629df16762391907b3297aad122b4c1a8a9e608dfb94217a08e3bbf13a2"
       ],
       "page": "https://www.ppsspp.org/devbuilds/",
       "shown": "builds.ppsspp.org",
       "earlier": [
+        "488ce3b9f7737dc8d722054f42451adf1fb51040d33e42f3f6a7526c76178c6c",
         "92a103f99bdfa23df15ffccbde59384b4f23eafadda9d1c04b66d73b0246f1fb",
         "71d4edd9e85f4fd00d27ede954af96f4c0aea54e37a637ae8342562b0463ce1b",
         "c1285e8776c706512833e129c4f97ab1920a69eea608bddb9ad2917bcff8d92f",
@@ -738,27 +741,27 @@
         "bb040f16abe7ebeb598d34fb2973d42e92e652574734ad37e7bfdd462308504e",
         "c7eff8bed8734554d5c96cfdc2ef8a34ffcdc8337ac8156a2796376d80be189e",
         "b9b407a41e260c8158c276a5db30a4841163a72ca494597e6d5f6a01588ca647",
-        "3883f8f05af912110a7ccce4aee3f2a2c7a03c69ee63728baf046223a147655d",
-        "3f93cbd02f6c60c82af0eaf5a7417aa64e0e3c6119c0e61d1b9d7d228fdb9479"
+        "3883f8f05af912110a7ccce4aee3f2a2c7a03c69ee63728baf046223a147655d"
       ]
     },
     {
       "id": "dolphin",
       "package": "org.dolphinemu.dolphinemu",
-      "version": "2612-1",
-      "versionCode": 43465,
-      "versionName": "2612-1",
+      "version": "2612-45",
+      "versionCode": 43499,
+      "versionName": "2612-45",
       "minSdk": 24,
-      "url": "https://dl.dolphin-emu.org/builds/da/7c/dolphin-master-2612-1.apk",
-      "size": 22319151,
-      "sha256": "bb2a8bc259df7b25bf07f2ef13c8e03561495c90b477c99086d7148029d8ee9f",
-      "published": "2026-12-25T03:15:13Z",
+      "url": "https://dl.dolphin-emu.org/builds/8f/8a/dolphin-master-2612-45.apk",
+      "size": 22479959,
+      "sha256": "c09412031e2274564f0f41d7813fa840c9232f9e69b82ac75641f76240f7b9f3",
+      "published": "2026-12-25T15:07:32Z",
       "signers": [
         "8e7556d64ce8f7f15e36c4b3380aab0e326431146f9b26d2adee35326951fcab"
       ],
       "page": "https://dolphin-emu.org/download/",
       "shown": "dolphin-emu.org",
       "earlier": [
+        "bb2a8bc259df7b25bf07f2ef13c8e03561495c90b477c99086d7148029d8ee9f",
         "217824a9f4c37068b96a63224d034f459b1760cd50941cbddeb179b8ba1b5202",
         "25f0938dbffc1bd1f5b835f45b8b13a5742c2a2565cc65abb9379b2549802a6b",
         "d47bb4486d0687a78c1b1b7ed2ec1988017cd86aff115a06302b769a4330347e",
