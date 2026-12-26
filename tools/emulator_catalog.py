@@ -47,7 +47,7 @@ MOST_BYTES = 1024 * 1024 * 1024
 MOST_EARLIER = 20
 RELEASES_ASKED = 10
 # The kinds of question an emulator asks the first time it opens that Avalon has words for.
-FIRST_RUN_STEPS = ("notifications", "permissions", "userFolder", "gamesFolder", "keys", "firmware")
+FIRST_RUN_STEPS = ("notifications", "permissions", "userFolder", "gamesFolder", "keys", "firmware", "ownCopy")
 # How long a place may go without answering well before someone has to look: some eight runs.
 PATIENCE = datetime.timedelta(days=2)
 # How long before a problem still there is told again.
