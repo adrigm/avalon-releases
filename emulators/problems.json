@@ -1,4 +1,17 @@
 {
   "about": "Written by the workflow Emulator catalog: the sources that kept their last good version in its last run, since when, and when the workflow last failed to tell it. Do not edit by hand.",
-  "problems": {}
+  "problems": {
+    "eden": {
+      "since": "2026-12-26T11:40:04Z",
+      "passing": true,
+      "problem": "HTTP Error 403: Forbidden",
+      "told": null
+    },
+    "eden nightly": {
+      "since": "2026-12-26T11:40:04Z",
+      "passing": true,
+      "problem": "HTTP Error 403: Forbidden",
+      "told": null
+    }
+  }
 }
