@@ -207,20 +207,24 @@
     {
       "id": "vita3k",
       "package": "org.vita3k.emulator",
-      "version": "4752",
+      "version": "4761",
       "versionCode": 21,
       "versionName": "0.2.1",
       "minSdk": 28,
-      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4752/vita3k-4752-d6cb4d7c9-android.apk",
-      "size": 30384539,
-      "sha256": "197dea0f49056dc3413d9036ce69b9aadd40f1db0bab5f17eb41210221b43ef1",
-      "published": "2026-12-25T10:49:50Z",
+      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4761/vita3k-4761-e4d5dc5ca-android.apk",
+      "size": 30397583,
+      "sha256": "649e0bed336457297b1f86dfb829a52d15348130ff1846ef77d208705b53ea73",
+      "published": "2026-12-26T01:32:17Z",
       "signers": [
         "eadeff93b5fb0317051111f77d56abbaa0e6716cc847969926aa36dac4beb202"
       ],
       "page": "https://github.com/Vita3K/Vita3K-builds/releases/latest",
       "shown": "github.com/Vita3K/Vita3K-builds",
       "earlier": [
+        "529c1c066fab82bae9dc4024a1fafc12cb548248e7772d6a48c93d586dfd15c0",
+        "2456adaf4037b1cd96eb5e63168cc03fc6708d3dfeddbce92829f1d76d437adc",
+        "a7c46f2b33ba258fc5f4dd496fbd5ae6954dfbbac2d8d9655b9ce4a80b793edc",
+        "197dea0f49056dc3413d9036ce69b9aadd40f1db0bab5f17eb41210221b43ef1",
         "3b1f09dac417f964debac13b3a5b58ae34ad2c91e43b8be589b281028f91ad65",
         "d70836b2e17bb7502ab106dc036416584ce9b35dc808c87d88400c80eaafc50e",
         "6769ef095504ac4652379143e545bbfa7392ccb23a12cbb26bf28850718ef241",
@@ -236,11 +240,7 @@
         "c2099ba1a3575dc145b7d9d4f1b84450646c262f3114dd22d5591fe5a9f07ce8",
         "8fd1942a4171065897a2ad0e45d5117f7064a6deda266d0c4f3096a70cf0d74c",
         "89e7d022caadb1ab5857875f2bc0a252411f5ea8f9eb0784ed152f05ff7bdb9b",
-        "145b7f396d5d8c4f09df060996290dde4d05e75180093261586d957208896e09",
-        "039638074e2f52f25364c88623d5d48de2911aa6af453ad7e3aead60a2eacb4a",
-        "fd94eb4b2601878317f704b2cf084b2afef6ba1fd11cfb846ef34dcb1e18c50f",
-        "19f51c1cf44a42dda0fc79983bf7e1e50d19dbf895b71d55b813d5a93d334165",
-        "f5226f2f959565180b628b059a03e4c5573f622cd16546e50c2210eba9bd23ed"
+        "145b7f396d5d8c4f09df060996290dde4d05e75180093261586d957208896e09"
       ]
     },
     {
@@ -708,20 +708,21 @@
     {
       "id": "ppsspp",
       "package": "org.ppsspp.ppsspp",
-      "version": "2.0.2-38-gbd751b9e7060",
-      "versionCode": 200020038,
-      "versionName": "v2.0.2-38-HEAD",
+      "version": "2.0.2-44-g049b908fed6e",
+      "versionCode": 200020044,
+      "versionName": "v2.0.2-44-HEAD",
       "minSdk": 21,
-      "url": "https://builds.ppsspp.org/builds/v2.0.2-38-gbd751b9e7060/ppsspp_v2.0.2-38-gbd751b9e7060.apk",
-      "size": 47411052,
-      "sha256": "80a8ff26b419dda53eda6451d09e00c6f29b6e022e8a912f8a0f644347be5f13",
-      "published": "2026-12-25T18:35:45Z",
+      "url": "https://builds.ppsspp.org/builds/v2.0.2-44-g049b908fed6e/ppsspp_v2.0.2-44-g049b908fed6e.apk",
+      "size": 47412419,
+      "sha256": "baff1e429fa0cd246e2cacc83da42bf592cc62ac1b44757a0521b67f08ad91d8",
+      "published": "2026-12-25T22:07:52Z",
       "signers": [
         "c5342629df16762391907b3297aad122b4c1a8a9e608dfb94217a08e3bbf13a2"
       ],
       "page": "https://www.ppsspp.org/devbuilds/",
       "shown": "builds.ppsspp.org",
       "earlier": [
+        "80a8ff26b419dda53eda6451d09e00c6f29b6e022e8a912f8a0f644347be5f13",
         "488ce3b9f7737dc8d722054f42451adf1fb51040d33e42f3f6a7526c76178c6c",
         "92a103f99bdfa23df15ffccbde59384b4f23eafadda9d1c04b66d73b0246f1fb",
         "71d4edd9e85f4fd00d27ede954af96f4c0aea54e37a637ae8342562b0463ce1b",
@@ -740,27 +741,27 @@
         "13fd6049331433fb8d813d80271edf67f9002016d926bf31ba5474b85c29c87b",
         "bb040f16abe7ebeb598d34fb2973d42e92e652574734ad37e7bfdd462308504e",
         "c7eff8bed8734554d5c96cfdc2ef8a34ffcdc8337ac8156a2796376d80be189e",
-        "b9b407a41e260c8158c276a5db30a4841163a72ca494597e6d5f6a01588ca647",
-        "3883f8f05af912110a7ccce4aee3f2a2c7a03c69ee63728baf046223a147655d"
+        "b9b407a41e260c8158c276a5db30a4841163a72ca494597e6d5f6a01588ca647"
       ]
     },
     {
       "id": "dolphin",
       "package": "org.dolphinemu.dolphinemu",
-      "version": "2612-45",
-      "versionCode": 43499,
-      "versionName": "2612-45",
+      "version": "2612-76",
+      "versionCode": 43521,
+      "versionName": "2612-76",
       "minSdk": 24,
-      "url": "https://dl.dolphin-emu.org/builds/8f/8a/dolphin-master-2612-45.apk",
-      "size": 22479959,
-      "sha256": "c09412031e2274564f0f41d7813fa840c9232f9e69b82ac75641f76240f7b9f3",
-      "published": "2026-12-25T15:07:32Z",
+      "url": "https://dl.dolphin-emu.org/builds/73/0c/dolphin-master-2612-76.apk",
+      "size": 22553687,
+      "sha256": "7473463862f144b1dea92c873cde378fdb815a746d5c8f7d9877900f888d0c27",
+      "published": "2026-12-26T01:39:26Z",
       "signers": [
         "8e7556d64ce8f7f15e36c4b3380aab0e326431146f9b26d2adee35326951fcab"
       ],
       "page": "https://dolphin-emu.org/download/",
       "shown": "dolphin-emu.org",
       "earlier": [
+        "c09412031e2274564f0f41d7813fa840c9232f9e69b82ac75641f76240f7b9f3",
         "bb2a8bc259df7b25bf07f2ef13c8e03561495c90b477c99086d7148029d8ee9f",
         "217824a9f4c37068b96a63224d034f459b1760cd50941cbddeb179b8ba1b5202",
         "25f0938dbffc1bd1f5b835f45b8b13a5742c2a2565cc65abb9379b2549802a6b",
@@ -830,20 +831,21 @@
     {
       "id": "eden",
       "package": "dev.eden.eden_emulator.nightly",
-      "version": "2026-12-20",
-      "versionCode": 34611048,
-      "versionName": "3d198c5",
+      "version": "2026-12-25",
+      "versionCode": 34663222,
+      "versionName": "6411ced",
       "minSdk": 33,
-      "url": "https://nightly.eden-emu.dev/v1797714445.8aeb5cdd3d/Eden-Android-8aeb5cdd3d-standard.apk",
-      "size": 28770658,
-      "sha256": "fe702509b3b67f8e93e064bf0a6b1c5d4043a758b0ca0483061ffae455231e3f",
-      "published": "2026-12-20T00:06:14+00:00",
+      "url": "https://nightly.eden-emu.dev/v1798237221.db6678994b/Eden-Android-db6678994b-standard.apk",
+      "size": 28957514,
+      "sha256": "bd16c99ecd85383328f4e52f4f1ee1bfd3ebcbca512912d78ca9a4953f58fe07",
+      "published": "2026-12-25T23:45:28+00:00",
       "signers": [
         "7fca26483b2d1b3dc3e6d9bb836e2fee18f09dc644353befd2fce8606bd2a40a"
       ],
       "page": "https://nightly.eden-emu.dev/",
       "shown": "nightly.eden-emu.dev",
       "earlier": [
+        "fe702509b3b67f8e93e064bf0a6b1c5d4043a758b0ca0483061ffae455231e3f",
         "191dca7686d2a2450cd3fb5546b7f78874112681bd8ce831dea4b3a06dd560c0",
         "17c7282c10e90129c2fdafd4b9fd1cc092c8fe11a0b77e1b285b7f32d9e35922",
         "1c57608c0d0440f6b1e917546a2d06154fb6adda9330bc33db4e26d43e8b11ec",
