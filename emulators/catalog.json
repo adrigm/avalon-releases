@@ -606,6 +606,38 @@
       ]
     },
     {
+      "id": "pico8",
+      "package": "io.wip.pico8",
+      "version": "1.7.1",
+      "versionCode": 1,
+      "versionName": "1.7.1",
+      "minSdk": 24,
+      "url": "https://github.com/Macs75/pico8-android/releases/download/1.7.1/pico8-frontend.apk",
+      "size": 50799481,
+      "sha256": "7048ff92a4e0b6f7add8dcc62e94126cb0953fbd516ca5529ec603030725901d",
+      "published": "2026-12-18T08:17:31Z",
+      "signers": [
+        "ab53ae9cdfd5fe7ac4764b1c7d0b56c93617aff34b8470f76f58b8985c0c7c7f"
+      ],
+      "page": "https://github.com/Macs75/pico8-android/releases/latest",
+      "shown": "github.com/Macs75/pico8-android",
+      "earlier": [
+        "07843515fda21a3365724b6b55eba40d65b98a18b163a4d5daa77f64c9a40eac",
+        "916330f7f4a8349c3630d207be73b402f3161a2717a8d1884228ca2c0f94da2b",
+        "c2844f67e746b629fb78ccf2a9747c5716e320b193fe13f0126dbcf1229a4455",
+        "5c9467fe8b4b3e063c84108f81bdb47197696b8a4822c65d604cf69530b129b1",
+        "9d4da3ac638bceb11d330db0dfa1126b425d725c372bcd55c7a3b405cee4dce3",
+        "2cc7baa4dcd90785c4e4337625bd72c235ff3a1fd23f510d668741afbf882b4f",
+        "3abd77d246d933944291654b59e1d4ff033210e49f694096cb1e6d57324ae838",
+        "c13577f5f212ca68388dd10535824b57ebec7d4a9eb6b29112a5d26fb48b97f6",
+        "0e2e00a398e1b59f1a774429b8073d86375540faca31b5c3f2d046fdc2b39106"
+      ],
+      "firstRun": [
+        "permissions",
+        "ownCopy"
+      ]
+    },
+    {
       "id": "retroarch",
       "package": "com.retroarch.aarch64",
       "version": "1.22.2",
