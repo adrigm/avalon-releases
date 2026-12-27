@@ -212,20 +212,26 @@
     {
       "id": "vita3k",
       "package": "org.vita3k.emulator",
-      "version": "4781",
+      "version": "4790",
       "versionCode": 21,
       "versionName": "0.2.1",
       "minSdk": 28,
-      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4781/vita3k-4781-00f3321c9-android.apk",
-      "size": 30407715,
-      "sha256": "1ea1c2ddf97278cc369db321ded4fb56b025eb87498b5dde06d66d647741f19e",
-      "published": "2026-12-27T01:44:23Z",
+      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4790/vita3k-4790-4cd05ed48-android.apk",
+      "size": 30408263,
+      "sha256": "789b5027f6bc7329392e4686b633d1383c4b91f9a8a06c386ee028fd42538cc3",
+      "published": "2026-12-27T10:51:05Z",
       "signers": [
         "eadeff93b5fb0317051111f77d56abbaa0e6716cc847969926aa36dac4beb202"
       ],
       "page": "https://github.com/Vita3K/Vita3K-builds/releases/latest",
       "shown": "github.com/Vita3K/Vita3K-builds",
       "earlier": [
+        "70a0af9bef51729ba97e4dff3fa315666c3a40bb520d6d76b55ec98df2e80ae3",
+        "fb5aff31fd36e8bfe22b981a81a051798fb931c5ce41bd17e5f5193fa9e9c22a",
+        "0c723bd43ac4d4d8de42d666837d013f42cc5b4637ebf1d33990dcf68b623331",
+        "7617fded194e490c206573a4e86c9dd9d22b52254a282e59bccdbece7ff91bcd",
+        "f6aaa3c731b0cdf2176133e21bff16b898867cb81b558759796d7c31c73a6900",
+        "1ea1c2ddf97278cc369db321ded4fb56b025eb87498b5dde06d66d647741f19e",
         "241d1cc04b9406a7891b6f0701d03d2c332055239fe41597ae7d537c696873d1",
         "c7687e0e2a1d281fd37e0717d4f8d1b8a32045bc796b66b22eec577f454f472a",
         "26eafb12fc8790656498601cc1a58ef220286edcd53c6a1c36bb68cbe25c2781",
@@ -239,13 +245,7 @@
         "649e0bed336457297b1f86dfb829a52d15348130ff1846ef77d208705b53ea73",
         "529c1c066fab82bae9dc4024a1fafc12cb548248e7772d6a48c93d586dfd15c0",
         "2456adaf4037b1cd96eb5e63168cc03fc6708d3dfeddbce92829f1d76d437adc",
-        "a7c46f2b33ba258fc5f4dd496fbd5ae6954dfbbac2d8d9655b9ce4a80b793edc",
-        "197dea0f49056dc3413d9036ce69b9aadd40f1db0bab5f17eb41210221b43ef1",
-        "3b1f09dac417f964debac13b3a5b58ae34ad2c91e43b8be589b281028f91ad65",
-        "d70836b2e17bb7502ab106dc036416584ce9b35dc808c87d88400c80eaafc50e",
-        "6769ef095504ac4652379143e545bbfa7392ccb23a12cbb26bf28850718ef241",
-        "995e426518638c6a738bd236255915847a37e11d95d4730a2de0471b771211db",
-        "84aff64c987185c6bbf34c65ea7f3f381c58c9c5e739a50145b85397abe39266"
+        "a7c46f2b33ba258fc5f4dd496fbd5ae6954dfbbac2d8d9655b9ce4a80b793edc"
       ]
     },
     {
@@ -280,20 +280,21 @@
     {
       "id": "emucorev",
       "package": "com.sbro.emucorev",
-      "version": "0.3.4",
-      "versionCode": 114,
-      "versionName": "0.3.4",
+      "version": "0.3.5",
+      "versionCode": 115,
+      "versionName": "0.3.5",
       "minSdk": 29,
-      "url": "https://github.com/sashkinbro/EmuCoreV/releases/download/v0.3.4/EmuCoreV.v0.3.4.apk",
-      "size": 42839896,
-      "sha256": "51c52c599363593f6ab7aeb51c6b5b2646a14d80078f4ab33c5b84522cff4be1",
-      "published": "2026-12-18T19:20:27Z",
+      "url": "https://github.com/sashkinbro/EmuCoreV/releases/download/v0.3.5/EmuCoreV.v0.3.5.apk",
+      "size": 42174605,
+      "sha256": "a26ed08c05c6710bb83a454c1b7a53720cb6e454a0f73a4a236973adccbb0a2a",
+      "published": "2026-12-27T08:24:38Z",
       "signers": [
         "115afe5643a8e848d188f4dd21139d81883f84839558b6eed7896828e2f228aa"
       ],
       "page": "https://github.com/sashkinbro/EmuCoreV/releases/latest",
       "shown": "github.com/sashkinbro/EmuCoreV",
       "earlier": [
+        "51c52c599363593f6ab7aeb51c6b5b2646a14d80078f4ab33c5b84522cff4be1",
         "6ffa1f8fe00d248c8210e2e0cc11e7d0319af8f67d84c2263b2036951ce068fa",
         "2fa532563539e37b09df837a5221d283eeced2616c7817c0d5a1269c8a8ccd5c",
         "6dd2d4e9a45fc5194087f9decce43d84d5987fd8228e485daa638679f0777780",
@@ -706,20 +707,21 @@
     {
       "id": "retroarch",
       "package": "com.retroarch.aarch64",
-      "version": "2026-12-26",
-      "versionCode": 1798318838,
+      "version": "2026-12-27",
+      "versionCode": 1798367439,
       "versionName": "1.22.2_GIT",
       "minSdk": 21,
-      "url": "https://buildbot.libretro.com/nightly/android/2026-12-26-RetroArch_aarch64.apk",
-      "size": 205171636,
-      "sha256": "52dc25176b7ee79af385e272332ede927fb0da50cdb63b17fea7783ef71de078",
-      "published": "2026-12-26T21:12:36Z",
+      "url": "https://buildbot.libretro.com/nightly/android/2026-12-27-RetroArch_aarch64.apk",
+      "size": 205507466,
+      "sha256": "1ae6afae6053866e78a8114935afcb5a7eb250494f2ce5ce955c5432ead9dab8",
+      "published": "2026-12-27T10:42:55Z",
       "signers": [
         "d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"
       ],
       "page": "https://buildbot.libretro.com/nightly/android/",
       "shown": "buildbot.libretro.com",
       "earlier": [
+        "52dc25176b7ee79af385e272332ede927fb0da50cdb63b17fea7783ef71de078",
         "62c220630f45f2e5bfcc3dd5145eebc3d1fa3882bfc0ca8e2a2387f3a4bbd4a1",
         "51c2d9354ac78f12384377fc9db92fbc772008f08d0de33f74820ac2980a64c5",
         "cabd1f551a70087ecbba2327041e8003269c2cee190122573b2369fdd5b8ea9e",
@@ -738,8 +740,7 @@
         "27096bdfbb1e7cfcbb2acf7db49a42daef1eb2e6b71168dbbb7deaac5011ba1f",
         "214323a834d3bf30fb408a78c01f94124c2dc6f02d84caec5d9530ed00f8e714",
         "501c56c1c03eebf040ef81dad2be25ff9d7279fe9a95a4135c63c078a1521ef7",
-        "118ec919f1b030bff59ce56168aa058a9ffa062020106b18cb2323db93773e46",
-        "aae59d08ec59891d6e34fd735bfd6f6d218907e8f8adaa45a80cf6d391622ff7"
+        "118ec919f1b030bff59ce56168aa058a9ffa062020106b18cb2323db93773e46"
       ]
     },
     {
@@ -784,20 +785,21 @@
     {
       "id": "dolphin",
       "package": "org.dolphinemu.dolphinemu",
-      "version": "2612-86",
-      "versionCode": 43531,
-      "versionName": "2612-86",
+      "version": "2612-93",
+      "versionCode": 43533,
+      "versionName": "2612-93",
       "minSdk": 24,
-      "url": "https://dl.dolphin-emu.org/builds/85/e5/dolphin-master-2612-86.apk",
-      "size": 22545495,
-      "sha256": "3b9b6b738bbe1cef944912b0eedc33dd4e57b030b3e5fa132acbc2a92f34b242",
-      "published": "2026-12-26T20:23:02Z",
+      "url": "https://dl.dolphin-emu.org/builds/de/3a/dolphin-master-2612-93.apk",
+      "size": 22541399,
+      "sha256": "00bc145f35c57aa35408f4861cbd3bbd7e4d0b49844df8f8c7f308e2d257e755",
+      "published": "2026-12-27T07:22:39Z",
       "signers": [
         "8e7556d64ce8f7f15e36c4b3380aab0e326431146f9b26d2adee35326951fcab"
       ],
       "page": "https://dolphin-emu.org/download/",
       "shown": "dolphin-emu.org",
       "earlier": [
+        "3b9b6b738bbe1cef944912b0eedc33dd4e57b030b3e5fa132acbc2a92f34b242",
         "09e8e05640ac0718bff7f4b0ea2b259819e39f193809b6caae834c462b1cad5c",
         "7473463862f144b1dea92c873cde378fdb815a746d5c8f7d9877900f888d0c27",
         "c09412031e2274564f0f41d7813fa840c9232f9e69b82ac75641f76240f7b9f3",
