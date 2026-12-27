@@ -708,19 +708,20 @@
       "id": "retroarch",
       "package": "com.retroarch.aarch64",
       "version": "2026-12-27",
-      "versionCode": 1798367439,
+      "versionCode": 1798390937,
       "versionName": "1.22.2_GIT",
       "minSdk": 21,
       "url": "https://buildbot.libretro.com/nightly/android/2026-12-27-RetroArch_aarch64.apk",
-      "size": 205507466,
-      "sha256": "1ae6afae6053866e78a8114935afcb5a7eb250494f2ce5ce955c5432ead9dab8",
-      "published": "2026-12-27T10:42:55Z",
+      "size": 205507472,
+      "sha256": "e9e1146dcb936ddaf828bd4e2929e2133dc794740fbb61dfc0c8acec7a42722e",
+      "published": "2026-12-27T17:15:17Z",
       "signers": [
         "d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"
       ],
       "page": "https://buildbot.libretro.com/nightly/android/",
       "shown": "buildbot.libretro.com",
       "earlier": [
+        "1ae6afae6053866e78a8114935afcb5a7eb250494f2ce5ce955c5432ead9dab8",
         "52dc25176b7ee79af385e272332ede927fb0da50cdb63b17fea7783ef71de078",
         "62c220630f45f2e5bfcc3dd5145eebc3d1fa3882bfc0ca8e2a2387f3a4bbd4a1",
         "51c2d9354ac78f12384377fc9db92fbc772008f08d0de33f74820ac2980a64c5",
@@ -739,8 +740,7 @@
         "b3a7f1e134d285edaa15c86001a8de0f50a66b2b8981831d2d49158003fece77",
         "27096bdfbb1e7cfcbb2acf7db49a42daef1eb2e6b71168dbbb7deaac5011ba1f",
         "214323a834d3bf30fb408a78c01f94124c2dc6f02d84caec5d9530ed00f8e714",
-        "501c56c1c03eebf040ef81dad2be25ff9d7279fe9a95a4135c63c078a1521ef7",
-        "118ec919f1b030bff59ce56168aa058a9ffa062020106b18cb2323db93773e46"
+        "501c56c1c03eebf040ef81dad2be25ff9d7279fe9a95a4135c63c078a1521ef7"
       ]
     },
     {
@@ -785,20 +785,21 @@
     {
       "id": "dolphin",
       "package": "org.dolphinemu.dolphinemu",
-      "version": "2612-93",
-      "versionCode": 43533,
-      "versionName": "2612-93",
+      "version": "2612-96",
+      "versionCode": 43535,
+      "versionName": "2612-96",
       "minSdk": 24,
-      "url": "https://dl.dolphin-emu.org/builds/de/3a/dolphin-master-2612-93.apk",
-      "size": 22541399,
-      "sha256": "00bc145f35c57aa35408f4861cbd3bbd7e4d0b49844df8f8c7f308e2d257e755",
-      "published": "2026-12-27T07:22:39Z",
+      "url": "https://dl.dolphin-emu.org/builds/20/dd/dolphin-master-2612-96.apk",
+      "size": 22545495,
+      "sha256": "bda4f06b528f25fda73c6aba35955569ed432cdbcc73d837d765d1107aa6d032",
+      "published": "2026-12-27T20:05:24Z",
       "signers": [
         "8e7556d64ce8f7f15e36c4b3380aab0e326431146f9b26d2adee35326951fcab"
       ],
       "page": "https://dolphin-emu.org/download/",
       "shown": "dolphin-emu.org",
       "earlier": [
+        "00bc145f35c57aa35408f4861cbd3bbd7e4d0b49844df8f8c7f308e2d257e755",
         "3b9b6b738bbe1cef944912b0eedc33dd4e57b030b3e5fa132acbc2a92f34b242",
         "09e8e05640ac0718bff7f4b0ea2b259819e39f193809b6caae834c462b1cad5c",
         "7473463862f144b1dea92c873cde378fdb815a746d5c8f7d9877900f888d0c27",
@@ -817,8 +818,7 @@
         "406c6c7a5dfa76dcbcf5a9e35e4cad54ba0f6fe20ce85d6d6cdedb7eb65f1c3f",
         "01a8be5b44545b47d501179c94613fd94dc755040b68eb0bbd9b43a67c410903",
         "c7823bb3ebfefebba137bfd21d15aedc1e327c637a4ef12b834b157bd97d9c85",
-        "ee67657d62034d851614e9cfa47915e6bc55970ef38746f46c952f50946772df",
-        "fa89911bc5aa837a56f4a207ca875e4e97557f118f8224912fb8b226dc96ff59"
+        "ee67657d62034d851614e9cfa47915e6bc55970ef38746f46c952f50946772df"
       ]
     },
     {
