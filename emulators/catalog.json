@@ -709,20 +709,21 @@
     {
       "id": "retroarch",
       "package": "com.retroarch.aarch64",
-      "version": "2026-12-29",
-      "versionCode": 1798563739,
+      "version": "2026-12-30",
+      "versionCode": 1798593021,
       "versionName": "1.22.2_GIT",
       "minSdk": 21,
-      "url": "https://buildbot.libretro.com/nightly/android/2026-12-29-RetroArch_aarch64.apk",
-      "size": 210029879,
-      "sha256": "c7800080ec2c4fac878066abc899b74b3650e494aee8716f0e4338eaba48c146",
-      "published": "2026-12-29T17:15:49Z",
+      "url": "https://buildbot.libretro.com/nightly/android/2026-12-30-RetroArch_aarch64.apk",
+      "size": 210072700,
+      "sha256": "1b4f75b959fc8c236829c89651a9b23889a131b0ef18d52b11658d8d005df5b7",
+      "published": "2026-12-30T01:21:30Z",
       "signers": [
         "d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"
       ],
       "page": "https://buildbot.libretro.com/nightly/android/",
       "shown": "buildbot.libretro.com",
       "earlier": [
+        "c7800080ec2c4fac878066abc899b74b3650e494aee8716f0e4338eaba48c146",
         "98987c2be5174566173f66f24b84f339ba1d785013c88dc01407d55deb531f53",
         "f38b564cd59fd8d3c4f17a6b577e71606f63ff72541b2d2d609cb7dba1687726",
         "b6bac77840f65e144f949578ed6eee76dc25cb63876df39fb5bd7246bfaee8df",
@@ -741,8 +742,7 @@
         "e9e1dc1efae0046bba341e8427a2fc02116e1e1301034132946e419ae21578c9",
         "200ca169684855afdc5c8998214b4afcc16da3967764905c7a75b2168727be8a",
         "273f448049418ab361b6e35e37d057063876d832266c2dee66283d42210dbb53",
-        "58c097c287e74d74df567c519153eeaa0967fb45a2fe1e9383319040e289894b",
-        "b36c00af6803c50aeeddb9909de872ade957fbf66d0a7fb7fa297f36dc2e486f"
+        "58c097c287e74d74df567c519153eeaa0967fb45a2fe1e9383319040e289894b"
       ]
     },
     {
@@ -874,20 +874,21 @@
     {
       "id": "eden",
       "package": "dev.eden.eden_emulator.nightly",
-      "version": "2026-12-25",
-      "versionCode": 34663222,
+      "version": "2026-12-30",
+      "versionCode": 34697896,
       "versionName": "6411ced",
       "minSdk": 33,
-      "url": "https://nightly.eden-emu.dev/v1798237221.db6678994b/Eden-Android-db6678994b-standard.apk",
-      "size": 28957514,
-      "sha256": "bd16c99ecd85383328f4e52f4f1ee1bfd3ebcbca512912d78ca9a4953f58fe07",
-      "published": "2026-12-25T23:45:28+00:00",
+      "url": "https://nightly.eden-emu.dev/v1798585052.276b9eff70/Eden-Android-276b9eff70-standard.apk",
+      "size": 28957678,
+      "sha256": "a1256f173e75099545eb7d54d28ab4b7191d25304b09e60aa7261ba3921cc3b4",
+      "published": "2026-12-30T01:49:41+00:00",
       "signers": [
         "7fca26483b2d1b3dc3e6d9bb836e2fee18f09dc644353befd2fce8606bd2a40a"
       ],
       "page": "https://nightly.eden-emu.dev/",
       "shown": "nightly.eden-emu.dev",
       "earlier": [
+        "bd16c99ecd85383328f4e52f4f1ee1bfd3ebcbca512912d78ca9a4953f58fe07",
         "fe702509b3b67f8e93e064bf0a6b1c5d4043a758b0ca0483061ffae455231e3f",
         "191dca7686d2a2450cd3fb5546b7f78874112681bd8ce831dea4b3a06dd560c0",
         "17c7282c10e90129c2fdafd4b9fd1cc092c8fe11a0b77e1b285b7f32d9e35922",
