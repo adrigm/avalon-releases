@@ -212,20 +212,22 @@
     {
       "id": "vita3k",
       "package": "org.vita3k.emulator",
-      "version": "4834",
+      "version": "4836",
       "versionCode": 21,
       "versionName": "0.2.1",
       "minSdk": 28,
-      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4834/vita3k-4834-04801cb99-android.apk",
-      "size": 30436595,
-      "sha256": "9fd960ef2386ab0fd69f57416bc30f38f60237077462735afa8ec523ea9a1a32",
-      "published": "2026-12-31T12:23:55Z",
+      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4836/vita3k-4836-51b2c0be5-android.apk",
+      "size": 30435847,
+      "sha256": "0c521813f86e4f0d7a339df3702e826536ca9429e23f2eb4cab5deb877ce86b6",
+      "published": "2026-12-31T18:58:56Z",
       "signers": [
         "eadeff93b5fb0317051111f77d56abbaa0e6716cc847969926aa36dac4beb202"
       ],
       "page": "https://github.com/Vita3K/Vita3K-builds/releases/latest",
       "shown": "github.com/Vita3K/Vita3K-builds",
       "earlier": [
+        "5d6a934c0037c57d65add4d4e364e51cddd187666727c6e65282cba9d598564e",
+        "9fd960ef2386ab0fd69f57416bc30f38f60237077462735afa8ec523ea9a1a32",
         "fcf3f6a706930fd3cb56562f49497884743b8a9d8df9654c92f552e140ca6654",
         "5717214c319ccf01d16717f8cc1c07819b8bb34c01ffab261498e28262f44c19",
         "762cb6ee2cdbdae8117d42f8895a7ba10e621204f967c89babb155ecd0276d9d",
@@ -243,9 +245,7 @@
         "37836ffa891f5f210b4f8a05424466b4da90f719007336cf9a406332521432af",
         "01a9bd05c5b048948ae1430390dad4d977a5db50a0a530dd5086c50822e868d1",
         "eb347759112fde58e334652912bb9a1362612fd6fe7bb1617d43d29216fc1f56",
-        "41e353ba056d1dcb44d018535663ff6fd6ca1dde38d239e0a0e20b967813a774",
-        "3dfe55026a44d90f49667c07e1396bedabc9e26d47880cf5b5bd9d5e92816794",
-        "6ed44c228d78c12cc7335d954e5cff7fa20b272b380de053dceb0e06ce8824c4"
+        "41e353ba056d1dcb44d018535663ff6fd6ca1dde38d239e0a0e20b967813a774"
       ]
     },
     {
@@ -713,19 +713,20 @@
       "id": "retroarch",
       "package": "com.retroarch.aarch64",
       "version": "2026-12-31",
-      "versionCode": 1798719836,
+      "versionCode": 1798750838,
       "versionName": "1.22.2_GIT",
       "minSdk": 21,
       "url": "https://buildbot.libretro.com/nightly/android/2026-12-31-RetroArch_aarch64.apk",
-      "size": 195551753,
-      "sha256": "50fec3c6ef8e2504a3699af1ca3905f6eefc71e0d61bdb4e53613d2c1a1b19be",
-      "published": "2026-12-31T12:36:36Z",
+      "size": 195590485,
+      "sha256": "b82c15337aaa859eb3e928ca352ec64d0f77470ae7df6dc101e31e373525ab8d",
+      "published": "2026-12-31T21:13:36Z",
       "signers": [
         "d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"
       ],
       "page": "https://buildbot.libretro.com/nightly/android/",
       "shown": "buildbot.libretro.com",
       "earlier": [
+        "50fec3c6ef8e2504a3699af1ca3905f6eefc71e0d61bdb4e53613d2c1a1b19be",
         "3f278ffed6278e232b7bdd205c7ced70bd1aca0318aa9e12fe9a3ed6d0a7702a",
         "9ec45655478674f25cef872bcb86ead1458939ac71bfbf26e35a683dbb3e3e02",
         "d62958db89122dd9ee8d6992d01164fadafb5a7fc17b92ff96360b6a25deecb5",
@@ -744,27 +745,27 @@
         "13d4dce1be225795486b625c76e498ce6feedeab2b446929f994779d94581f95",
         "846413248bfcec56362d8cafa0a199e3597b595435e4bc2be4312d24ad735053",
         "5b394f3d90244a7e4a3a966c51a2627f9fc18a0dba7681db0f1f1e398da886f3",
-        "f6ed9235a590582e5cb5ef69ba4b7931edaec2173092376d3adb74d6d01d2c49",
-        "7607bb7e462e8da6adfb0bff7aaecfc5cd58ae631ea28867eb791b525fd40cd3"
+        "f6ed9235a590582e5cb5ef69ba4b7931edaec2173092376d3adb74d6d01d2c49"
       ]
     },
     {
       "id": "ppsspp",
       "package": "org.ppsspp.ppsspp",
-      "version": "2.0.2-169-g97529cb9facf",
-      "versionCode": 200020169,
-      "versionName": "v2.0.2-169-HEAD",
+      "version": "2.0.2-188-gab9a03461816",
+      "versionCode": 200020188,
+      "versionName": "v2.0.2-188-HEAD",
       "minSdk": 21,
-      "url": "https://builds.ppsspp.org/builds/v2.0.2-169-g97529cb9facf/ppsspp_v2.0.2-169-g97529cb9facf.apk",
-      "size": 47450507,
-      "sha256": "f3195cd1b34786dbb15658aeaf750f2130332cb2d796c84fcb0d4e844a72b025",
-      "published": "2026-12-31T10:15:05Z",
+      "url": "https://builds.ppsspp.org/builds/v2.0.2-188-gab9a03461816/ppsspp_v2.0.2-188-gab9a03461816.apk",
+      "size": 47468283,
+      "sha256": "96042cd60acb028b705f3f23c2549a1a54ba523d9aa2d71e6275eb7a90be58ed",
+      "published": "2026-12-31T15:31:03Z",
       "signers": [
         "c5342629df16762391907b3297aad122b4c1a8a9e608dfb94217a08e3bbf13a2"
       ],
       "page": "https://www.ppsspp.org/devbuilds/",
       "shown": "builds.ppsspp.org",
       "earlier": [
+        "f3195cd1b34786dbb15658aeaf750f2130332cb2d796c84fcb0d4e844a72b025",
         "ddde200c453d4e4b022bfbb898131b88ab35cb3cfe9248846c389c6076e32034",
         "ad7912855333f6f3df1dbad7a54bf93a139b73f63d190097f852f1a067a94620",
         "032861da7fe6ff35708eb3c649fb0e08dfa35e8ba4e05bbcf17a3f644de06000",
@@ -783,8 +784,7 @@
         "8acb58dbbbb9b9b0a321060ebcbb5da16c98a15e895f22c76679bbcf85bd5e56",
         "3d2e299d370d8e47cbe7e6aa3442780f2ac664f6db34be5baa13839720facf59",
         "4e56ddc521d7eec18d3512e76fd7db72b5a93f43a52a7b6910c58bee8075e98f",
-        "f4522666a716bc614c7de514f25c9d09bdb558060c60d9729dff14675826cd83",
-        "7d1bc2b4c44e2cc7b9045f3338f20b14466bd7ab092f0437af41a7212b858864"
+        "f4522666a716bc614c7de514f25c9d09bdb558060c60d9729dff14675826cd83"
       ]
     },
     {
@@ -829,20 +829,21 @@
     {
       "id": "azahar",
       "package": "org.azahar_emu.azahar",
-      "version": "2128.0-alpha1",
-      "versionCode": 34572225,
-      "versionName": "2128.0-alpha1-vanilla",
+      "version": "2128.0-alpha2",
+      "versionCode": 34711753,
+      "versionName": "2128.0-alpha2-vanilla",
       "minSdk": 29,
-      "url": "https://github.com/azahar-emu/azahar/releases/download/2128.0-alpha1/azahar-android-vanilla-2128.0-alpha1.apk",
-      "size": 51685327,
-      "sha256": "630cf43abe9461fa6fd805508a5af75a090ea10f64ab4d423962dc8814ce0b88",
-      "published": "2026-12-15T12:22:42Z",
+      "url": "https://github.com/azahar-emu/azahar/releases/download/2128.0-alpha2/azahar-android-vanilla-2128.0-alpha2.apk",
+      "size": 51769891,
+      "sha256": "0bcc6d54deae376920540bc47184111e378b4f9683154287dbd0a00fd7867a27",
+      "published": "2026-12-31T16:48:39Z",
       "signers": [
         "5ba2563e0d13fae2aba067d1c230cd1c863a93005c10d648ce5b331792aa0af1"
       ],
       "page": "https://github.com/azahar-emu/azahar/releases/latest",
       "shown": "github.com/azahar-emu/azahar",
       "earlier": [
+        "630cf43abe9461fa6fd805508a5af75a090ea10f64ab4d423962dc8814ce0b88",
         "c344402fd9e512fd2100676cfc758198d9391b418f49020d7ba2c74e64d74c83",
         "237e005c31f547b85d2483aa35ad63b789a222c0fc211ec8c93f2cb1c9eda600",
         "06f93611ef19e03f60c5ec91063fe7e29e3f20ff456e77139dfd91106e19e1f6",
