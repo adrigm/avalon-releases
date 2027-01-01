@@ -188,6 +188,34 @@
       ]
     },
     {
+      "id": "joey64",
+      "package": "com.joeysretro.joey64",
+      "version": "0.4.0",
+      "versionCode": 32,
+      "versionName": "0.4.0",
+      "minSdk": 29,
+      "url": "https://github.com/JoeysRetroHandhelds/Joey64/releases/download/v0.4.0/Joey64-0.4.0.apk",
+      "size": 64050451,
+      "sha256": "a415e40f3004692be9a85b3896408f3ca15c81588a8142904c3062460e5db334",
+      "published": "2027-01-01T21:51:53Z",
+      "signers": [
+        "0defa68321fa580a1436342042fcdbaa9797593f352081b3112b6a728c308df0"
+      ],
+      "page": "https://github.com/JoeysRetroHandhelds/Joey64/releases/latest",
+      "shown": "github.com/JoeysRetroHandhelds/Joey64",
+      "earlier": [
+        "07988f24950edcdbb059164302f407190484402888c5794fdb71f8963ce7c5b6",
+        "fc6dadbe242832b83d8b1e82364156948d34739452483058f21ffbae5ced225c",
+        "e3da38882a3dc1d790b865879f7d181ef55133e922c9f240ffe916e9d766c5d5",
+        "f1ef7048c08d62a60b5537969954d8fa64b605f3f78a549e8fe64e918ce3d07b",
+        "8940e22e2fb4de78bfaab8edc87e88fe0ab43cfa1581c8626f8ef28f37967fa2",
+        "cc93645bbd5d88ff25afeb401c84d717ef9015b0d13bc45070b05cc93273818e",
+        "3f0ed7cd397bb6070bbf525778437432f611637e25e1d3f470c6fb3dce3506c1",
+        "daf1f928848b3011c7d7c16f0f21a316e5c0f974aa0204f8fa7d61aee97ed58f",
+        "1dc821c8acbb0167d43b88c5f109a9180d77ad8af557d4806e8b34f2f7db2ab1"
+      ]
+    },
+    {
       "id": "cemu",
       "package": "info.cemu.cemu",
       "version": "0.5",
@@ -337,6 +365,31 @@
         "c6d0ff4372e7f55ef7d7afc43a408b11edfd9e72904686412abb07ff1096f3c2",
         "e0933f25b198f63c066468bce7615c8121f1779336d43a6f8aaae57261f64459",
         "b1dff55b5883327260b1ef3c4ba73e4cada724d8d38e442602be1aeef7954974"
+      ]
+    },
+    {
+      "id": "boxxy",
+      "package": "com.boxxy",
+      "version": "boxxy-v1.1.0",
+      "versionCode": 128255,
+      "versionName": "1.1.0",
+      "minSdk": 33,
+      "url": "https://github.com/boxxy-emu/boxxy/releases/download/boxxy-v1.1.0/boxxy-1.1.0.apk",
+      "size": 65205871,
+      "sha256": "10ac6956d83284cd8af4d82246ea6bb632f5178986dd6b6ccde5c24ec7c8085e",
+      "published": "2027-01-01T21:11:40Z",
+      "signers": [
+        "99ebec006835f8e211c618343c23d391aac724a179f7223a3ea8c002163ee97f"
+      ],
+      "page": "https://github.com/boxxy-emu/boxxy/releases/latest",
+      "shown": "github.com/boxxy-emu/boxxy",
+      "earlier": [
+        "5c74eb693eee76f13d1ab415ef3dca00d10c2b43fd3552cfef8d28d413218bfa",
+        "a30c7709aef49096768209eeee89fb581c5922b7a5820866cbdb50edb6211305",
+        "d287bfcda1bf5a064c6e573b188c9670cd7fa7cd1bcff51222325fd25588deb5",
+        "4742fe9582928f26c40ccb30ddb261df92eb4fa39ac6ed4b30d051a8f644cda2",
+        "e00e6c484ede987af8a10b6a73b0433cb2c4b0fc3414c12dae133b1aa6bb6ec9",
+        "0648145bd4458203fd59ecfd7b188277fda83d175b00ae4f74c023ce3010d4a9"
       ]
     },
     {
