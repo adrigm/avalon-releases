@@ -281,20 +281,21 @@
     {
       "id": "emucorev",
       "package": "com.sbro.emucorev",
-      "version": "0.3.7",
-      "versionCode": 119,
-      "versionName": "0.3.7",
+      "version": "0.3.8",
+      "versionCode": 121,
+      "versionName": "0.3.8",
       "minSdk": 29,
-      "url": "https://github.com/sashkinbro/EmuCoreV/releases/download/v0.3.7/EmuCoreV.v0.3.7.apk",
-      "size": 43032476,
-      "sha256": "48552b6abbe350f5c791ea49555bf7b2b6111dd1e4d134e236048eb3a015df65",
-      "published": "2026-12-30T10:12:39Z",
+      "url": "https://github.com/sashkinbro/EmuCoreV/releases/download/v0.3.8/EmuCoreV.v0.3.8.apk",
+      "size": 43250578,
+      "sha256": "08ec1b9eee81992beef64f1da382f1bea6bbdc5921d14c542083b9f20f36a629",
+      "published": "2027-01-01T22:11:26Z",
       "signers": [
         "115afe5643a8e848d188f4dd21139d81883f84839558b6eed7896828e2f228aa"
       ],
       "page": "https://github.com/sashkinbro/EmuCoreV/releases/latest",
       "shown": "github.com/sashkinbro/EmuCoreV",
       "earlier": [
+        "48552b6abbe350f5c791ea49555bf7b2b6111dd1e4d134e236048eb3a015df65",
         "0d992108e30de4343576e37c95349048b143dcdf6cf23d8d51d9e1840c7241f2",
         "a26ed08c05c6710bb83a454c1b7a53720cb6e454a0f73a4a236973adccbb0a2a",
         "51c52c599363593f6ab7aeb51c6b5b2646a14d80078f4ab33c5b84522cff4be1",
@@ -714,19 +715,20 @@
       "id": "retroarch",
       "package": "com.retroarch.aarch64",
       "version": "2027-01-01",
-      "versionCode": 1798765340,
+      "versionCode": 1798830551,
       "versionName": "1.22.2_GIT",
       "minSdk": 21,
       "url": "https://buildbot.libretro.com/nightly/android/2027-01-01-RetroArch_aarch64.apk",
-      "size": 195607842,
-      "sha256": "0dc5dce8f53d7090edded83faf815d01f1a8e3421a6bf396646682c45df7be02",
-      "published": "2027-01-01T01:16:22Z",
+      "size": 195727244,
+      "sha256": "ba4ec26badfede5ffe28483ca8e21b40dd96ade6c66b528abbd8cdcaf0d55b0e",
+      "published": "2027-01-01T19:21:51Z",
       "signers": [
         "d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"
       ],
       "page": "https://buildbot.libretro.com/nightly/android/",
       "shown": "buildbot.libretro.com",
       "earlier": [
+        "0dc5dce8f53d7090edded83faf815d01f1a8e3421a6bf396646682c45df7be02",
         "b82c15337aaa859eb3e928ca352ec64d0f77470ae7df6dc101e31e373525ab8d",
         "50fec3c6ef8e2504a3699af1ca3905f6eefc71e0d61bdb4e53613d2c1a1b19be",
         "3f278ffed6278e232b7bdd205c7ced70bd1aca0318aa9e12fe9a3ed6d0a7702a",
@@ -745,27 +747,27 @@
         "cabd1f551a70087ecbba2327041e8003269c2cee190122573b2369fdd5b8ea9e",
         "3166eb87346e0c9236d46c9def884892674043ca9c3450e9e03e37f1181fb34d",
         "13d4dce1be225795486b625c76e498ce6feedeab2b446929f994779d94581f95",
-        "846413248bfcec56362d8cafa0a199e3597b595435e4bc2be4312d24ad735053",
-        "5b394f3d90244a7e4a3a966c51a2627f9fc18a0dba7681db0f1f1e398da886f3"
+        "846413248bfcec56362d8cafa0a199e3597b595435e4bc2be4312d24ad735053"
       ]
     },
     {
       "id": "ppsspp",
       "package": "org.ppsspp.ppsspp",
-      "version": "2.0.2-195-g620267f3b385",
-      "versionCode": 200020195,
-      "versionName": "v2.0.2-195-HEAD",
+      "version": "2.0.2-209-g2e97ea119f20",
+      "versionCode": 200020209,
+      "versionName": "v2.0.2-209-HEAD",
       "minSdk": 21,
-      "url": "https://builds.ppsspp.org/builds/v2.0.2-195-g620267f3b385/ppsspp_v2.0.2-195-g620267f3b385.apk",
-      "size": 47468496,
-      "sha256": "af37ca1940790eb0e9aa2a77b324e35b415024e37a9fddb2af8ee4e846fc1c9c",
-      "published": "2027-01-01T10:41:53Z",
+      "url": "https://builds.ppsspp.org/builds/v2.0.2-209-g2e97ea119f20/ppsspp_v2.0.2-209-g2e97ea119f20.apk",
+      "size": 47481596,
+      "sha256": "a6907fe67d8156d43554d8f9cc9ba7d7881f5dc4b93073e046f96e22a77a1a2b",
+      "published": "2027-01-01T19:38:58Z",
       "signers": [
         "c5342629df16762391907b3297aad122b4c1a8a9e608dfb94217a08e3bbf13a2"
       ],
       "page": "https://www.ppsspp.org/devbuilds/",
       "shown": "builds.ppsspp.org",
       "earlier": [
+        "af37ca1940790eb0e9aa2a77b324e35b415024e37a9fddb2af8ee4e846fc1c9c",
         "96042cd60acb028b705f3f23c2549a1a54ba523d9aa2d71e6275eb7a90be58ed",
         "f3195cd1b34786dbb15658aeaf750f2130332cb2d796c84fcb0d4e844a72b025",
         "ddde200c453d4e4b022bfbb898131b88ab35cb3cfe9248846c389c6076e32034",
@@ -784,8 +786,7 @@
         "71d4edd9e85f4fd00d27ede954af96f4c0aea54e37a637ae8342562b0463ce1b",
         "c1285e8776c706512833e129c4f97ab1920a69eea608bddb9ad2917bcff8d92f",
         "8acb58dbbbb9b9b0a321060ebcbb5da16c98a15e895f22c76679bbcf85bd5e56",
-        "3d2e299d370d8e47cbe7e6aa3442780f2ac664f6db34be5baa13839720facf59",
-        "4e56ddc521d7eec18d3512e76fd7db72b5a93f43a52a7b6910c58bee8075e98f"
+        "3d2e299d370d8e47cbe7e6aa3442780f2ac664f6db34be5baa13839720facf59"
       ]
     },
     {
