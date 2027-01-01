@@ -212,20 +212,22 @@
     {
       "id": "vita3k",
       "package": "org.vita3k.emulator",
-      "version": "4845",
+      "version": "4849",
       "versionCode": 21,
       "versionName": "0.2.1",
       "minSdk": 28,
-      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4845/vita3k-4845-9baeb83db-android.apk",
-      "size": 30438767,
-      "sha256": "a0ed1dc5933ff77b8eb8d384b919955d060adcd086581770cecc8f2ea3df674c",
-      "published": "2027-01-01T02:54:31Z",
+      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4849/vita3k-4849-22790fda3-android.apk",
+      "size": 30439183,
+      "sha256": "b67ab5eb2ef5c54ddfeec36b2be21f43209fa77c565fd050e04b52e68a9d428b",
+      "published": "2027-01-01T10:23:32Z",
       "signers": [
         "eadeff93b5fb0317051111f77d56abbaa0e6716cc847969926aa36dac4beb202"
       ],
       "page": "https://github.com/Vita3K/Vita3K-builds/releases/latest",
       "shown": "github.com/Vita3K/Vita3K-builds",
       "earlier": [
+        "2161a5928af29e063b6e0f3f92f34645f818fa6f2aa62b9f118dcda0bf9c0574",
+        "a0ed1dc5933ff77b8eb8d384b919955d060adcd086581770cecc8f2ea3df674c",
         "0c521813f86e4f0d7a339df3702e826536ca9429e23f2eb4cab5deb877ce86b6",
         "5d6a934c0037c57d65add4d4e364e51cddd187666727c6e65282cba9d598564e",
         "9fd960ef2386ab0fd69f57416bc30f38f60237077462735afa8ec523ea9a1a32",
@@ -243,9 +245,7 @@
         "e9cf5cd68f3d369d138751eef15762ddac336912a4071a9eddf94cf9bc1e4408",
         "9041458bd23a83c3ce9f960c0da67b1c77fb885e5bbe2165812dedee8680372b",
         "59d7b24e12e74da9df6a5bac877288ae15d432072a042d14c25262b7731bd143",
-        "37836ffa891f5f210b4f8a05424466b4da90f719007336cf9a406332521432af",
-        "01a9bd05c5b048948ae1430390dad4d977a5db50a0a530dd5086c50822e868d1",
-        "eb347759112fde58e334652912bb9a1362612fd6fe7bb1617d43d29216fc1f56"
+        "37836ffa891f5f210b4f8a05424466b4da90f719007336cf9a406332521432af"
       ]
     },
     {
@@ -524,20 +524,21 @@
     {
       "id": "gbads",
       "package": "io.github.kyannon.gbads",
-      "version": "1.9.6",
-      "versionCode": 1091,
-      "versionName": "1.9.6",
+      "version": "2.0",
+      "versionCode": 1314,
+      "versionName": "2.0",
       "minSdk": 26,
-      "url": "https://github.com/kyannon/gba-ds/releases/download/v1.9.6/gba-ds-v1.9.6-android.apk",
-      "size": 47926244,
-      "sha256": "4940aa16be0f11bfe6a3d02531c3f0b008859dc99bd9a8257682751066cf98d6",
-      "published": "2026-12-23T22:45:16Z",
+      "url": "https://github.com/kyannon/gba-ds/releases/download/v2.0/gba-ds-v2.0-android.apk",
+      "size": 56454084,
+      "sha256": "362e9ee20a4715db97ff88e180ade033576a4ced3dd579a7994c40bb0a00eed5",
+      "published": "2027-01-01T04:23:35Z",
       "signers": [
         "95241fdd11b567f6d680c4c7678ebbf6463c52a6e3c9505b14c6a7962f046958"
       ],
       "page": "https://github.com/kyannon/gba-ds/releases/latest",
       "shown": "github.com/kyannon/gba-ds",
       "earlier": [
+        "4940aa16be0f11bfe6a3d02531c3f0b008859dc99bd9a8257682751066cf98d6",
         "dbc6e503827a953e97a968c027b12c26cbaca9da034de19223dd00c0f08ee0e7",
         "397e1a2a3e4093b026d788e5fde76bcabfbd0ea6baee633351d1ee656b2dc751",
         "1deb77f3c5c3ce58e59ffa13ad060ab88f299699853e960c0635c780ffe7bb8b",
@@ -751,20 +752,21 @@
     {
       "id": "ppsspp",
       "package": "org.ppsspp.ppsspp",
-      "version": "2.0.2-188-gab9a03461816",
-      "versionCode": 200020188,
-      "versionName": "v2.0.2-188-HEAD",
+      "version": "2.0.2-195-g620267f3b385",
+      "versionCode": 200020195,
+      "versionName": "v2.0.2-195-HEAD",
       "minSdk": 21,
-      "url": "https://builds.ppsspp.org/builds/v2.0.2-188-gab9a03461816/ppsspp_v2.0.2-188-gab9a03461816.apk",
-      "size": 47468283,
-      "sha256": "96042cd60acb028b705f3f23c2549a1a54ba523d9aa2d71e6275eb7a90be58ed",
-      "published": "2026-12-31T15:31:03Z",
+      "url": "https://builds.ppsspp.org/builds/v2.0.2-195-g620267f3b385/ppsspp_v2.0.2-195-g620267f3b385.apk",
+      "size": 47468496,
+      "sha256": "af37ca1940790eb0e9aa2a77b324e35b415024e37a9fddb2af8ee4e846fc1c9c",
+      "published": "2027-01-01T10:41:53Z",
       "signers": [
         "c5342629df16762391907b3297aad122b4c1a8a9e608dfb94217a08e3bbf13a2"
       ],
       "page": "https://www.ppsspp.org/devbuilds/",
       "shown": "builds.ppsspp.org",
       "earlier": [
+        "96042cd60acb028b705f3f23c2549a1a54ba523d9aa2d71e6275eb7a90be58ed",
         "f3195cd1b34786dbb15658aeaf750f2130332cb2d796c84fcb0d4e844a72b025",
         "ddde200c453d4e4b022bfbb898131b88ab35cb3cfe9248846c389c6076e32034",
         "ad7912855333f6f3df1dbad7a54bf93a139b73f63d190097f852f1a067a94620",
@@ -783,8 +785,7 @@
         "c1285e8776c706512833e129c4f97ab1920a69eea608bddb9ad2917bcff8d92f",
         "8acb58dbbbb9b9b0a321060ebcbb5da16c98a15e895f22c76679bbcf85bd5e56",
         "3d2e299d370d8e47cbe7e6aa3442780f2ac664f6db34be5baa13839720facf59",
-        "4e56ddc521d7eec18d3512e76fd7db72b5a93f43a52a7b6910c58bee8075e98f",
-        "f4522666a716bc614c7de514f25c9d09bdb558060c60d9729dff14675826cd83"
+        "4e56ddc521d7eec18d3512e76fd7db72b5a93f43a52a7b6910c58bee8075e98f"
       ]
     },
     {
