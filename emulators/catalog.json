@@ -240,20 +240,21 @@
     {
       "id": "vita3k",
       "package": "org.vita3k.emulator",
-      "version": "4849",
+      "version": "4850",
       "versionCode": 21,
       "versionName": "0.2.1",
       "minSdk": 28,
-      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4849/vita3k-4849-22790fda3-android.apk",
-      "size": 30439183,
-      "sha256": "b67ab5eb2ef5c54ddfeec36b2be21f43209fa77c565fd050e04b52e68a9d428b",
-      "published": "2027-01-01T10:23:32Z",
+      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4850/vita3k-4850-6d4a0a02f-android.apk",
+      "size": 30406199,
+      "sha256": "eee47745c0c8246a56ef7885f7d4bc6b776dd512c2efbf77871396ab907b8989",
+      "published": "2027-01-01T23:22:39Z",
       "signers": [
         "eadeff93b5fb0317051111f77d56abbaa0e6716cc847969926aa36dac4beb202"
       ],
       "page": "https://github.com/Vita3K/Vita3K-builds/releases/latest",
       "shown": "github.com/Vita3K/Vita3K-builds",
       "earlier": [
+        "b67ab5eb2ef5c54ddfeec36b2be21f43209fa77c565fd050e04b52e68a9d428b",
         "2161a5928af29e063b6e0f3f92f34645f818fa6f2aa62b9f118dcda0bf9c0574",
         "a0ed1dc5933ff77b8eb8d384b919955d060adcd086581770cecc8f2ea3df674c",
         "0c521813f86e4f0d7a339df3702e826536ca9429e23f2eb4cab5deb877ce86b6",
@@ -272,8 +273,7 @@
         "c482a3686e893eb66624811192af849c61b034ac115b92d5c06adacb2af3ec70",
         "e9cf5cd68f3d369d138751eef15762ddac336912a4071a9eddf94cf9bc1e4408",
         "9041458bd23a83c3ce9f960c0da67b1c77fb885e5bbe2165812dedee8680372b",
-        "59d7b24e12e74da9df6a5bac877288ae15d432072a042d14c25262b7731bd143",
-        "37836ffa891f5f210b4f8a05424466b4da90f719007336cf9a406332521432af"
+        "59d7b24e12e74da9df6a5bac877288ae15d432072a042d14c25262b7731bd143"
       ]
     },
     {
