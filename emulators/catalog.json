@@ -190,20 +190,21 @@
     {
       "id": "joey64",
       "package": "com.joeysretro.joey64",
-      "version": "0.4.0",
-      "versionCode": 32,
-      "versionName": "0.4.0",
+      "version": "0.4.1",
+      "versionCode": 33,
+      "versionName": "0.4.1",
       "minSdk": 29,
-      "url": "https://github.com/JoeysRetroHandhelds/Joey64/releases/download/v0.4.0/Joey64-0.4.0.apk",
-      "size": 64050451,
-      "sha256": "a415e40f3004692be9a85b3896408f3ca15c81588a8142904c3062460e5db334",
-      "published": "2027-01-01T21:51:53Z",
+      "url": "https://github.com/JoeysRetroHandhelds/Joey64/releases/download/v0.4.1/Joey64-0.4.1.apk",
+      "size": 64049403,
+      "sha256": "fc3b6cb0abb93e7e64d19078e5edd54aa5342830dc82b98e8d4902ec57a761a4",
+      "published": "2027-01-02T04:39:55Z",
       "signers": [
         "0defa68321fa580a1436342042fcdbaa9797593f352081b3112b6a728c308df0"
       ],
       "page": "https://github.com/JoeysRetroHandhelds/Joey64/releases/latest",
       "shown": "github.com/JoeysRetroHandhelds/Joey64",
       "earlier": [
+        "a415e40f3004692be9a85b3896408f3ca15c81588a8142904c3062460e5db334",
         "07988f24950edcdbb059164302f407190484402888c5794fdb71f8963ce7c5b6",
         "fc6dadbe242832b83d8b1e82364156948d34739452483058f21ffbae5ced225c",
         "e3da38882a3dc1d790b865879f7d181ef55133e922c9f240ffe916e9d766c5d5",
@@ -240,20 +241,27 @@
     {
       "id": "vita3k",
       "package": "org.vita3k.emulator",
-      "version": "4850",
+      "version": "4859",
       "versionCode": 21,
       "versionName": "0.2.1",
       "minSdk": 28,
-      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4850/vita3k-4850-6d4a0a02f-android.apk",
-      "size": 30406199,
-      "sha256": "eee47745c0c8246a56ef7885f7d4bc6b776dd512c2efbf77871396ab907b8989",
-      "published": "2027-01-01T23:22:39Z",
+      "url": "https://github.com/Vita3K/Vita3K-builds/releases/download/4859/vita3k-4859-ecedc6196-android.apk",
+      "size": 30450691,
+      "sha256": "59a67aa31b96ee44618f6c8606b081185ef2fa48d4ea4dc002425d8f53b2b197",
+      "published": "2027-01-02T06:22:38Z",
       "signers": [
         "eadeff93b5fb0317051111f77d56abbaa0e6716cc847969926aa36dac4beb202"
       ],
       "page": "https://github.com/Vita3K/Vita3K-builds/releases/latest",
       "shown": "github.com/Vita3K/Vita3K-builds",
       "earlier": [
+        "b6ea72e0ca8893cac59ac1562cb7c73ce841f4ccee526a71a3dff82bc6b729d5",
+        "e25d0c69defe11d5c96e86f6fc5f4bccddc83c4634dd9e2f7fda0365ec868226",
+        "d5b30e2df0974d1000b4fb0754638cf464c0408197e6b11e3c3e698a3f6ac697",
+        "144ca6fc4886d5e37b951738af96351b51895394c85e03870661c8ff1d71e465",
+        "7c4422a575084802cfcc824bb2683ba180d1ae6cd09868cd7f0074112f924390",
+        "4e8a5bab9276b7fbbcb1a206f4ed920115f36ce6fb9ca84d31fa04f3ba6a9391",
+        "eee47745c0c8246a56ef7885f7d4bc6b776dd512c2efbf77871396ab907b8989",
         "b67ab5eb2ef5c54ddfeec36b2be21f43209fa77c565fd050e04b52e68a9d428b",
         "2161a5928af29e063b6e0f3f92f34645f818fa6f2aa62b9f118dcda0bf9c0574",
         "a0ed1dc5933ff77b8eb8d384b919955d060adcd086581770cecc8f2ea3df674c",
@@ -266,14 +274,7 @@
         "5c85a4d971732811b2a83f082ef707c20c07274df97c1863af96855fa637c223",
         "7598d16c1628c84dcb9641c41e01c5d0303b7a511d0901c0f70813c41ee3d70c",
         "92bb0f12c8d352561e6195275d39c019df796395809a201a8a3d15471eab7400",
-        "d16e449f05ba49c2cd712505944d7906702451acd8e39ef58dd164a43aa2e13f",
-        "843ba2c4a0bac3e51d331df2d8a6e8afbf75b724460717cb3bd112c9ab60e770",
-        "54e84e9e117d9cb65fafd7458c557338d87e92b835ab28c0abfb924ebb15f3d8",
-        "9c449bc25d48cadba1a040e3df9971eac48ea35e1f8c3c883ce45721387a9d21",
-        "c482a3686e893eb66624811192af849c61b034ac115b92d5c06adacb2af3ec70",
-        "e9cf5cd68f3d369d138751eef15762ddac336912a4071a9eddf94cf9bc1e4408",
-        "9041458bd23a83c3ce9f960c0da67b1c77fb885e5bbe2165812dedee8680372b",
-        "59d7b24e12e74da9df6a5bac877288ae15d432072a042d14c25262b7731bd143"
+        "d16e449f05ba49c2cd712505944d7906702451acd8e39ef58dd164a43aa2e13f"
       ]
     },
     {
@@ -309,20 +310,21 @@
     {
       "id": "emucorev",
       "package": "com.sbro.emucorev",
-      "version": "0.3.8",
-      "versionCode": 121,
-      "versionName": "0.3.8",
+      "version": "0.3.9",
+      "versionCode": 123,
+      "versionName": "0.3.9",
       "minSdk": 29,
-      "url": "https://github.com/sashkinbro/EmuCoreV/releases/download/v0.3.8/EmuCoreV.v0.3.8.apk",
-      "size": 43250578,
-      "sha256": "08ec1b9eee81992beef64f1da382f1bea6bbdc5921d14c542083b9f20f36a629",
-      "published": "2027-01-01T22:11:26Z",
+      "url": "https://github.com/sashkinbro/EmuCoreV/releases/download/v0.3.9/EmuCoreV.v0.3.9.apk",
+      "size": 43269102,
+      "sha256": "9ab4d8870e54461fda9764183fde63c5cc553a1d18d19f56e5f4086f1f0a97a0",
+      "published": "2027-01-02T10:12:19Z",
       "signers": [
         "115afe5643a8e848d188f4dd21139d81883f84839558b6eed7896828e2f228aa"
       ],
       "page": "https://github.com/sashkinbro/EmuCoreV/releases/latest",
       "shown": "github.com/sashkinbro/EmuCoreV",
       "earlier": [
+        "08ec1b9eee81992beef64f1da382f1bea6bbdc5921d14c542083b9f20f36a629",
         "48552b6abbe350f5c791ea49555bf7b2b6111dd1e4d134e236048eb3a015df65",
         "0d992108e30de4343576e37c95349048b143dcdf6cf23d8d51d9e1840c7241f2",
         "a26ed08c05c6710bb83a454c1b7a53720cb6e454a0f73a4a236973adccbb0a2a",
@@ -767,20 +769,21 @@
     {
       "id": "retroarch",
       "package": "com.retroarch.aarch64",
-      "version": "2027-01-01",
-      "versionCode": 1798830551,
+      "version": "2027-01-02",
+      "versionCode": 1798859001,
       "versionName": "1.22.2_GIT",
       "minSdk": 21,
-      "url": "https://buildbot.libretro.com/nightly/android/2027-01-01-RetroArch_aarch64.apk",
-      "size": 195727244,
-      "sha256": "ba4ec26badfede5ffe28483ca8e21b40dd96ade6c66b528abbd8cdcaf0d55b0e",
-      "published": "2027-01-01T19:21:51Z",
+      "url": "https://buildbot.libretro.com/nightly/android/2027-01-02-RetroArch_aarch64.apk",
+      "size": 195841762,
+      "sha256": "554d16bfa936388c1c61dd55145e763ab72c3e99a919ae10034060dcb0f5f422",
+      "published": "2027-01-02T03:16:01Z",
       "signers": [
         "d7a5eab30902c9b2775af6fb4eac2d294a64634fb47dd1382bc3ac5bf669982e"
       ],
       "page": "https://buildbot.libretro.com/nightly/android/",
       "shown": "buildbot.libretro.com",
       "earlier": [
+        "ba4ec26badfede5ffe28483ca8e21b40dd96ade6c66b528abbd8cdcaf0d55b0e",
         "0dc5dce8f53d7090edded83faf815d01f1a8e3421a6bf396646682c45df7be02",
         "b82c15337aaa859eb3e928ca352ec64d0f77470ae7df6dc101e31e373525ab8d",
         "50fec3c6ef8e2504a3699af1ca3905f6eefc71e0d61bdb4e53613d2c1a1b19be",
@@ -799,27 +802,27 @@
         "51c2d9354ac78f12384377fc9db92fbc772008f08d0de33f74820ac2980a64c5",
         "cabd1f551a70087ecbba2327041e8003269c2cee190122573b2369fdd5b8ea9e",
         "3166eb87346e0c9236d46c9def884892674043ca9c3450e9e03e37f1181fb34d",
-        "13d4dce1be225795486b625c76e498ce6feedeab2b446929f994779d94581f95",
-        "846413248bfcec56362d8cafa0a199e3597b595435e4bc2be4312d24ad735053"
+        "13d4dce1be225795486b625c76e498ce6feedeab2b446929f994779d94581f95"
       ]
     },
     {
       "id": "ppsspp",
       "package": "org.ppsspp.ppsspp",
-      "version": "2.0.2-209-g2e97ea119f20",
-      "versionCode": 200020209,
-      "versionName": "v2.0.2-209-HEAD",
+      "version": "2.0.2-217-g021a344e700d",
+      "versionCode": 200020217,
+      "versionName": "v2.0.2-217-HEAD",
       "minSdk": 21,
-      "url": "https://builds.ppsspp.org/builds/v2.0.2-209-g2e97ea119f20/ppsspp_v2.0.2-209-g2e97ea119f20.apk",
-      "size": 47481596,
-      "sha256": "a6907fe67d8156d43554d8f9cc9ba7d7881f5dc4b93073e046f96e22a77a1a2b",
-      "published": "2027-01-01T19:38:58Z",
+      "url": "https://builds.ppsspp.org/builds/v2.0.2-217-g021a344e700d/ppsspp_v2.0.2-217-g021a344e700d.apk",
+      "size": 47482589,
+      "sha256": "571d71e4aab965664a6e14baf3930c2c3640915b556c0b3147b2feaaee095b66",
+      "published": "2027-01-02T10:14:02Z",
       "signers": [
         "c5342629df16762391907b3297aad122b4c1a8a9e608dfb94217a08e3bbf13a2"
       ],
       "page": "https://www.ppsspp.org/devbuilds/",
       "shown": "builds.ppsspp.org",
       "earlier": [
+        "a6907fe67d8156d43554d8f9cc9ba7d7881f5dc4b93073e046f96e22a77a1a2b",
         "af37ca1940790eb0e9aa2a77b324e35b415024e37a9fddb2af8ee4e846fc1c9c",
         "96042cd60acb028b705f3f23c2549a1a54ba523d9aa2d71e6275eb7a90be58ed",
         "f3195cd1b34786dbb15658aeaf750f2130332cb2d796c84fcb0d4e844a72b025",
@@ -838,8 +841,7 @@
         "92a103f99bdfa23df15ffccbde59384b4f23eafadda9d1c04b66d73b0246f1fb",
         "71d4edd9e85f4fd00d27ede954af96f4c0aea54e37a637ae8342562b0463ce1b",
         "c1285e8776c706512833e129c4f97ab1920a69eea608bddb9ad2917bcff8d92f",
-        "8acb58dbbbb9b9b0a321060ebcbb5da16c98a15e895f22c76679bbcf85bd5e56",
-        "3d2e299d370d8e47cbe7e6aa3442780f2ac664f6db34be5baa13839720facf59"
+        "8acb58dbbbb9b9b0a321060ebcbb5da16c98a15e895f22c76679bbcf85bd5e56"
       ]
     },
     {
